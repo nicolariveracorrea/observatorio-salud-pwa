@@ -1,5 +1,17 @@
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/nicolariveracorrea/observatorio-salud-pwa)
 
+## Demo en línea
+
+**https://nicolariveracorrea.github.io/observatorio-salud-pwa/**
+
+Contraseña: `observatorio2026`
+
+## Desplegar en Render
+
+Haz clic en el botón (Render leerá `render.yaml` y creará el sitio estático):
+
+<!-- Deploy to Render -->
+
 # Observatorio de Salud Territorial — PWA
 
 Panel de riesgo sanitario territorial con datos reales 2014–2025, instalable
