@@ -1,3 +1,5 @@
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/nicolariveracorrea/observatorio-salud-pwa)
+
 # Observatorio de Salud Territorial — PWA
 
 Panel de riesgo sanitario territorial con datos reales 2014–2025, instalable
