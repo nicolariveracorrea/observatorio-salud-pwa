@@ -8,7 +8,8 @@ internet), íconos, pantalla de contraseña, simulador de escenarios y carga loc
 
 ## Demo en línea
 
-**https://nicolariveracorrea.github.io/observatorio-salud-pwa/**
+- **GitHub Pages:** <https://nicolariveracorrea.github.io/observatorio-salud-pwa/>
+- **Render:** <https://observatorio-salud.onrender.com>
 
 Contraseña: `observatorio2026`
 
