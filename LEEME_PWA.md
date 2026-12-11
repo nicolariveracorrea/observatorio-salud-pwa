@@ -1,0 +1,106 @@
+# Observatorio de Salud Territorial — PWA instalable
+
+Esta carpeta convierte el dashboard en una **aplicación web instalable (PWA)**:
+se abre como una app (sin barra del navegador), funciona sin internet y se puede
+instalar en Windows, Linux, Android, iPhone/iPad y Mac.
+
+**Contraseña inicial:** `observatorio2026`
+
+> El acceso es una pantalla de contraseña del lado del navegador: sirve para la
+> demostración y el uso institucional básico, pero **no cifra** el archivo. Los
+> datos están embebidos en `index.html` y cualquier persona con el archivo puede
+> leerlos. Para seguridad real se necesita un servidor con autenticación.
+
+---
+
+## Opción A — Instalarla en esta computadora (rápido)
+
+1. Ejecuta el servidor local:
+
+   ```bash
+   cd 06_PWA
+   ./servir.sh          # Linux / macOS
+   ```
+
+   En Windows: doble clic a `servir.bat`.
+
+2. Abre en Chrome o Edge: <http://localhost:8080>
+3. Ingresa la contraseña.
+4. En la barra de direcciones aparece el icono **Instalar** (o menú ⋮ →
+   “Instalar Observatorio de Salud Territorial”). Acepta.
+5. Se abre como aplicación y queda en el menú/escritorio. Funciona sin internet.
+
+> Importante: abrir `index.html` con doble clic (`file://`) **no** permite
+> instalar ni funcionar sin internet. Usa `servir.sh` o un hosting HTTPS.
+
+---
+
+## Opción B — Usarla en cualquier dispositivo (publicar gratis)
+
+Sube **todo el contenido de la carpeta `06_PWA`** a un hosting estático con
+HTTPS. Opciones gratuitas:
+
+| Servicio | Cómo |
+|---|---|
+| **Netlify Drop** | <https://app.netlify.com/drop> → arrastra la carpeta `06_PWA` y obtienes una URL `https://...netlify.app`. |
+| **Vercel** | <https://vercel.com> → New Project → sube la carpeta o conecta un repositorio. |
+| **GitHub Pages** | Crea un repositorio, sube el contenido de `06_PWA`, ve a *Settings → Pages* y publica la rama principal. La URL será `https://usuario.github.io/repositorio/`. |
+
+Luego, en cada dispositivo:
+
+- **Windows / Linux / Mac (Chrome o Edge):** abre la URL y pulsa el icono
+  **Instalar** de la barra de direcciones.
+- **Android (Chrome):** menú ⋮ → **Instalar aplicación** o **Añadir a pantalla
+  de inicio**.
+- **iPhone / iPad (Safari):** botón **Compartir** → **Añadir a pantalla de
+  inicio**.
+
+La app queda como un icono más, se abre a pantalla completa y funciona offline
+después de la primera carga.
+
+---
+
+## Actualizar el panel
+
+El `index.html` de esta carpeta se genera automáticamente desde el dashboard:
+
+```bash
+cd /home/nicolas/Documents/Doctorado_Salud_Publica
+python3 scripts/07_dashboard_real.py
+```
+
+Si publicaste en un hosting, vuelve a subir la carpeta (o solo `index.html`).
+La app busca la versión nueva cuando hay internet y usa la copia guardada
+cuando no la hay.
+
+---
+
+## Cambiar la contraseña
+
+1. Calcula el hash SHA-256 de la nueva contraseña:
+
+   ```bash
+   python3 -c "import hashlib; print(hashlib.sha256('NUEVA_CONTRASENA'.encode()).hexdigest())"
+   ```
+
+2. Reemplaza el valor de `PASSWORD_HASH` al inicio de `pwa.js`.
+3. Vuelve a subir la carpeta al hosting (o reinicia el servidor local).
+
+La contraseña del **programa de escritorio** se cambia aparte, en el menú
+**Cuenta → Cambiar contraseña**; no está vinculada a esta PWA.
+
+---
+
+## Archivos
+
+```
+06_PWA/
+├── index.html             # dashboard + enlaces PWA (se regenera)
+├── manifest.webmanifest   # nombre, colores, iconos, accesos directos
+├── sw.js                  # service worker: funcionamiento sin internet
+├── pwa.js                 # pantalla de contraseña e instalación
+├── pwa.css                # estilos de la pantalla de acceso
+├── icons/                 # iconos 192, 512, maskable, Apple y favicon
+├── servir.sh / servir.bat # servidor local para instalar
+└── LEEME_PWA.md
+```

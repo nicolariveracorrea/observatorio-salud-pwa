@@ -1,0 +1,13 @@
+# Observatorio de Salud Territorial — PWA
+
+Panel de riesgo sanitario territorial con datos reales 2014–2025, instalable
+como aplicación web (PWA). Incluye manifest, service worker (offline), íconos,
+pantalla de contraseña y simulador de escenarios.
+
+- **Demo local:** `./servir.sh` y abrir <http://localhost:8080>
+- **Contraseña inicial:** `observatorio2026`
+- **Despliegue:** este repositorio incluye `render.yaml` para Render (sitio estático).
+- **Documentación:** ver `LEEME_PWA.md`.
+
+> La contraseña es un control de acceso básico del lado del navegador; no cifra
+> el archivo. Los datos están embebidos en `index.html`.
