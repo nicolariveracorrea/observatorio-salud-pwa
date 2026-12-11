@@ -4,7 +4,7 @@
 
 Panel de riesgo sanitario territorial con datos reales 2014–2025, instalable
 como aplicación web (PWA). Incluye manifest, service worker (funciona sin
-internet), íconos, pantalla de contraseña y simulador de escenarios.
+internet), íconos, pantalla de contraseña, simulador de escenarios y carga local de datos (CSV/XLSX) y documentos de vigilancia.
 
 ## Demo en línea
 
@@ -16,6 +16,10 @@ Contraseña: `observatorio2026`
 
 Haz clic en el botón **Deploy to Render** de arriba. Render leerá `render.yaml`
 y creará el sitio estático automáticamente.
+
+## Datos y documentos
+
+La sección **Datos** permite cargar un CSV/XLSX con años nuevos o corregir celdas; la sección **Documentos de vigilancia** guarda papers e informes en una biblioteca local. Ambos usan el almacenamiento del navegador (localStorage/IndexedDB), no se envían a ningún servidor y no entrenan el modelo.
 
 ## Desarrollo local
 

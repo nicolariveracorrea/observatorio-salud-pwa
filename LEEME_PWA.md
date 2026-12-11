@@ -75,6 +75,16 @@ cuando no la hay.
 
 ---
 
+## Cargar datos y documentos
+
+- **Datos → Cargar datos (Excel/CSV):** agrega años nuevos o corrige celdas. Acepta CSV/XLSX, valida las filas y guarda los cambios en el navegador; el índice se recalcula en los periodos afectados.
+- **Documentos de vigilancia:** guarda papers, informes y notas (PDF, DOCX, TXT, MD, CSV o imágenes) en una biblioteca local, con búsqueda y filtros por territorio.
+- Ambos usan el almacenamiento local del navegador y funcionan sin conexión. No se suben a ningún servidor.
+- **Los documentos no entrenan el modelo ni cambian el índice.** Son evidencia de lectura. Para entrenar un modelo haría falta un backend con datos etiquetados y validación.
+- Si actualizas la PWA, cierra y vuelve a abrir la app (o recarga) para que el service worker tome la versión nueva.
+
+---
+
 ## Cambiar la contraseña
 
 1. Calcula el hash SHA-256 de la nueva contraseña:
