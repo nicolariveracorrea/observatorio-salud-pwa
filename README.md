@@ -1,4 +1,10 @@
+# Observatorio de Salud Territorial — PWA
+
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/nicolariveracorrea/observatorio-salud-pwa)
+
+Panel de riesgo sanitario territorial con datos reales 2014–2025, instalable
+como aplicación web (PWA). Incluye manifest, service worker (funciona sin
+internet), íconos, pantalla de contraseña y simulador de escenarios.
 
 ## Demo en línea
 
@@ -8,20 +14,22 @@ Contraseña: `observatorio2026`
 
 ## Desplegar en Render
 
-Haz clic en el botón (Render leerá `render.yaml` y creará el sitio estático):
+Haz clic en el botón **Deploy to Render** de arriba. Render leerá `render.yaml`
+y creará el sitio estático automáticamente.
 
-<!-- Deploy to Render -->
+## Desarrollo local
 
-# Observatorio de Salud Territorial — PWA
+```bash
+./servir.sh          # Linux / macOS
+```
 
-Panel de riesgo sanitario territorial con datos reales 2014–2025, instalable
-como aplicación web (PWA). Incluye manifest, service worker (offline), íconos,
-pantalla de contraseña y simulador de escenarios.
+En Windows: doble clic a `servir.bat`. Luego abre <http://localhost:8080>.
 
-- **Demo local:** `./servir.sh` y abrir <http://localhost:8080>
-- **Contraseña inicial:** `observatorio2026`
-- **Despliegue:** este repositorio incluye `render.yaml` para Render (sitio estático).
-- **Documentación:** ver `LEEME_PWA.md`.
+## Documentación
+
+- Instalación en Windows, Android, iPhone y hosting: `LEEME_PWA.md`.
+- El dashboard también existe como programa de escritorio con contraseña
+  (ver el proyecto principal, carpeta `05_Programa`).
 
 > La contraseña es un control de acceso básico del lado del navegador; no cifra
 > el archivo. Los datos están embebidos en `index.html`.
