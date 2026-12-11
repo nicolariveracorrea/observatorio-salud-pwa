@@ -2,7 +2,6 @@ services:
   - type: web
     name: observatorio-salud
     runtime: static
-    buildCommand: ""
     staticPublishPath: .
     pullRequestPreviewsEnabled: false
     headers:
