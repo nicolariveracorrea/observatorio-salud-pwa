@@ -114,3 +114,21 @@ La contraseña del **programa de escritorio** se cambia aparte, en el menú
 ├── servir.sh / servir.bat # servidor local para instalar
 └── LEEME_PWA.md
 ```
+
+## Conectar la biblioteca del equipo
+
+La sección **Documentos** puede trabajar de dos formas:
+
+- **Solo local:** los archivos se guardan en este navegador (IndexedDB). Sirve para uso individual, pero no se comparten con otras personas.
+- **Biblioteca del equipo:** la PWA se conecta al backend central. Todos los usuarios ven los mismos documentos, con vista previa y aviso de duplicados.
+
+Para conectarla:
+
+1. Abre **Documentos** y busca el bloque **Biblioteca del equipo**.
+2. Escribe la URL del backend. En local es `http://127.0.0.1:8010`; en producción debe ser una URL HTTPS, por ejemplo `https://observatorio-salud-api.onrender.com`.
+3. Ingresa el correo y la contraseña del backend.
+4. Pulsa **Conectar**.
+
+La contraseña no se guarda. Solo se conserva la URL y el token de sesión. Si el token vence, la PWA vuelve a la biblioteca local y pide reconectar.
+
+**Importante:** `localhost` solo funciona en la computadora donde corre el backend. Para que Gonzalo vea los documentos desde otra computadora, el backend debe estar desplegado en Render (o en un servidor con URL HTTPS).

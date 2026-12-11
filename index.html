@@ -359,6 +359,31 @@ body.modal-open{overflow:hidden}
 .doc-actions .btn{padding:5px 8px;font-size:10px;margin:0}
 .doc-actions .btn.ghost{padding:4px 7px}
 .doc-count{font-size:10px;color:var(--muted)}
+/* Biblioteca del equipo: conexión con el backend central */
+.team-library{border:1px solid #d9e3f0;background:linear-gradient(180deg,#f8fbff,#fff);border-radius:9px;padding:12px 14px;margin-bottom:12px}
+.tl-head{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.tl-head b{font-size:12px;color:#13213f}
+.tl-help{font-size:10.5px;color:#5b6778;line-height:1.5;margin-top:2px}
+.tl-status{flex:none;border:1px solid #d5dce8;background:#eef2f7;color:#475569;border-radius:999px;padding:3px 9px;font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.tl-status.on{background:#eaf7f0;border-color:#bfe3cf;color:#1b6b46}
+.tl-status.busy{background:#fff8e9;border-color:#f2dfb5;color:#8a5a00}
+.tl-form{display:grid;grid-template-columns:minmax(240px,1.4fr) minmax(160px,1fr) minmax(140px,.9fr) auto;gap:8px;align-items:end;margin-top:10px}
+.tl-form[hidden],.tl-connected[hidden]{display:none}
+.tl-form label{display:flex;flex-direction:column;gap:4px;font-size:9.5px;font-weight:800;color:#475569}
+.tl-form input{border:1px solid #d5dce8;border-radius:6px;height:31px;padding:0 8px;font:inherit;font-size:10.5px;color:#13213f;background:#fff;outline:none;width:100%;min-width:0}
+.tl-form input:focus{border-color:#3a6fb0;box-shadow:0 0 0 2px rgba(58,111,176,.12)}
+.tl-form .btn{margin:0;white-space:nowrap;height:31px}
+.tl-connected{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:8px;flex-wrap:wrap}
+.tl-error{font-size:10.5px;line-height:1.45;color:#a52a12;background:#fff7f5;border:1px solid #f5d6ce;border-radius:6px;padding:7px 9px;margin-top:8px}
+.tl-error[hidden]{display:none}
+.tl-note{font-size:9.5px;color:#6b7686;line-height:1.45;margin-top:8px;border-top:1px dashed #dbe3ee;padding-top:7px}
+.preview-frame{width:100%;height:min(66vh,640px);border:1px solid #d5dce8;border-radius:8px;background:#f8fafc}
+.preview-img{display:block;max-width:100%;max-height:66vh;margin:0 auto;border-radius:6px;border:1px solid #e3e8f0}
+.preview-text{max-height:60vh;overflow:auto;background:#f8fafc;border:1px solid #d5dce8;border-radius:8px;padding:12px;font-size:11px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.preview-note{font-size:10px;color:#6b7686;margin-top:8px}
+.preview-unsupported{text-align:center;padding:28px 18px;border:1px dashed #cbd5e1;border-radius:8px;background:#fafcff;color:#475569;font-size:12px;line-height:1.6}
+@media (max-width:1000px){.tl-form{grid-template-columns:1fr 1fr}.tl-form .btn{grid-column:1/-1;width:100%}}
+@media (max-width:800px){.tl-form{grid-template-columns:1fr}.tl-form .btn{width:100%}.tl-connected{align-items:flex-start}.tl-connected .btn{width:100%}}
 .sc-evidence{margin-top:8px;border:1px solid #d9e6d9;background:#f4fbf6;border-radius:7px;padding:8px 10px;font-size:10.5px;color:#1b4d36}
 .sc-evidence b{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px;color:#2e6b4d}
 .sc-evidence a{color:#1b6b46;font-weight:700;text-decoration:none;cursor:pointer}
@@ -583,11 +608,35 @@ body.modal-open{overflow:hidden}
   <div class="card-head">
     <div>
       <h2>Documentos de vigilancia</h2>
-      <div class="sub">Papers, informes y notas de apoyo para la lectura y la decisión · biblioteca local (no entrena el modelo)</div>
+      <div class="sub" id="docsSub">Papers, informes y notas de apoyo para la lectura y la decisión · biblioteca local (no entrena el modelo)</div>
     </div>
     <div class="card-actions">
       <button class="btn ghost" id="uploadDocs">Cargar documentos</button>
     </div>
+  </div>
+  <div class="team-library" id="teamLibrary">
+    <div class="tl-head">
+      <div>
+        <b>Biblioteca del equipo</b>
+        <div class="tl-help" id="backendHelp">Biblioteca local de este navegador; conéctate para ver la del equipo.</div>
+      </div>
+      <span class="tl-status" id="backendStatus">Solo local</span>
+    </div>
+    <form class="tl-form" id="backendForm" autocomplete="on">
+      <label>URL del backend<input id="backendUrl" type="url" placeholder="https://observatorio-salud-api.onrender.com" autocomplete="off" spellcheck="false"></label>
+      <label>Correo<input id="backendEmail" type="email" placeholder="nombre@equipo.org" autocomplete="username"></label>
+      <label>Contraseña<input id="backendPassword" type="password" placeholder="Tu contraseña del panel" autocomplete="current-password"></label>
+      <button class="btn" id="backendConnect" type="submit">Conectar</button>
+    </form>
+    <div class="tl-connected" id="backendConnected" hidden>
+      <div>
+        <b>Conectado como <span id="backendUser"></span></b>
+        <div class="tl-help" id="backendMeta"></div>
+      </div>
+      <button class="btn ghost" id="backendDisconnect" type="button">Desconectar</button>
+    </div>
+    <div class="tl-error" id="backendError" hidden></div>
+    <div class="tl-note">Con la conexión activa, la lista y las cargas van al servidor del equipo con control de acceso. Sin conexión, la biblioteca queda en este navegador. Los documentos son apoyo documental: no entrenan el modelo ni cambian el índice.</div>
   </div>
   <div id="docsList"></div>
 </section>
@@ -951,7 +1000,7 @@ function howtoHTML(id){
     "c-coverage":"<b>Cobertura de la base.</b> Cada celda es el porcentaje de departamentos con al menos un dato de esa variable en ese año. Léalo antes de comparar: donde la celda está clara, la comparación se basa en pocos departamentos.",
     "c-scenario":"<b>Simulador de escenarios.</b> Tres deslizadores recalculan el índice integrador: reducción de PM2.5, de pobreza y de mortalidad (variable salud); el agua por red pública se mantiene fija porque no hay una intervención propuesta. La gráfica muestra la trayectoria anual del índice (línea actual vs. escenario) y el desglose de los cuatro componentes en percentil. También cuenta cuántos territorios entrarían o saldrían de la alerta alta (índice ≥ 60). Es un cálculo mecánico, no una predicción ni un efecto causal.",
     "c-table":"<b>Tabla de datos.</b> Los 25 departamentos con el valor del indicador elegido, su unidad, su fuente y su estado. “Sin dato” indica ausencia de fuente para ese periodo; nunca se rellena con un valor estimado. “Cargado” indica que la celda viene de un archivo que añadiste en este navegador; puedes quitar esos datos con el enlace superior.",
-    "c-docs":"<b>Documentos de vigilancia.</b> Biblioteca local para guardar papers, informes y notas junto al tablero. Los archivos quedan en este navegador (IndexedDB), se pueden buscar, abrir y quitar; no se envían a ningún servidor. No entrenan el modelo ni cambian el índice: son material de apoyo para leer y decidir. Para entrenar un modelo haría falta un backend con datos etiquetados y validación."
+    "c-docs":"<b>Documentos de vigilancia.</b> Biblioteca de evidencia para guardar papers, informes y notas junto al tablero. Sin conexión, los archivos quedan en este navegador (IndexedDB); al conectar con el backend del equipo, la lista y las cargas se centralizan en el servidor con control de acceso. Se pueden buscar, previsualizar, descargar y quitar. No entrenan el modelo ni cambian el índice: son material de apoyo para leer y decidir."
   };
   return T[id]||"";
 }
@@ -1354,10 +1403,13 @@ const BASE_INDEX_NATIONAL = DATA.indexNational.map(x=>({...x}));
 const BASE_REF = buildBaseRef();
 const IMPORT_PATCHES = new Map();
 let DOCS_CACHE = [];
+let DOCS_REMOTE = [];
+let DOCS_MODE = "local";
 let DOCS_LOADED = false;
 let DOC_SEARCH = "";
 let DOC_UPLOAD_FILES = [];
 let toastTimer = null;
+let MODAL_CLEANUP = null;
 
 function normKey(s){
   return String(s==null?"":s)
@@ -1593,6 +1645,11 @@ function closeModal(){
   m.classList.remove("open");
   m.setAttribute("aria-hidden","true");
   document.body.classList.remove("modal-open");
+  if(typeof MODAL_CLEANUP==="function"){
+    const cleanup=MODAL_CLEANUP;
+    MODAL_CLEANUP=null;
+    try{ cleanup(); }catch(e){ /* la limpieza no debe bloquear el cierre */ }
+  }
 }
 function showToast(msg,kind=""){
   const t=document.getElementById("toast");
@@ -2019,42 +2076,64 @@ async function loadDocs(){
 }
 function formatBytes(n){
   if(!n) return "0 KB";
+  if(n<1024) return n+" B";
   if(n<1024*1024) return (n/1024).toFixed(0)+" KB";
   return (n/1024/1024).toFixed(1)+" MB";
 }
 function docExt(d){
-  const m=/\.([a-z0-9]+)$/i.exec(d.name||d.title||"");
+  const m=/\.([a-z0-9]+)$/i.exec(d.filename||d.name||d.title||"");
   return m?m[1].toUpperCase():"DOC";
+}
+function activeDocs(){
+  return DOCS_MODE==="remote" ? DOCS_REMOTE : DOCS_CACHE;
+}
+function findAnyDoc(id){
+  return DOCS_REMOTE.find(d=>d.id===id) || DOCS_CACHE.find(d=>d.id===id) || null;
+}
+function formatDocDate(value){
+  if(!value) return "sin fecha";
+  const d=new Date(value);
+  if(Number.isNaN(d.getTime())) return String(value);
+  return d.toLocaleDateString("es-PE",{year:"numeric",month:"short",day:"2-digit"});
 }
 function renderDocs(){
   const el=document.getElementById("docsList");
   if(!el) return;
-  if(!DOCS_LOADED){
+  const remote=DOCS_MODE==="remote";
+  const source=activeDocs();
+  if(!DOCS_LOADED && !remote){
     el.innerHTML=`<div class="docs-empty">La biblioteca local no está disponible en este navegador.</div>`;
     return;
   }
-  if(!DOCS_CACHE.length){
-    el.innerHTML=`<div class="docs-empty"><b>Aún no hay documentos.</b><br>Carga papers, informes o notas de vigilancia epidemiológica para tenerlos a mano junto al tablero.<br><button class="btn ghost" id="docsEmptyUpload" type="button" style="margin-top:10px">Cargar documentos</button></div>`;
+  if(!source.length){
+    if(remote){
+      el.innerHTML=`<div class="docs-empty"><b>Aún no hay documentos en la biblioteca del equipo.</b><br>Sube el primer paper, informe o nota; quedará disponible para el equipo con acceso al backend.<br><button class="btn ghost" id="docsEmptyUpload" type="button" style="margin-top:10px">Subir documentos</button></div>`;
+    } else {
+      el.innerHTML=`<div class="docs-empty"><b>Aún no hay documentos.</b><br>Carga papers, informes o notas de vigilancia epidemiológica para tenerlos a mano junto al tablero. Conéctate a la biblioteca del equipo para compartirlos.<br><button class="btn ghost" id="docsEmptyUpload" type="button" style="margin-top:10px">Cargar documentos</button></div>`;
+    }
     const b=document.getElementById("docsEmptyUpload"); if(b) b.onclick=showDocsModal;
     return;
   }
   const q=normKey(DOC_SEARCH);
-  const list=DOCS_CACHE.filter(d=>{
+  const list=source.filter(d=>{
     if(!q) return true;
-    return normKey([d.title,d.name,d.topic,d.territory,d.year,d.note].join(" ")).includes(q);
+    return normKey([d.title,d.filename,d.name,d.topic,d.territory,d.year,d.note,d.notes,d.authors].join(" ")).includes(q);
   });
-  let h=`<div class="doc-toolbar"><input class="doc-search" id="docSearch" placeholder="Buscar por título, tema, territorio…" value="${esc(DOC_SEARCH)}"><span class="doc-count">${list.length} de ${DOCS_CACHE.length} documentos</span></div>`;
+  let h=`<div class="doc-toolbar"><input class="doc-search" id="docSearch" placeholder="Buscar por título, tema, territorio…" value="${esc(DOC_SEARCH)}"><span class="doc-count">${list.length} de ${source.length} documentos${remote?" del equipo":""}</span></div>`;
   if(!list.length){ h+=`<div class="docs-empty">No hay documentos que coincidan con la búsqueda.</div>`; }
   else {
+    const canRemove=!remote || (typeof BACKEND!=="undefined" && BACKEND.admin);
     list.forEach(d=>{
       const ext=docExt(d), cls=ext==="PDF"?"pdf":(["DOC","DOCX"].includes(ext)?"doc":(["TXT","MD","CSV"].includes(ext)?"txt":""));
       const meta=[d.year,d.territory,d.topic].filter(Boolean).join(" · ");
+      const date=formatDocDate(d.added||d.created_at);
       h+=`<div class="doc-row">
         <div class="doc-ic ${cls}">${esc(ext)}</div>
-        <div><div class="doc-name" title="${esc(d.title||d.name)}">${esc(d.title||d.name)}</div>
-          <div class="doc-meta">${esc(meta||"Sin clasificar")} · ${formatBytes(d.size)}</div>
-          ${d.note?`<div class="doc-note">${esc(d.note)}</div>`:""}</div>
-        <div class="doc-actions"><button class="btn ghost" data-open-doc="${esc(d.id)}" type="button">Abrir</button><button class="btn ghost" data-del-doc="${esc(d.id)}" type="button">Quitar</button></div>
+        <div><div class="doc-name" title="${esc(d.title||d.filename||d.name)}">${esc(d.title||d.filename||d.name)}</div>
+          <div class="doc-meta">${esc(meta||"Sin clasificar")} · ${formatBytes(d.size)} · ${esc(date)}</div>
+          ${d.authors?`<div class="doc-note">${esc(d.authors)}</div>`:""}
+          ${(d.note||d.notes)?`<div class="doc-note">${esc(d.note||d.notes)}</div>`:""}</div>
+        <div class="doc-actions"><button class="btn ghost" data-preview-doc="${esc(d.id)}" type="button">Vista previa</button><button class="btn ghost" data-dl-doc="${esc(d.id)}" type="button">Descargar</button>${canRemove?`<button class="btn ghost" data-del-doc="${esc(d.id)}" type="button">${remote?"Eliminar":"Quitar"}</button>`:""}</div>
       </div>`;
     });
   }
@@ -2064,23 +2143,27 @@ function renderDocs(){
     search.oninput=()=>{ DOC_SEARCH=search.value; renderDocs(); };
     search.focus(); search.setSelectionRange(search.value.length,search.value.length);
   }
-  el.querySelectorAll("[data-open-doc]").forEach(b=>b.onclick=()=>openDoc(b.dataset.openDoc));
+  el.querySelectorAll("[data-preview-doc]").forEach(b=>b.onclick=()=>openDoc(b.dataset.previewDoc));
+  el.querySelectorAll("[data-dl-doc]").forEach(b=>b.onclick=()=>downloadDoc(b.dataset.dlDoc));
   el.querySelectorAll("[data-del-doc]").forEach(b=>b.onclick=()=>removeDoc(b.dataset.delDoc));
 }
 function renderScenarioEvidence(){
   const el=document.getElementById("scEvidence");
   if(!el) return;
-  if(!DOCS_LOADED || !DOCS_CACHE.length){ el.innerHTML=""; return; }
+  const remote=DOCS_MODE==="remote";
+  const source=activeDocs();
+  if(!DOCS_LOADED || !source.length){ el.innerHTML=""; return; }
   const territory=st.dept==="NACIONAL"?"TODOS":deptName(st.dept);
-  const docs=DOCS_CACHE.filter(d=>!d.territory||d.territory==="TODOS"||d.territory===territory);
+  const docs=source.filter(d=>!d.territory||d.territory==="TODOS"||d.territory===territory);
   if(!docs.length){ el.innerHTML=""; return; }
   const top=docs.slice(0,3);
-  el.innerHTML=`<div class="sc-evidence"><b>Evidencia local para ${esc(territory==="TODOS"?"todo el país":territory)} (${docs.length})</b>
-    ${top.map(d=>`<div class="ev-item"><a data-open-doc="${esc(d.id)}">${esc(d.title||d.name)}</a><span>${esc(d.year||"")}</span></div>`).join("")}
-    <div style="margin-top:4px;color:#4a6b58">Biblioteca local de apoyo a la lectura; no entrena el modelo ni cambia el cálculo del índice.</div></div>`;
+  el.innerHTML=`<div class="sc-evidence"><b>Evidencia ${remote?"del equipo":"local"} para ${esc(territory==="TODOS"?"todo el país":territory)} (${docs.length})</b>
+    ${top.map(d=>`<div class="ev-item"><a data-open-doc="${esc(d.id)}">${esc(d.title||d.filename||d.name)}</a><span>${esc(d.year||"")}</span></div>`).join("")}
+    <div style="margin-top:4px;color:#4a6b58">Biblioteca ${remote?"del equipo":"local"} de apoyo a la lectura; no entrena el modelo ni cambia el cálculo del índice.</div></div>`;
   el.querySelectorAll("[data-open-doc]").forEach(b=>b.onclick=()=>openDoc(b.dataset.openDoc));
 }
 async function openDoc(id){
+  if(typeof previewDoc==="function"){ previewDoc(id); return; }
   const w=window.open("","_blank");
   try{
     const d=await docsGet(id);
@@ -2094,6 +2177,11 @@ async function openDoc(id){
   }
 }
 async function removeDoc(id){
+  if(DOCS_MODE==="remote"){
+    if(typeof removeRemoteDoc==="function") return removeRemoteDoc(id);
+    showToast("Conéctate para administrar la biblioteca del equipo.","bad");
+    return;
+  }
   const d=DOCS_CACHE.find(x=>x.id===id);
   if(!window.confirm(`¿Quitar "${d?.title||"este documento"}" de la biblioteca local?`)) return;
   try{
@@ -2105,9 +2193,10 @@ async function removeDoc(id){
 }
 function showDocsModal(){
   DOC_UPLOAD_FILES=[];
+  const remote=DOCS_MODE==="remote";
   const opts=DATA.depts.map(d=>`<option value="${esc(d.name)}"${st.dept===d.u?" selected":""}>${esc(d.name)}</option>`).join("");
-  showModal("Cargar documentos", `
-    <div class="file-drop" id="docsDrop"><b>Elige uno o varios archivos</b><small>PDF, DOCX, TXT, MD, CSV o imágenes · hasta 25 MB por archivo</small><input id="docsFiles" type="file" multiple accept=".pdf,.doc,.docx,.txt,.md,.csv,.png,.jpg,.jpeg" hidden></div>
+  showModal(remote?"Cargar documentos al equipo":"Cargar documentos", `
+    <div class="file-drop" id="docsDrop"><b>Elige uno o varios archivos</b><small>PDF, DOCX, TXT, MD, CSV o imágenes · hasta 25 MB por archivo${remote?" · se guardan en el servidor del equipo":""}</small><input id="docsFiles" type="file" multiple accept=".pdf,.doc,.docx,.txt,.md,.csv,.png,.jpg,.jpeg" hidden></div>
     <div id="docsPicked" class="import-help">Todavía no has elegido archivos.</div>
     <div class="doc-form">
       <label>Título común (opcional)<input id="docTitle" placeholder="Ej. Vigilancia de IRA en Loreto"></label>
@@ -2116,8 +2205,8 @@ function showDocsModal(){
       <label>Tema<input id="docTopic" placeholder="Vigilancia epidemiológica, calidad del aire…"></label>
       <label style="grid-column:1/-1">Nota<textarea id="docNote" rows="2" placeholder="Para qué sirve este documento, hallazgo principal, etc."></textarea></label>
     </div>
-    <div class="import-help"><b>Importante:</b> estos archivos quedan como biblioteca local de evidencia para tu lectura y la de tu equipo. No entrenan ni modifican el modelo ni el simulador; para eso haría falta un backend con datos etiquetados y validación.</div>`,
-    `<button class="btn ghost" id="docsCancel" type="button">Cancelar</button><button class="btn" id="docsSave" type="button">Guardar documentos</button>`);
+    <div class="import-help"><b>${remote?"Biblioteca del equipo.":"Biblioteca local."}</b> ${remote?"Los archivos se suben al servidor del equipo con control de acceso. Si uno ya está en la lista, se avisará antes de subirlo.":"Estos archivos quedan en este navegador (IndexedDB) como biblioteca de evidencia para tu lectura. Conéctate a la biblioteca del equipo para compartirlos."} No entrenan ni modifican el modelo ni el simulador; son material de apoyo documental.</div>`,
+    `<button class="btn ghost" id="docsCancel" type="button">Cancelar</button><button class="btn" id="docsSave" type="button">${remote?"Subir al equipo":"Guardar documentos"}</button>`);
   document.getElementById("docsCancel").onclick=closeModal;
   const drop=document.getElementById("docsDrop"), input=document.getElementById("docsFiles");
   drop.onclick=()=>input.click();
@@ -2134,6 +2223,11 @@ function renderPickedDocs(){
   el.innerHTML=`<b>${DOC_UPLOAD_FILES.length} archivo(s):</b><br>`+DOC_UPLOAD_FILES.map(f=>`${esc(f.name)} <span style="color:#6b7686">(${formatBytes(f.size)})</span>`).join("<br>");
 }
 async function saveDocs(){
+  if(DOCS_MODE==="remote"){
+    if(typeof saveRemoteDocs==="function") return saveRemoteDocs();
+    showToast("Conéctate a la biblioteca del equipo para subir documentos.","bad");
+    return;
+  }
   if(!DOC_UPLOAD_FILES.length){ showToast("Elige al menos un archivo.","bad"); return; }
   const tooBig=DOC_UPLOAD_FILES.find(f=>f.size>25*1024*1024);
   if(tooBig){ showToast(`"${tooBig.name}" supera 25 MB.`,"bad"); return; }
@@ -2144,8 +2238,15 @@ async function saveDocs(){
   const note=document.getElementById("docNote").value.trim();
   const btn=document.getElementById("docsSave");
   if(btn) btn.disabled=true;
+  let saved=0, skipped=0;
   try{
     for(const f of DOC_UPLOAD_FILES){
+      const dup=DOCS_CACHE.find(x=>normKey(x.name||"")===normKey(f.name) && Number(x.size)===Number(f.size));
+      if(dup){
+        const when=formatDocDate(dup.added);
+        const ok=window.confirm(`Este archivo ya está en la biblioteca: ${f.name} · ${formatBytes(f.size)} · ${when}. ¿Subir igual?`);
+        if(!ok){ skipped++; continue; }
+      }
       const doc={
         id:"doc_"+Date.now()+"_"+Math.random().toString(36).slice(2,8),
         name:f.name, title:title ? (DOC_UPLOAD_FILES.length>1?`${title} · ${f.name}`:title) : f.name,
@@ -2153,10 +2254,14 @@ async function saveDocs(){
         territory, topic, year, note, blob:f
       };
       await docsPut(doc);
+      saved++;
     }
     closeModal();
     await loadDocs();
-    showToast(`${DOC_UPLOAD_FILES.length} documento(s) guardados en este navegador.`,"ok");
+    const msg=saved
+      ? `${saved} documento(s) guardados en este navegador.${skipped?` ${skipped} omitido(s) por duplicado.`:""}`
+      : `No se guardó ningún documento: ${skipped} archivo(s) duplicado(s).`;
+    showToast(msg, skipped&&!saved?"bad":"ok");
   }catch(e){
     if(btn) btn.disabled=false;
     showToast("No se pudieron guardar los documentos. Revisa el espacio del navegador.","bad");
@@ -2165,11 +2270,564 @@ async function saveDocs(){
 function initDocs(){
   const b=document.getElementById("uploadDocs");
   if(b) b.onclick=showDocsModal;
+  if(typeof initBackendLibrary==="function") initBackendLibrary();
   loadDocs();
 }
 
 /* ---------------------------- INIT EXTRAS ------------------------- */
 document.getElementById("importData")?.addEventListener("click",showImportModal);
+
+/* ================================================================== */
+/* Biblioteca del equipo: conexión con el backend central             */
+/* ================================================================== */
+/* Solo se guarda la URL (localStorage) y el token (sessionStorage).   */
+/* La contraseña nunca se guarda ni se escribe en el HTML generado.    */
+
+const BACKEND_TOKEN_KEY = "os_backend_token";
+const BACKEND_URL_KEY = "os_backend_url";
+const BACKEND_LOCAL_URL = "http://127.0.0.1:8010";
+const BACKEND_PROD_URL = "https://observatorio-salud-api.onrender.com";
+const BACKEND_DOC_LIMIT = 200;
+const TEXT_PREVIEW_LIMIT = 512 * 1024;
+
+const BACKEND = {
+  url: "",
+  token: "",
+  user: null,
+  online: false,
+  admin: false,
+  busy: false,
+  meta: null
+};
+
+let PREVIEW_SEQ = 0;
+let PREVIEW_URLS = [];
+let BACKEND_LOAD_SEQ = 0;
+
+function backendPageIsLocal(){
+  return ["localhost","127.0.0.1","::1","[::1]"].includes(location.hostname);
+}
+function backendDefaultUrl(){
+  return backendPageIsLocal() ? BACKEND_LOCAL_URL : "";
+}
+function backendLoadSavedUrl(){
+  try{ return localStorage.getItem(BACKEND_URL_KEY) || ""; }catch(e){ return ""; }
+}
+function backendSaveUrl(url){
+  try{ localStorage.setItem(BACKEND_URL_KEY, url); }catch(e){ /* almacenamiento no disponible */ }
+}
+function backendLoadToken(){
+  try{ return sessionStorage.getItem(BACKEND_TOKEN_KEY) || ""; }catch(e){ return ""; }
+}
+function backendStoreToken(token){
+  try{
+    if(token) sessionStorage.setItem(BACKEND_TOKEN_KEY, token);
+    else sessionStorage.removeItem(BACKEND_TOKEN_KEY);
+  }catch(e){ /* almacenamiento no disponible */ }
+}
+function backendNormalizeUrl(raw){
+  let value=String(raw||"").trim();
+  if(!value) throw new Error("Escribe la URL del backend.");
+  if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(value)){
+    const local=/^(localhost|127\.0\.0\.1|\[::1\])(?::|\/|$)/i.test(value);
+    value=(local?"http://":"https://")+value;
+  }
+  let url;
+  try{ url=new URL(value); }catch(e){ throw new Error("La URL del backend no es válida."); }
+  if(url.protocol!=="http:" && url.protocol!=="https:"){
+    throw new Error("La URL debe empezar por http:// o https://.");
+  }
+  if(location.protocol==="https:" && url.protocol==="http:"){
+    throw new Error("La app se sirve por HTTPS; el backend debe usar una URL HTTPS.");
+  }
+  let path=url.pathname.replace(/\/+$/,"");
+  if(/\/api$/i.test(path)) path=path.slice(0,-4);
+  return url.origin+path;
+}
+function backendErrorText(data, status){
+  if(data && typeof data==="object"){
+    if(typeof data.detail==="string") return data.detail;
+    if(Array.isArray(data.detail)){
+      const parts=data.detail.map(x=>x && (x.msg||x.message)).filter(Boolean);
+      if(parts.length) return parts.join(" · ");
+    }
+    if(data.detail && typeof data.detail.message==="string") return data.detail.message;
+    if(typeof data.message==="string") return data.message;
+  }
+  if(typeof data==="string" && data.trim()) return data.trim().slice(0,300);
+  return status ? `Error ${status}` : "Error de conexión.";
+}
+async function backendFetch(path, options){
+  if(!BACKEND.url) throw new Error("Configura la URL del backend.");
+  const headers=Object.assign({}, (options && options.headers)||{});
+  if(BACKEND.token) headers.Authorization="Bearer "+BACKEND.token;
+  return fetch(BACKEND.url+path, Object.assign({}, options||{}, {headers}));
+}
+async function backendRequest(path, options){
+  const requestToken=BACKEND.token;
+  let response;
+  try{
+    response=await backendFetch(path, options);
+  }catch(e){
+    throw new Error("No se pudo conectar con el backend. Revisa la URL y que el servidor esté activo.");
+  }
+  const type=response.headers.get("content-type")||"";
+  let data=null;
+  try{
+    data=type.includes("application/json") ? await response.json() : await response.text();
+  }catch(e){ data=null; }
+  if(!response.ok){
+    if(response.status===401 && BACKEND.online && requestToken && requestToken===BACKEND.token) backendSessionExpired();
+    const err=new Error(backendErrorText(data,response.status));
+    err.status=response.status;
+    throw err;
+  }
+  return data;
+}
+function backendShowError(message){
+  const el=document.getElementById("backendError");
+  if(!el) return;
+  if(message){ el.textContent=message; el.hidden=false; }
+  else { el.textContent=""; el.hidden=true; }
+}
+function backendRoleLabel(role){
+  return {admin:"administrador", analista:"analista", lector:"lector"}[role] || role || "usuario";
+}
+function renderBackendPanel(){
+  const form=document.getElementById("backendForm");
+  const connected=document.getElementById("backendConnected");
+  const status=document.getElementById("backendStatus");
+  const help=document.getElementById("backendHelp");
+  const sub=document.getElementById("docsSub");
+  const upload=document.getElementById("uploadDocs");
+  if(!status) return;
+  status.className="tl-status";
+  if(BACKEND.online){
+    status.classList.add("on");
+    status.textContent="Conectado";
+    if(form) form.hidden=true;
+    if(connected) connected.hidden=false;
+    const user=document.getElementById("backendUser");
+    if(user) user.textContent=(BACKEND.user && (BACKEND.user.name||BACKEND.user.email)) || "usuario";
+    const meta=document.getElementById("backendMeta");
+    if(meta){
+      const email=(BACKEND.user && BACKEND.user.email) || "";
+      meta.textContent=[email,backendRoleLabel(BACKEND.user && BACKEND.user.role),BACKEND.url].filter(Boolean).join(" · ");
+    }
+    if(help) help.textContent="Biblioteca del equipo conectada; la lista y las cargas van al servidor con acceso autenticado.";
+    if(sub) sub.textContent="Papers, informes y notas · biblioteca del equipo (no entrena el modelo)";
+    if(upload) upload.textContent="Subir documentos al equipo";
+  } else {
+    status.textContent=BACKEND.busy?"Conectando…":"Solo local";
+    if(BACKEND.busy) status.classList.add("busy");
+    if(form) form.hidden=false;
+    if(connected) connected.hidden=true;
+    if(help) help.textContent="Biblioteca local de este navegador; conéctate para ver la del equipo.";
+    if(sub) sub.textContent="Papers, informes y notas · biblioteca local de este navegador (no entrena el modelo)";
+    if(upload) upload.textContent="Cargar documentos";
+  }
+  const button=document.getElementById("backendConnect");
+  [document.getElementById("backendUrl"),document.getElementById("backendEmail"),
+   document.getElementById("backendPassword"),button].forEach(el=>{
+    if(el) el.disabled=Boolean(BACKEND.busy);
+  });
+  if(button) button.textContent=BACKEND.busy?"Conectando…":"Conectar";
+  const disconnect=document.getElementById("backendDisconnect");
+  if(disconnect) disconnect.disabled=Boolean(BACKEND.busy);
+}
+function backendSessionExpired(){
+  if(!BACKEND.online && !BACKEND.token) return;
+  BACKEND_LOAD_SEQ++;
+  BACKEND.online=false;
+  BACKEND.token="";
+  BACKEND.user=null;
+  BACKEND.admin=false;
+  BACKEND.meta=null;
+  backendStoreToken("");
+  DOCS_MODE="local";
+  DOC_SEARCH="";
+  backendShowError("La sesión del backend venció. Vuelve a conectar para ver la biblioteca del equipo.");
+  renderBackendPanel();
+  showToast("La sesión del backend venció. Ahora ves la biblioteca local; vuelve a conectar.","bad");
+  loadDocs();
+}
+function backendMapDoc(item){
+  return {
+    id:item.id,
+    title:item.title || item.filename || "Documento",
+    name:item.filename || "",
+    filename:item.filename || "",
+    type:item.content_type || "",
+    size:Number(item.size)||0,
+    added:item.created_at || "",
+    year:item.year || "",
+    territory:item.territory || "TODOS",
+    topic:item.topic || "",
+    note:item.notes || "",
+    notes:item.notes || "",
+    authors:item.authors || "",
+    sha256:item.sha256 || "",
+    uploader:item.uploader_name || "",
+    remote:true
+  };
+}
+async function loadBackendDocs(){
+  if(!BACKEND.online) return;
+  const seq=++BACKEND_LOAD_SEQ;
+  const el=document.getElementById("docsList");
+  if(el) el.innerHTML=`<div class="docs-empty">Cargando biblioteca del equipo…</div>`;
+  try{
+    const data=await backendRequest(`/api/documents?limit=${BACKEND_DOC_LIMIT}`);
+    if(seq!==BACKEND_LOAD_SEQ || !BACKEND.online) return;
+    DOCS_REMOTE=(data.items||[]).map(backendMapDoc);
+    DOCS_LOADED=true;
+    DOCS_MODE="remote";
+    renderDocs();
+    renderScenarioEvidence();
+  }catch(e){
+    if(seq!==BACKEND_LOAD_SEQ || !BACKEND.online){ renderDocs(); return; }
+    DOCS_MODE="remote";
+    DOCS_LOADED=true;
+    renderDocs();
+    backendShowError(e.message);
+    showToast(e.message,"bad");
+  }
+}
+async function backendRestoreSession(){
+  if(!BACKEND.token || !BACKEND.url) return;
+  BACKEND_LOAD_SEQ++;
+  BACKEND.busy=true;
+  renderBackendPanel();
+  try{
+    const user=await backendRequest("/api/auth/me");
+    const meta=await backendRequest("/api/meta");
+    BACKEND.user=user;
+    BACKEND.meta=meta;
+    BACKEND.admin=user.role==="admin";
+    BACKEND.online=true;
+    renderBackendPanel();
+    DOCS_MODE="remote";
+    DOC_SEARCH="";
+    await loadBackendDocs();
+  }catch(e){
+    BACKEND.online=false;
+    BACKEND.token="";
+    BACKEND.user=null;
+    BACKEND.admin=false;
+    BACKEND.meta=null;
+    backendStoreToken("");
+    DOCS_MODE="local";
+    DOC_SEARCH="";
+    if(e.status===401) backendShowError("La sesión guardada venció. Vuelve a conectar.");
+    else backendShowError(e.message);
+    renderBackendPanel();
+    loadDocs();
+  } finally {
+    BACKEND.busy=false;
+    renderBackendPanel();
+  }
+}
+async function backendConnect(event){
+  if(event && event.preventDefault) event.preventDefault();
+  if(BACKEND.busy) return;
+  const urlInput=document.getElementById("backendUrl");
+  const emailInput=document.getElementById("backendEmail");
+  const passInput=document.getElementById("backendPassword");
+  if(!urlInput || !emailInput || !passInput) return;
+  let url;
+  try{
+    url=backendNormalizeUrl(urlInput.value);
+  }catch(e){
+    backendShowError(e.message);
+    return;
+  }
+  const email=emailInput.value.trim();
+  const password=passInput.value;
+  if(!email || !password){
+    backendShowError("Escribe el correo y la contraseña del backend.");
+    return;
+  }
+  BACKEND.busy=true;
+  BACKEND.token="";
+  backendStoreToken("");
+  BACKEND_LOAD_SEQ++;
+  backendShowError("");
+  BACKEND.url=url;
+  urlInput.value=url;
+  backendSaveUrl(url);
+  renderBackendPanel();
+  try{
+    const data=await backendRequest("/api/auth/login",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({email,password})
+    });
+    BACKEND.token=data.token;
+    backendStoreToken(data.token);
+    BACKEND.user=data.user;
+    BACKEND.admin=data.user && data.user.role==="admin";
+    BACKEND.online=true;
+    BACKEND.meta=await backendRequest("/api/meta");
+    passInput.value="";
+    renderBackendPanel();
+    DOCS_MODE="remote";
+    DOC_SEARCH="";
+    await loadBackendDocs();
+    if(BACKEND.online){
+      showToast(`Conectado como ${(data.user && (data.user.name||data.user.email))||email}.`,"ok");
+    }
+  }catch(e){
+    BACKEND.online=false;
+    BACKEND.token="";
+    BACKEND.user=null;
+    BACKEND.admin=false;
+    BACKEND.meta=null;
+    backendStoreToken("");
+    DOCS_MODE="local";
+    DOC_SEARCH="";
+    backendShowError(e.message);
+    showToast(e.message,"bad");
+    renderBackendPanel();
+    await loadDocs();
+  } finally {
+    BACKEND.busy=false;
+    renderBackendPanel();
+  }
+}
+async function backendDisconnect(){
+  if(BACKEND.busy) return;
+  BACKEND_LOAD_SEQ++;
+  BACKEND.busy=true;
+  renderBackendPanel();
+  try{
+    if(BACKEND.token && BACKEND.online){
+      await backendFetch("/api/auth/logout",{method:"POST"});
+    }
+  }catch(e){ /* la sesión ya no era válida */ }
+  BACKEND.online=false;
+  BACKEND.token="";
+  BACKEND.user=null;
+  BACKEND.admin=false;
+  BACKEND.meta=null;
+  BACKEND.busy=false;
+  backendStoreToken("");
+  DOCS_MODE="local";
+  DOC_SEARCH="";
+  backendShowError("");
+  const pass=document.getElementById("backendPassword");
+  if(pass) pass.value="";
+  renderBackendPanel();
+  await loadDocs();
+  showToast("Desconectado. Ahora ves la biblioteca local de este navegador.","ok");
+}
+function initBackendLibrary(){
+  const form=document.getElementById("backendForm");
+  const urlInput=document.getElementById("backendUrl");
+  if(!form || !urlInput) return;
+  BACKEND.url=backendLoadSavedUrl() || backendDefaultUrl();
+  urlInput.value=BACKEND.url;
+  urlInput.placeholder=BACKEND_PROD_URL;
+  form.onsubmit=backendConnect;
+  const disconnect=document.getElementById("backendDisconnect");
+  if(disconnect) disconnect.onclick=backendDisconnect;
+  renderBackendPanel();
+  const token=backendLoadToken();
+  if(token && BACKEND.url){
+    BACKEND.token=token;
+    backendRestoreSession();
+  }
+}
+
+/* ---------------------------- SUBIDA AL EQUIPO -------------------- */
+function backendFindDuplicate(file){
+  const name=normKey(file.name);
+  return DOCS_REMOTE.find(d=>{
+    const docName=normKey(d.filename||d.name||"");
+    return docName && docName===name && Number(d.size)===Number(file.size);
+  }) || null;
+}
+async function saveRemoteDocs(){
+  if(!BACKEND.online){
+    showToast("Conéctate a la biblioteca del equipo para subir documentos.","bad");
+    return;
+  }
+  if(!DOC_UPLOAD_FILES.length){ showToast("Elige al menos un archivo.","bad"); return; }
+  const tooBig=DOC_UPLOAD_FILES.find(f=>f.size>25*1024*1024);
+  if(tooBig){ showToast(`"${tooBig.name}" supera 25 MB.`,"bad"); return; }
+  const title=document.getElementById("docTitle").value.trim();
+  const year=Number(document.getElementById("docYear").value)||null;
+  const territory=document.getElementById("docTerritory").value;
+  const topic=document.getElementById("docTopic").value.trim();
+  const note=document.getElementById("docNote").value.trim();
+  const btn=document.getElementById("docsSave");
+  if(btn){ btn.disabled=true; btn.textContent="Subiendo…"; }
+  const files=DOC_UPLOAD_FILES.slice();
+  let uploaded=0, skipped=0, failed=0, lastError="";
+  for(const f of files){
+    if(!BACKEND.online) break;
+    const dup=backendFindDuplicate(f);
+    if(dup){
+      const when=formatDocDate(dup.added||dup.created_at);
+      const ok=window.confirm(`Este archivo ya está en la biblioteca: ${f.name} · ${formatBytes(f.size)} · ${when}. ¿Subir igual?`);
+      if(!ok){ skipped++; continue; }
+    }
+    const fd=new FormData();
+    fd.append("title", title ? (files.length>1?`${title} · ${f.name}`:title) : f.name);
+    fd.append("authors","");
+    fd.append("year", year?String(year):"");
+    fd.append("territory", territory||"TODOS");
+    fd.append("topic", topic);
+    fd.append("notes", note);
+    fd.append("file", f, f.name);
+    try{
+      const created=await backendRequest("/api/documents",{method:"POST",body:fd});
+      if(created && created.id) DOCS_REMOTE.unshift(backendMapDoc(created));
+      uploaded++;
+    }catch(e){
+      if(!BACKEND.online) break;
+      failed++;
+      lastError=e.message;
+    }
+  }
+  if(btn){ btn.disabled=false; btn.textContent="Subir al equipo"; }
+  if(!BACKEND.online){
+    closeModal();
+    showToast(uploaded
+      ? `${uploaded} documento(s) se subieron antes de que venciera la sesión. Vuelve a conectar.`
+      : "La sesión del backend venció; el documento no se subió. Vuelve a conectar.","bad");
+    return;
+  }
+  if(uploaded || skipped) closeModal();
+  if(uploaded){
+    renderDocs();
+    renderScenarioEvidence();
+    await loadBackendDocs();
+    if(!BACKEND.online) return;
+  }
+  const parts=[];
+  if(uploaded) parts.push(`${uploaded} documento(s) subidos al equipo`);
+  if(skipped) parts.push(`${skipped} omitido(s) por duplicado`);
+  if(failed) parts.push(`${failed} con error${lastError?": "+lastError:""}`);
+  showToast(parts.join(" · ")||"No se subió ningún documento.",failed?"bad":"ok");
+}
+async function removeRemoteDoc(id){
+  if(!BACKEND.online){ showToast("Conéctate para administrar la biblioteca del equipo.","bad"); return; }
+  const d=DOCS_REMOTE.find(x=>x.id===id);
+  if(!window.confirm(`¿Eliminar "${d?.title||"este documento"}" de la biblioteca del equipo? Esta acción no se puede deshacer.`)) return;
+  try{
+    await backendRequest(`/api/documents/${encodeURIComponent(id)}`,{method:"DELETE"});
+    DOCS_REMOTE=DOCS_REMOTE.filter(x=>x.id!==id);
+    renderDocs();
+    renderScenarioEvidence();
+    showToast("Documento eliminado de la biblioteca del equipo.","ok");
+    await loadBackendDocs();
+  }catch(e){
+    if(BACKEND.online) showToast(e.message,"bad");
+  }
+}
+
+/* ---------------------------- VISTA PREVIA / DESCARGA ------------- */
+async function fetchDocBlob(doc){
+  if(doc.remote){
+    if(!BACKEND.online) throw new Error("La conexión con el backend no está activa.");
+    const requestToken=BACKEND.token;
+    let response;
+    try{
+      response=await backendFetch(`/api/documents/${encodeURIComponent(doc.id)}/download`);
+    }catch(e){
+      throw new Error("No se pudo descargar el documento del servidor.");
+    }
+    if(!response.ok){
+      if(response.status===401 && BACKEND.online && requestToken===BACKEND.token) backendSessionExpired();
+      let data=null;
+      try{ data=await response.json(); }catch(e){ data=null; }
+      throw new Error(backendErrorText(data,response.status));
+    }
+    return response.blob();
+  }
+  const local=await docsGet(doc.id);
+  if(!local || !local.blob) throw new Error("No se encontró el archivo en este navegador.");
+  return local.blob;
+}
+function previewFoot(doc){
+  const foot=document.getElementById("modalFoot");
+  if(!foot) return;
+  foot.innerHTML=`<button class="btn ghost" id="previewDownloadBtn" type="button">Descargar</button><button class="btn" id="previewCloseBtn" type="button">Cerrar</button>`;
+  const dl=document.getElementById("previewDownloadBtn");
+  if(dl) dl.onclick=()=>downloadDoc(doc.id);
+  const close=document.getElementById("previewCloseBtn");
+  if(close) close.onclick=closeModal;
+}
+function setPreviewBody(html){
+  const body=document.getElementById("modalBody");
+  if(body) body.innerHTML=html;
+}
+function revokePreviewUrls(){
+  PREVIEW_URLS.forEach(url=>{ try{ URL.revokeObjectURL(url); }catch(e){ /* ya revocada */ } });
+  PREVIEW_URLS=[];
+}
+function previewDoc(id){
+  const doc=findAnyDoc(id);
+  if(!doc){ showToast("No se encontró el documento.","bad"); return; }
+  const filename=doc.filename||doc.name||doc.title||"documento";
+  const ext=((/\.([a-z0-9]+)$/i.exec(filename)||[])[1]||"").toUpperCase();
+  const seq=++PREVIEW_SEQ;
+  revokePreviewUrls();
+  showModal(`Vista previa · ${doc.title||filename}`,`<div class="docs-empty">Cargando vista previa…</div>`,
+    `<button class="btn" id="previewCloseBtn" type="button">Cerrar</button>`);
+  const close=document.getElementById("previewCloseBtn");
+  if(close) close.onclick=closeModal;
+  MODAL_CLEANUP=()=>{ PREVIEW_SEQ++; revokePreviewUrls(); };
+  (async()=>{
+    try{
+      const blob=await fetchDocBlob(doc);
+      if(seq!==PREVIEW_SEQ) return;
+      const type=(blob.type||doc.type||"").toLowerCase();
+      const isPdf=type.includes("pdf")||ext==="PDF";
+      const isImage=type.startsWith("image/")||["PNG","JPG","JPEG","GIF","WEBP","BMP","SVG"].includes(ext);
+      const isText=type.startsWith("text/")||["TXT","MD","CSV","LOG","JSON"].includes(ext);
+      let html="";
+      if(isPdf){
+        const url=URL.createObjectURL(blob);
+        PREVIEW_URLS.push(url);
+        html=`<iframe class="preview-frame" src="${esc(url)}" title="Vista previa de ${esc(filename)}"></iframe><div class="preview-note">Si el navegador no muestra el PDF, usa Descargar.</div>`;
+      } else if(isImage){
+        const url=URL.createObjectURL(blob);
+        PREVIEW_URLS.push(url);
+        html=`<img class="preview-img" src="${esc(url)}" alt="Vista previa de ${esc(filename)}">`;
+      } else if(isText){
+        const shown=await blob.slice(0,TEXT_PREVIEW_LIMIT).text();
+        if(seq!==PREVIEW_SEQ) return;
+        const cut=blob.size>TEXT_PREVIEW_LIMIT;
+        html=`<pre class="preview-text">${esc(shown)}</pre>${cut?`<div class="preview-note">Mostrando los primeros 512 KB de ${formatBytes(blob.size)}. Descarga el archivo para verlo completo.</div>`:""}`;
+      } else {
+        html=`<div class="preview-unsupported"><b>Vista previa no disponible en el navegador.</b><br>Descarga el archivo para verlo con la aplicación correspondiente.</div>`;
+      }
+      if(seq!==PREVIEW_SEQ){ revokePreviewUrls(); return; }
+      setPreviewBody(html);
+      previewFoot(doc);
+    }catch(e){
+      if(seq!==PREVIEW_SEQ) return;
+      setPreviewBody(`<div class="preview-unsupported"><b>No se pudo cargar la vista previa.</b><br>${esc(e.message||e)}<br>Puedes intentar la descarga.</div>`);
+      previewFoot(doc);
+    }
+  })();
+}
+async function downloadDoc(id){
+  const doc=findAnyDoc(id);
+  if(!doc){ showToast("No se encontró el documento.","bad"); return; }
+  try{
+    const blob=await fetchDocBlob(doc);
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");
+    a.href=url;
+    a.download=doc.filename||doc.name||"documento";
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),5000);
+  }catch(e){
+    showToast(e.message||"No se pudo descargar el documento.","bad");
+  }
+}
 
 
 /* ------------------------------------------------------------------ */

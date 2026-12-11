@@ -38,3 +38,14 @@ En Windows: doble clic a `servir.bat`. Luego abre <http://localhost:8080>.
 
 > La contraseña es un control de acceso básico del lado del navegador; no cifra
 > el archivo. Los datos están embebidos en `index.html`.
+
+## Biblioteca central de documentos
+
+La sección **Documentos** permite conectar la PWA con el backend FastAPI para compartir la biblioteca entre varias personas. El modo local sigue disponible como respaldo.
+
+- URL local: `http://127.0.0.1:8010`
+- URL de producción: la que entregue Render al desplegar `14_Backend` (HTTPS)
+- La contraseña no se almacena; solo se guarda el token de sesión.
+- Vista previa: PDF, imágenes y texto; DOCX se descarga.
+- Duplicados: se avisa por nombre y tamaño antes de subir.
+- Los documentos son evidencia documental: no entrenan ni cambian el modelo.

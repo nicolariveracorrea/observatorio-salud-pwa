@@ -3,7 +3,7 @@
    - Las navegaciones usan red primero (para recibir actualizaciones);
      si no hay internet, responde con la copia guardada. */
 
-const CACHE = "observatorio-salud-v2";
+const CACHE = "observatorio-salud-v3";
 const ASSETS = [
   "./",
   "./index.html",
@@ -38,6 +38,11 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  /* No guardar en caché peticiones a otros orígenes (por ejemplo, la API
+     autenticada del backend): las respuestas llevan datos privados y la
+     Cache API no distingue el token usado en la petición. */
+  const requestUrl = new URL(event.request.url);
+  if (requestUrl.origin !== self.location.origin) return;
 
   if (event.request.mode === "navigate") {
     event.respondWith(
