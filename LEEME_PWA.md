@@ -132,3 +132,15 @@ Para conectarla:
 La contraseña no se guarda. Solo se conserva la URL y el token de sesión. Si el token vence, la PWA vuelve a la biblioteca local y pide reconectar.
 
 **Importante:** `localhost` solo funciona en la computadora donde corre el backend. Para que Gonzalo vea los documentos desde otra computadora, el backend debe estar desplegado en Render (o en un servidor con URL HTTPS).
+
+## Radar del bot
+
+Con la biblioteca del equipo conectada, dentro de **Documentos** aparece el panel **Radar del bot**. Es una búsqueda autónoma, no un chat: no hay que escribirle instrucciones.
+
+- Corre cada 12 horas y también se puede lanzar con **Buscar ahora**.
+- Busca papers en PubMed y noticias en Google News sobre aire/PM2.5, clima, agua y saneamiento, pobreza, vigilancia y aprendizaje automático.
+- Resume cada resultado con NVIDIA y muestra fuente, fecha, relevancia, resumen, hallazgo clave y cautela.
+- Puedes **Guardar** o **Descartar** cada hallazgo. Guardar lo deja en el radar; no lo convierte en un documento de la biblioteca.
+- Los resúmenes son automáticos y pueden contener errores. **No entrenan el modelo ni cambian el índice.**
+
+Si el panel dice **“No disponible”**, el backend conectado no tiene el módulo del bot, le falta `OBS_NVIDIA_API_KEY` o está caído. La PWA pública solo podrá usar el radar cuando el backend esté desplegado con la clave configurada.

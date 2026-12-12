@@ -463,6 +463,61 @@ body.modal-open{overflow:hidden}
   #c-scenario .sc-bar-track{height:200px}
   #c-scenario .sc-compare-summary{font-size:11px}
 }
+/* V8: radar del bot dentro de Documentos */
+.bot-panel{margin-top:14px;border:1px solid #dbe3ee;border-radius:10px;background:linear-gradient(180deg,#f7fafd 0%,#fff 100%);padding:14px 16px 12px}
+.bot-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.bot-kicker{font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:#3a6fb0;font-weight:800}
+.bot-head h3{font-size:16px;margin:2px 0 3px;color:#1b2535}
+.bot-sub{font-size:11.5px;color:#6b7686;line-height:1.45;max-width:640px}
+.bot-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bot-status{display:inline-flex;align-items:center;gap:5px;border:1px solid #d5dce8;background:#eef2f7;color:#6b7686;border-radius:999px;padding:4px 9px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.bot-status:before{content:"";width:6px;height:6px;border-radius:50%;background:#9aa7b8}
+.bot-status.on{border-color:#bfe3cf;background:#eef8f2;color:#1b6b46}
+.bot-status.on:before{background:#2e9e6a}
+.bot-status.busy{border-color:#f3d9a4;background:#fff8e7;color:#8a5d00}
+.bot-status.busy:before{background:#f2ac0a;animation:pulse 1s infinite}
+.bot-status.bad{border-color:#f3c2bd;background:#fdecea;color:#a52a12}
+.bot-status.bad:before{background:#e4572e}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.bot-locked{display:flex;flex-direction:column;gap:3px;margin-top:12px;border:1px dashed #d5dce8;border-radius:8px;background:#fbfcfe;padding:11px 12px;color:#6b7686;font-size:11.5px;line-height:1.45}
+.bot-locked[hidden]{display:none}
+.bot-locked b{color:#42526b}
+.bot-meta{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 10px}
+.bot-chip{display:inline-flex;align-items:center;gap:4px;border:1px solid #e3e8f0;border-radius:999px;background:#fff;padding:3px 8px;font-size:10px;color:#6b7686}
+.bot-chip b{color:#42526b;font-weight:700}
+.bot-findings{display:grid;gap:9px}
+.bot-finding{border:1px solid #e3e8f0;border-radius:8px;background:#fff;padding:10px 12px}
+.bot-finding-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.bot-source{display:inline-flex;align-items:center;border-radius:4px;background:#eef4fb;color:#2f5f9e;padding:2px 6px;font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.bot-rel{border-radius:999px;padding:2px 7px;font-size:9.5px;font-weight:700;background:#eef2f7;color:#6b7686}
+.bot-rel.alta{background:#fff0ed;color:#a52a12}
+.bot-rel.media{background:#fff8e7;color:#8a5d00}
+.bot-rel.baja{background:#eef8f2;color:#1b6b46}
+.bot-date{font-size:10px;color:#8a95a5;margin-left:auto}
+.bot-title{font-size:12.5px;font-weight:800;line-height:1.35;color:#1b2535}
+.bot-title a{color:#1b2535;text-decoration:none}
+.bot-title a:hover{color:#3a6fb0;text-decoration:underline}
+.bot-summary{font-size:11.5px;color:#42526b;line-height:1.5;margin-top:4px}
+.bot-key,.bot-caveat{font-size:11px;line-height:1.45;margin-top:5px}
+.bot-key{color:#1b6b46}
+.bot-key b{color:#145c3b}
+.bot-caveat{color:#8a5d00}
+.bot-caveat b{color:#6d4a00}
+.bot-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.bot-tag{border-radius:4px;background:#f3f6fa;color:#6b7686;padding:2px 6px;font-size:9.5px}
+.bot-finding-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
+.bot-finding-actions .btn{height:28px;padding:0 9px;font-size:10.5px}
+.bot-finding-actions .btn.ghost{background:#fff}
+.bot-saved{font-size:10px;color:#1b6b46;font-weight:700}
+.bot-note{font-size:10.5px;color:#8a95a5;line-height:1.45;margin-top:10px}
+.bot-empty{border:1px dashed #d5dce8;border-radius:8px;background:#fbfcfe;padding:14px;text-align:center;color:#6b7686;font-size:11.5px;line-height:1.5}
+.bot-error{border:1px solid #f1c2b5;border-radius:8px;background:#fff0ed;color:#a52a12;padding:9px 11px;font-size:11px;line-height:1.45}
+@media(max-width:800px){
+  .bot-panel{padding:12px}
+  .bot-head{flex-direction:column;gap:10px}
+  .bot-actions{width:100%;justify-content:space-between}
+  .bot-date{margin-left:0}
+}
 </style>
 
 <link rel="manifest" href="manifest.webmanifest">
@@ -704,6 +759,28 @@ body.modal-open{overflow:hidden}
         <p><b>¿Los documentos alimentan la IA?</b> No. Se guardan como biblioteca y se pueden leer, buscar y descargar. El modelo predictivo usa indicadores estructurados (mortalidad, pobreza, agua y PM2.5), no PDFs. Para que un documento influya en un modelo haría falta un proceso de extracción y validación que todavía no está implementado.</p>
       </div>
     </details>
+  </div>
+  <div class="bot-panel" id="botPanel">
+    <div class="bot-head">
+      <div>
+        <div class="bot-kicker">Búsqueda autónoma</div>
+        <h3>Radar del bot</h3>
+        <div class="bot-sub" id="botSub">Busca papers y noticias cada 12 horas, los resume y los deja aquí para revisión. No necesita instrucciones.</div>
+      </div>
+      <div class="bot-actions">
+        <span class="bot-status" id="botStatus">Sin conectar</span>
+        <button class="btn" id="botRun" type="button" disabled>Buscar ahora</button>
+      </div>
+    </div>
+    <div class="bot-locked" id="botLocked">
+      <b>Conecta la biblioteca del equipo para activar el bot.</b>
+      <span>El bot corre en el backend del equipo y guarda los hallazgos para revisión; no entrena el modelo ni cambia el índice.</span>
+    </div>
+    <div id="botBody" hidden>
+      <div class="bot-meta" id="botMeta"></div>
+      <div class="bot-findings" id="botFindings"></div>
+      <div class="bot-note" id="botNote">Los hallazgos son resúmenes automáticos de PubMed y noticias; pueden contener errores. Revísalos antes de usarlos. No alimentan el modelo ni modifican el índice.</div>
+    </div>
   </div>
   <div id="docsList"></div>
 </section>
@@ -2516,6 +2593,7 @@ function backendSessionExpired(){
   backendShowError("La sesión del backend venció. Vuelve a conectar para ver la biblioteca del equipo.");
   renderBackendPanel();
   showToast("La sesión del backend venció. Ahora ves la biblioteca local; vuelve a conectar.","bad");
+  botReset();
   loadDocs();
 }
 function backendMapDoc(item){
@@ -2576,6 +2654,7 @@ async function backendRestoreSession(){
     DOCS_MODE="remote";
     DOC_SEARCH="";
     await loadBackendDocs();
+    await loadBot();
   }catch(e){
     BACKEND.online=false;
     BACKEND.token="";
@@ -2588,6 +2667,7 @@ async function backendRestoreSession(){
     if(e.status===401) backendShowError("La sesión guardada venció. Vuelve a conectar.");
     else backendShowError(e.message);
     renderBackendPanel();
+    botReset();
     loadDocs();
   } finally {
     BACKEND.busy=false;
@@ -2640,6 +2720,7 @@ async function backendConnect(event){
     DOCS_MODE="remote";
     DOC_SEARCH="";
     await loadBackendDocs();
+    await loadBot();
     if(BACKEND.online){
       showToast(`Conectado como ${(data.user && (data.user.name||data.user.email))||email}.`,"ok");
     }
@@ -2655,6 +2736,7 @@ async function backendConnect(event){
     backendShowError(e.message);
     showToast(e.message,"bad");
     renderBackendPanel();
+    botReset();
     await loadDocs();
   } finally {
     BACKEND.busy=false;
@@ -2684,6 +2766,7 @@ async function backendDisconnect(){
   const pass=document.getElementById("backendPassword");
   if(pass) pass.value="";
   renderBackendPanel();
+  botReset();
   await loadDocs();
   showToast("Desconectado. Ahora ves la biblioteca local de este navegador.","ok");
 }
@@ -2697,12 +2780,299 @@ function initBackendLibrary(){
   form.onsubmit=backendConnect;
   const disconnect=document.getElementById("backendDisconnect");
   if(disconnect) disconnect.onclick=backendDisconnect;
+  initBot();
   renderBackendPanel();
   const token=backendLoadToken();
   if(token && BACKEND.url){
     BACKEND.token=token;
     backendRestoreSession();
   }
+}
+
+/* ---------------------------- RADAR DEL BOT ----------------------- */
+const BOT = {
+  status:null,
+  findings:[],
+  loading:false,
+  running:false,
+  error:"",
+  poll:null,
+  pollStarted:0,
+  pollBusy:false
+};
+
+function botCanWrite(){
+  return Boolean(BACKEND.admin || (BACKEND.user && BACKEND.user.role==="analista"));
+}
+function botSafeUrl(url){
+  try{
+    const u=new URL(String(url||""));
+    return /^https?:$/.test(u.protocol) ? u.href : "";
+  }catch(e){ return ""; }
+}
+function botDate(value){
+  if(!value) return "";
+  const d=new Date(value);
+  if(Number.isNaN(d.getTime())) return String(value).slice(0,10);
+  return d.toLocaleDateString("es-PE",{day:"2-digit",month:"short",year:"numeric"});
+}
+function botRunTime(status){
+  const last=status && status.last_run;
+  if(!last) return "";
+  if(typeof last==="string") return last;
+  return last.finished_at || last.started_at || last.created_at || "";
+}
+function botBusy(){
+  return Boolean(BOT.running || (BOT.status && BOT.status.running));
+}
+function botStopPoll(){
+  if(BOT.poll){ clearInterval(BOT.poll); BOT.poll=null; }
+  BOT.pollBusy=false;
+}
+function botReset(){
+  botStopPoll();
+  BOT.status=null;
+  BOT.findings=[];
+  BOT.loading=false;
+  BOT.running=false;
+  BOT.error="";
+  BOT.pollStarted=0;
+  renderBotPanel();
+}
+function botErrorHTML(message){
+  return `<div class="bot-error">${esc(message)}</div>`;
+}
+function botFindingHTML(f){
+  const id=esc(String(f.id||""));
+  const rel=String(f.relevance||"").toLowerCase();
+  const relClass=["alta","media","baja"].includes(rel) ? " "+rel : "";
+  const relLabel=rel ? rel.charAt(0).toUpperCase()+rel.slice(1) : "";
+  const url=botSafeUrl(f.url);
+  const title=esc(f.title||"Hallazgo sin título");
+  const titleHTML=url
+    ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${title}</a>`
+    : title;
+  const tags=[];
+  if(f.topic) tags.push(`<span class="bot-tag">${esc(f.topic)}</span>`);
+  if(f.territory) tags.push(`<span class="bot-tag">${esc(f.territory)}</span>`);
+  if(f.evidence_type) tags.push(`<span class="bot-tag">${esc(f.evidence_type)}</span>`);
+  if(f.published) tags.push(`<span class="bot-tag">${esc(botDate(f.published))}</span>`);
+  const saved=String(f.status||"")==="guardado";
+  const actions=botCanWrite()
+    ? `<div class="bot-finding-actions">
+        ${saved
+          ? `<span class="bot-saved">Guardado en el radar</span>`
+          : `<button class="btn ghost" data-bot-act="guardado" data-bot-id="${id}" type="button">Guardar</button>`}
+        <button class="btn ghost" data-bot-act="descartado" data-bot-id="${id}" type="button">Descartar</button>
+        ${url?`<a class="btn ghost" href="${esc(url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center">Abrir fuente</a>`:""}
+      </div>`
+    : (url?`<div class="bot-finding-actions"><a class="btn ghost" href="${esc(url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center">Abrir fuente</a></div>`:"");
+  return `<article class="bot-finding">
+    <div class="bot-finding-top">
+      <span class="bot-source">${esc(f.source||"Fuente")}</span>
+      ${relLabel?`<span class="bot-rel${relClass}">Relevancia ${esc(relLabel)}</span>`:""}
+      ${f.published?`<span class="bot-date">${esc(botDate(f.published))}</span>`:""}
+    </div>
+    <div class="bot-title">${titleHTML}</div>
+    ${f.summary?`<div class="bot-summary">${esc(f.summary)}</div>`:""}
+    ${f.key_finding?`<div class="bot-key"><b>Hallazgo clave:</b> ${esc(f.key_finding)}</div>`:""}
+    ${f.caveat?`<div class="bot-caveat"><b>Cautela:</b> ${esc(f.caveat)}</div>`:""}
+    ${tags.length?`<div class="bot-tags">${tags.join("")}</div>`:""}
+    ${actions}
+  </article>`;
+}
+function renderBotPanel(){
+  const panel=document.getElementById("botPanel");
+  if(!panel) return;
+  const locked=!BACKEND.online;
+  const status=document.getElementById("botStatus");
+  const lockedBox=document.getElementById("botLocked");
+  const body=document.getElementById("botBody");
+  const run=document.getElementById("botRun");
+  const meta=document.getElementById("botMeta");
+  const list=document.getElementById("botFindings");
+  if(!status || !lockedBox || !body || !run || !meta || !list) return;
+  if(locked){
+    status.className="bot-status";
+    status.textContent="Sin conectar";
+    lockedBox.hidden=false;
+    body.hidden=true;
+    run.disabled=true;
+    run.textContent="Buscar ahora";
+    meta.innerHTML="";
+    list.innerHTML="";
+    return;
+  }
+  lockedBox.hidden=true;
+  body.hidden=false;
+  const busy=botBusy();
+  const unavailable=Boolean(BOT.error);
+  const enabled=!(BOT.status && BOT.status.enabled===false) && !unavailable;
+  status.className="bot-status"+(unavailable?" bad":(busy?" busy":(enabled?" on":"")));
+  status.textContent=unavailable
+    ? "No disponible"
+    : (busy?"Buscando…":(BOT.loading?"Cargando…":(enabled?"Activo":"Pausado")));
+  run.disabled=busy || BOT.loading || !enabled || !botCanWrite();
+  run.textContent=busy?"Buscando…":"Buscar ahora";
+  const s=BOT.status||{};
+  const chips=[];
+  if(s.model) chips.push(`<span class="bot-chip">Modelo <b>${esc(s.model)}</b></span>`);
+  if(s.interval_hours) chips.push(`<span class="bot-chip">Cada <b>${esc(s.interval_hours)} h</b></span>`);
+  const last=botRunTime(s);
+  if(last) chips.push(`<span class="bot-chip">Último run <b>${esc(botDate(last))}</b></span>`);
+  if(s.counts && (s.counts.nuevo!=null || s.counts.new!=null)){
+    chips.push(`<span class="bot-chip">Nuevos <b>${esc(s.counts.nuevo!=null?s.counts.nuevo:s.counts.new)}</b></span>`);
+  }
+  if(s.next_run) chips.push(`<span class="bot-chip">Próximo <b>${esc(botDate(s.next_run))}</b></span>`);
+  meta.innerHTML=chips.join("");
+  if(BOT.error){
+    list.innerHTML=botErrorHTML(BOT.error);
+    return;
+  }
+  if(BOT.loading && !BOT.findings.length){
+    list.innerHTML=`<div class="bot-empty">Cargando hallazgos del bot…</div>`;
+    return;
+  }
+  const items=(BOT.findings||[]).filter(f=>String(f.status||"")!=="descartado");
+  if(!items.length){
+    list.innerHTML=`<div class="bot-empty"><b>Todavía no hay hallazgos.</b><br>Pulsa “Buscar ahora” para que el bot revise PubMed y noticias. También se ejecuta solo cada ${esc(s.interval_hours||12)} horas.</div>`;
+    return;
+  }
+  list.innerHTML=items.map(botFindingHTML).join("");
+}
+async function loadBot(){
+  if(!BACKEND.online){ botReset(); return; }
+  BOT.loading=true;
+  BOT.error="";
+  renderBotPanel();
+  try{
+    const [status,findings]=await Promise.all([
+      backendRequest("/api/bot/status"),
+      backendRequest("/api/bot/findings?limit=20")
+    ]);
+    if(!BACKEND.online) return;
+    BOT.status=status;
+    BOT.findings=(findings && findings.items)||[];
+    BOT.error="";
+    /* Si el bot ya estaba buscando cuando se abrió/recargó el panel,
+       seguir mostrando los hallazgos que van entrando. */
+    if(status && status.running && !BOT.poll){
+      BOT.running=true;
+      startBotPoll();
+    }
+  }catch(e){
+    if(e.status===404){
+      BOT.error="El backend conectado todavía no tiene el módulo del bot. Actualiza el backend para activarlo.";
+    } else {
+      BOT.error=e.message;
+    }
+  } finally {
+    BOT.loading=false;
+    renderBotPanel();
+  }
+}
+function startBotPoll(){
+  botStopPoll();
+  BOT.pollStarted=Date.now();
+  const tick=async()=>{
+    if(!BACKEND.online){
+      botStopPoll();
+      BOT.running=false;
+      renderBotPanel();
+      return;
+    }
+    if(BOT.pollBusy) return;
+    BOT.pollBusy=true;
+    try{
+      /* Mientras el backend busca, los hallazgos se insertan uno a uno.
+         Consultamos también la lista para mostrarlos sin esperar al final. */
+      const [status,findings]=await Promise.all([
+        backendRequest("/api/bot/status"),
+        backendRequest("/api/bot/findings?limit=20")
+      ]);
+      BOT.status=status;
+      if(findings && Array.isArray(findings.items)) BOT.findings=findings.items;
+      if(!status.running){
+        botStopPoll();
+        BOT.running=false;
+        await loadBot();
+        showToast("Búsqueda del bot terminada. Revisa los hallazgos.","ok");
+      } else {
+        BOT.running=true;
+        BOT.error="";
+        renderBotPanel();
+      }
+    }catch(e){
+      botStopPoll();
+      BOT.running=false;
+      BOT.error=e.message;
+      renderBotPanel();
+    } finally {
+      BOT.pollBusy=false;
+    }
+  };
+  BOT.poll=setInterval(tick,3500);
+  tick();
+}
+async function runBot(){
+  if(!BACKEND.online){ showToast("Conecta la biblioteca del equipo para usar el bot.","bad"); return; }
+  if(!botCanWrite()){ showToast("Tu usuario no tiene permiso para ejecutar el bot.","bad"); return; }
+  if(botBusy()) return;
+  BOT.running=true;
+  BOT.error="";
+  renderBotPanel();
+  try{
+    await backendRequest("/api/bot/run",{method:"POST"});
+    showToast("El bot está buscando papers y noticias. Puede tardar un momento.","ok");
+    startBotPoll();
+  }catch(e){
+    if(e.status===409){
+      showToast("El bot ya está buscando; espera a que termine.","ok");
+      startBotPoll();
+    } else {
+      BOT.running=false;
+      BOT.error=e.message;
+      renderBotPanel();
+      showToast(e.message,"bad");
+    }
+  }
+}
+async function markBotFinding(id,nextStatus){
+  if(!BACKEND.online || !botCanWrite()) return;
+  if(nextStatus!=="guardado" && nextStatus!=="descartado") return;
+  try{
+    const updated=await backendRequest(`/api/bot/findings/${encodeURIComponent(id)}`,{
+      method:"PATCH",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({status:nextStatus})
+    });
+    const item=(updated && updated.finding) ? updated.finding : updated;
+    const current=BOT.findings.find(f=>String(f.id)===String(id));
+    if(current && item) Object.assign(current,item);
+    if(nextStatus==="descartado"){
+      BOT.findings=BOT.findings.filter(f=>String(f.id)!==String(id));
+      showToast("Hallazgo descartado.","ok");
+    } else {
+      if(current) current.status="guardado";
+      showToast("Hallazgo guardado en el radar.","ok");
+    }
+    renderBotPanel();
+  }catch(e){
+    showToast(e.message,"bad");
+  }
+}
+function initBot(){
+  const run=document.getElementById("botRun");
+  if(run) run.onclick=runBot;
+  const list=document.getElementById("botFindings");
+  if(list){
+    list.onclick=(event)=>{
+      const btn=event.target.closest("[data-bot-act]");
+      if(!btn) return;
+      markBotFinding(btn.dataset.botId,btn.dataset.botAct);
+    };
+  }
+  renderBotPanel();
 }
 
 /* ---------------------------- SUBIDA AL EQUIPO -------------------- */
