@@ -127,9 +127,10 @@ Para conectarla:
 1. Abre **Documentos** y busca el bloque **Biblioteca del equipo**.
 2. Escribe la URL del backend. En local es `http://127.0.0.1:8010`; en producción debe ser una URL HTTPS, por ejemplo `https://observatorio-salud-api.onrender.com`.
 3. Ingresa el correo y la contraseña del backend. En la **demo local** el correo es `admin@observatorio.local` y la contraseña es la que definiste en `OBS_ADMIN_PASSWORD`; no uses la contraseña de demo en producción. En la nube, el administrador te crea tu propio usuario.
-4. Pulsa **Conectar**.
+4. Pulsa **Conectar**. También puedes usar el formulario **Conectar** que aparece dentro de **Radar del bot**, un poco más abajo; comparte la misma sesión.
+5. Si quieres que la sesión siga abierta al cerrar y volver a abrir el navegador, marca **Recordar sesión en este dispositivo**. En computadoras compartidas déjala desmarcada.
 
-La contraseña no se guarda. Solo se conserva la URL y el token de sesión. Si el token vence, la PWA vuelve a la biblioteca local y pide reconectar.
+La contraseña no se guarda. Se conserva la URL y el token de sesión: en `sessionStorage` (solo esta pestaña) por defecto, o en `localStorage` (todo el navegador) si marcas “Recordar sesión”. Si el token vence, la PWA vuelve a la biblioteca local y pide reconectar.
 
 **Importante:** `localhost` solo funciona en la computadora donde corre el backend. Para que Gonzalo vea los documentos desde otra computadora, el backend debe estar desplegado en Render (o en un servidor con URL HTTPS).
 

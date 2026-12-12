@@ -512,11 +512,24 @@ body.modal-open{overflow:hidden}
 .bot-note{font-size:10.5px;color:#8a95a5;line-height:1.45;margin-top:10px}
 .bot-empty{border:1px dashed #d5dce8;border-radius:8px;background:#fbfcfe;padding:14px;text-align:center;color:#6b7686;font-size:11.5px;line-height:1.5}
 .bot-error{border:1px solid #f1c2b5;border-radius:8px;background:#fff0ed;color:#a52a12;padding:9px 11px;font-size:11px;line-height:1.45}
+.tl-remember{display:flex!important;flex-direction:row!important;align-items:center;gap:6px;font-size:10px!important;font-weight:600!important;color:#6b7686!important;grid-column:1/-1;min-height:22px}
+.tl-remember input{width:14px!important;height:14px!important;min-width:14px;accent-color:#3a6fb0}
+.bot-connect-form{display:grid;grid-template-columns:minmax(190px,1.2fr) minmax(150px,1fr) minmax(140px,1fr) auto;gap:8px;align-items:end;margin-top:9px;border-top:1px dashed #dbe3ee;padding-top:10px}
+.bot-connect-form label{display:flex;flex-direction:column;gap:4px;font-size:9.5px;font-weight:800;color:#475569}
+.bot-connect-form input[type=url],.bot-connect-form input[type=email],.bot-connect-form input[type=password]{border:1px solid #d5dce8;border-radius:6px;height:31px;padding:0 8px;font:inherit;font-size:10.5px;color:#13213f;background:#fff;outline:none;width:100%;min-width:0}
+.bot-connect-form input:focus{border-color:#3a6fb0;box-shadow:0 0 0 2px rgba(58,111,176,.12)}
+.bot-connect-form .btn{margin:0;white-space:nowrap;height:31px}
+.bot-connect-form .tl-remember{grid-column:1/-1}
+.bot-connect-form .bot-error{grid-column:1/-1}
+.bot-connect-form .bot-error[hidden]{display:none}
+@media(max-width:1000px){.bot-connect-form{grid-template-columns:1fr 1fr}.bot-connect-form .btn{grid-column:1/-1;width:100%}}
 @media(max-width:800px){
   .bot-panel{padding:12px}
   .bot-head{flex-direction:column;gap:10px}
   .bot-actions{width:100%;justify-content:space-between}
   .bot-date{margin-left:0}
+  .bot-connect-form{grid-template-columns:1fr}
+  .bot-connect-form .btn{grid-column:auto;width:100%}
 }
 </style>
 
@@ -741,6 +754,7 @@ body.modal-open{overflow:hidden}
       <label>Correo<input id="backendEmail" type="email" placeholder="nombre@equipo.org" autocomplete="username"></label>
       <label>Contraseña<input id="backendPassword" type="password" placeholder="Tu contraseña del panel" autocomplete="current-password"></label>
       <button class="btn" id="backendConnect" type="submit">Conectar</button>
+      <label class="tl-remember"><input id="backendRemember" type="checkbox"> Recordar sesión en este dispositivo (no en equipos compartidos)</label>
     </form>
     <div class="tl-connected" id="backendConnected" hidden>
       <div>
@@ -750,7 +764,7 @@ body.modal-open{overflow:hidden}
       <button class="btn ghost" id="backendDisconnect" type="button">Desconectar</button>
     </div>
     <div class="tl-error" id="backendError" hidden></div>
-    <div class="tl-note">Con la conexión activa, la lista y las cargas van al servidor del equipo con control de acceso. Sin conexión, la biblioteca queda en este navegador. Los documentos son apoyo documental: no entrenan el modelo ni cambian el índice.</div>
+    <div class="tl-note">Con la conexión activa, la lista y las cargas van al servidor del equipo con control de acceso. Sin conexión, la biblioteca queda en este navegador. Puedes conectar aquí o en el <b>Radar del bot</b>; es la misma sesión. Los documentos son apoyo documental: no entrenan el modelo ni cambian el índice.</div>
     <details class="tl-guide">
       <summary>¿Qué URL, correo y contraseña uso?</summary>
       <div class="tl-guide-body">
@@ -775,6 +789,14 @@ body.modal-open{overflow:hidden}
     <div class="bot-locked" id="botLocked">
       <b>Conecta la biblioteca del equipo para activar el bot.</b>
       <span>El bot corre en el backend del equipo y guarda los hallazgos para revisión; no entrena el modelo ni cambia el índice.</span>
+      <form class="bot-connect-form" id="botConnectForm" autocomplete="on">
+        <label>URL del backend<input id="botUrl" type="url" placeholder="https://observatorio-salud-api.onrender.com" autocomplete="off" spellcheck="false"></label>
+        <label>Correo<input id="botEmail" type="email" placeholder="nombre@equipo.org" autocomplete="username"></label>
+        <label>Contraseña<input id="botPassword" type="password" placeholder="Tu contraseña del panel" autocomplete="current-password"></label>
+        <button class="btn" id="botConnect" type="submit">Conectar</button>
+        <label class="tl-remember"><input id="botRemember" type="checkbox" checked> Recordar sesión en este dispositivo (no en equipos compartidos)</label>
+        <div class="bot-error" id="botQuickError" hidden></div>
+      </form>
     </div>
     <div id="botBody" hidden>
       <div class="bot-meta" id="botMeta"></div>
@@ -2424,11 +2446,13 @@ document.getElementById("importData")?.addEventListener("click",showImportModal)
 /* ================================================================== */
 /* Biblioteca del equipo: conexión con el backend central             */
 /* ================================================================== */
-/* Solo se guarda la URL (localStorage) y el token (sessionStorage).   */
-/* La contraseña nunca se guarda ni se escribe en el HTML generado.    */
+/* La URL se guarda en localStorage; el token va a sessionStorage o,   */
+/* si el usuario marca “Recordar sesión”, a localStorage. La contraseña */
+/* nunca se guarda ni se escribe en el HTML generado.                  */
 
 const BACKEND_TOKEN_KEY = "os_backend_token";
 const BACKEND_URL_KEY = "os_backend_url";
+const BACKEND_REMEMBER_KEY = "os_backend_remember";
 const BACKEND_LOCAL_URL = "http://127.0.0.1:8010";
 const BACKEND_PROD_URL = "https://observatorio-salud-api.onrender.com";
 const BACKEND_DOC_LIMIT = 200;
@@ -2460,13 +2484,36 @@ function backendLoadSavedUrl(){
 function backendSaveUrl(url){
   try{ localStorage.setItem(BACKEND_URL_KEY, url); }catch(e){ /* almacenamiento no disponible */ }
 }
-function backendLoadToken(){
-  try{ return sessionStorage.getItem(BACKEND_TOKEN_KEY) || ""; }catch(e){ return ""; }
+function backendRememberPreferred(){
+  try{ return localStorage.getItem(BACKEND_REMEMBER_KEY)==="1"; }catch(e){ return false; }
 }
-function backendStoreToken(token){
+function backendSetRememberPreferred(value){
   try{
-    if(token) sessionStorage.setItem(BACKEND_TOKEN_KEY, token);
-    else sessionStorage.removeItem(BACKEND_TOKEN_KEY);
+    if(value) localStorage.setItem(BACKEND_REMEMBER_KEY,"1");
+    else localStorage.removeItem(BACKEND_REMEMBER_KEY);
+  }catch(e){ /* almacenamiento no disponible */ }
+}
+function backendLoadToken(){
+  try{
+    return localStorage.getItem(BACKEND_TOKEN_KEY) || sessionStorage.getItem(BACKEND_TOKEN_KEY) || "";
+  }catch(e){ return ""; }
+}
+function backendStoreToken(token, remember){
+  try{
+    if(token){
+      if(remember){
+        localStorage.setItem(BACKEND_TOKEN_KEY, token);
+        sessionStorage.removeItem(BACKEND_TOKEN_KEY);
+      } else {
+        sessionStorage.setItem(BACKEND_TOKEN_KEY, token);
+        localStorage.removeItem(BACKEND_TOKEN_KEY);
+      }
+      backendSetRememberPreferred(Boolean(remember));
+    } else {
+      localStorage.removeItem(BACKEND_TOKEN_KEY);
+      sessionStorage.removeItem(BACKEND_TOKEN_KEY);
+      backendSetRememberPreferred(false);
+    }
   }catch(e){ /* almacenamiento no disponible */ }
 }
 function backendNormalizeUrl(raw){
@@ -2572,7 +2619,7 @@ function renderBackendPanel(){
   }
   const button=document.getElementById("backendConnect");
   [document.getElementById("backendUrl"),document.getElementById("backendEmail"),
-   document.getElementById("backendPassword"),button].forEach(el=>{
+   document.getElementById("backendPassword"),document.getElementById("backendRemember"),button].forEach(el=>{
     if(el) el.disabled=Boolean(BACKEND.busy);
   });
   if(button) button.textContent=BACKEND.busy?"Conectando…":"Conectar";
@@ -2591,6 +2638,10 @@ function backendSessionExpired(){
   DOCS_MODE="local";
   DOC_SEARCH="";
   backendShowError("La sesión del backend venció. Vuelve a conectar para ver la biblioteca del equipo.");
+  const quickPass=document.getElementById("botPassword");
+  if(quickPass) quickPass.value="";
+  const remember=document.getElementById("backendRemember");
+  if(remember) remember.checked=false;
   renderBackendPanel();
   showToast("La sesión del backend venció. Ahora ves la biblioteca local; vuelve a conectar.","bad");
   botReset();
@@ -2694,6 +2745,8 @@ async function backendConnect(event){
     backendShowError("Escribe el correo y la contraseña del backend.");
     return;
   }
+  const rememberInput=document.getElementById("backendRemember");
+  const remember=Boolean(rememberInput && rememberInput.checked);
   BACKEND.busy=true;
   BACKEND.token="";
   backendStoreToken("");
@@ -2710,7 +2763,7 @@ async function backendConnect(event){
       body:JSON.stringify({email,password})
     });
     BACKEND.token=data.token;
-    backendStoreToken(data.token);
+    backendStoreToken(data.token, remember);
     BACKEND.user=data.user;
     BACKEND.admin=data.user && data.user.role==="admin";
     BACKEND.online=true;
@@ -2765,6 +2818,12 @@ async function backendDisconnect(){
   backendShowError("");
   const pass=document.getElementById("backendPassword");
   if(pass) pass.value="";
+  const quickPass=document.getElementById("botPassword");
+  if(quickPass) quickPass.value="";
+  const remember=document.getElementById("backendRemember");
+  if(remember) remember.checked=false;
+  const quickError=document.getElementById("botQuickError");
+  if(quickError){ quickError.textContent=""; quickError.hidden=true; }
   renderBackendPanel();
   botReset();
   await loadDocs();
@@ -2780,9 +2839,16 @@ function initBackendLibrary(){
   form.onsubmit=backendConnect;
   const disconnect=document.getElementById("backendDisconnect");
   if(disconnect) disconnect.onclick=backendDisconnect;
+  const token=backendLoadToken();
+  const remember=backendRememberPreferred();
+  const rememberInput=document.getElementById("backendRemember");
+  if(rememberInput) rememberInput.checked=remember;
+  const quickUrl=document.getElementById("botUrl");
+  if(quickUrl) quickUrl.value=BACKEND.url;
+  const quickRemember=document.getElementById("botRemember");
+  if(quickRemember) quickRemember.checked=remember || !token;
   initBot();
   renderBackendPanel();
-  const token=backendLoadToken();
   if(token && BACKEND.url){
     BACKEND.token=token;
     backendRestoreSession();
@@ -3072,9 +3138,71 @@ async function markBotFinding(id,nextStatus){
     showToast(e.message,"bad");
   }
 }
+async function botQuickConnect(event){
+  if(event && event.preventDefault) event.preventDefault();
+  const error=document.getElementById("botQuickError");
+  const showError=(message)=>{
+    if(!error) return;
+    if(message){ error.textContent=message; error.hidden=false; }
+    else { error.textContent=""; error.hidden=true; }
+  };
+  showError("");
+  const urlInput=document.getElementById("botUrl");
+  const emailInput=document.getElementById("botEmail");
+  const passInput=document.getElementById("botPassword");
+  if(!urlInput || !emailInput || !passInput){
+    showError("No se encontró el formulario de conexión.");
+    return;
+  }
+  let url;
+  try{
+    url=backendNormalizeUrl(urlInput.value);
+  }catch(e){
+    showError(e.message);
+    return;
+  }
+  const email=emailInput.value.trim();
+  const password=passInput.value;
+  if(!email || !password){
+    showError("Escribe el correo y la contraseña del backend.");
+    return;
+  }
+  const mainUrl=document.getElementById("backendUrl");
+  const mainEmail=document.getElementById("backendEmail");
+  const mainPass=document.getElementById("backendPassword");
+  const mainRemember=document.getElementById("backendRemember");
+  if(!mainUrl || !mainEmail || !mainPass){
+    showError("No se encontró el formulario principal de conexión.");
+    return;
+  }
+  mainUrl.value=url;
+  mainEmail.value=email;
+  mainPass.value=password;
+  if(mainRemember){
+    mainRemember.checked=Boolean(document.getElementById("botRemember") && document.getElementById("botRemember").checked);
+  }
+  const button=document.getElementById("botConnect");
+  if(button){ button.disabled=true; button.textContent="Conectando…"; }
+  try{
+    await backendConnect();
+    if(BACKEND.online){
+      passInput.value="";
+      showError("");
+    } else {
+      const mainError=document.getElementById("backendError");
+      showError((mainError && mainError.textContent) || "No se pudo conectar con el backend.");
+    }
+  }catch(e){
+    showError(e.message || "No se pudo conectar con el backend.");
+  } finally {
+    if(button){ button.disabled=false; button.textContent="Conectar"; }
+  }
+}
 function initBot(){
   const run=document.getElementById("botRun");
   if(run) run.onclick=runBot;
+  const connect=document.getElementById("botConnectForm");
+  if(connect) connect.onsubmit=botQuickConnect;
   const list=document.getElementById("botFindings");
   if(list){
     list.onclick=(event)=>{

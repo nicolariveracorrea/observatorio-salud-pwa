@@ -45,8 +45,9 @@ La sección **Documentos** permite conectar la PWA con el backend FastAPI para c
 
 - URL local: `http://127.0.0.1:8010`
 - URL de producción: la que entregue Render al desplegar `14_Backend` (HTTPS)
-- La contraseña no se almacena; solo se guarda el token de sesión.
+- La contraseña no se almacena; solo se guarda el token de sesión. Por defecto va en `sessionStorage`; si se marca **Recordar sesión** (en la biblioteca o en el radar), va en `localStorage`.
+- El radar incluye su propio formulario **Conectar**, con la misma sesión de la biblioteca, para no tener que subir a buscar el formulario principal.
 - Vista previa: PDF, imágenes y texto; DOCX se descarga.
 - Duplicados: se avisa por nombre y tamaño antes de subir.
-- **Radar del bot:** búsqueda autónoma cada 5 horas en PubMed y Google News, resumen con NVIDIA y autoguardado en Documentos. Se puede lanzar con “Buscar ahora”; los hallazgos se pueden guardar o descartar. No entrenan ni cambian el modelo.
+- **Radar del bot:** búsqueda autónoma cada 5 horas en PubMed y Google News, resumen con NVIDIA y autoguardado en Documentos. Se puede lanzar con “Buscar ahora”; cada hallazgo se puede abrir en Documentos o descartar. No entrenan ni cambian el modelo.
 - Los documentos son evidencia documental: no entrenan ni cambian el modelo.
