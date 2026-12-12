@@ -404,6 +404,23 @@ body.modal-open{overflow:hidden}
 .file-drop b{display:block;color:#13213f;font-size:13px;margin-bottom:3px}
 .file-drop small{color:var(--muted);font-size:10.5px}
 @media (max-width:800px){.card-actions{width:100%}.card-actions .btn{flex:1}.modal-body{padding:14px}.doc-row{grid-template-columns:30px minmax(0,1fr)}.doc-actions{grid-column:1/-1;justify-content:flex-start}.doc-search{width:100%;min-width:0}.sc-evidence{font-size:10px}.doc-form{grid-template-columns:1fr}}
+/* V6: simulador compacto y legible */
+#c-scenario .sc-viz{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:20px;align-items:start;margin-top:10px}
+#c-scenario .sc-viz-main{min-width:0}
+#c-scenario .sc-viz-title{font-size:10.5px;font-weight:700;color:#42526b;margin:0 0 3px;letter-spacing:.04em;text-transform:uppercase}
+#c-scenario .sc-chart{width:100%;height:auto;display:block}
+#c-scenario .sc-viz-side{min-width:0;border-left:1px solid #e3e8f0;padding-left:18px}
+#c-scenario .comp-row{display:grid;grid-template-columns:88px minmax(0,1fr) 128px;gap:10px;align-items:center;margin:9px 0}
+#c-scenario .comp-bars{display:flex;flex-direction:column;gap:3px}
+#c-scenario .comp-track{height:7px;background:#eef2f7;border-radius:4px;overflow:hidden}
+#c-scenario .comp-fill{height:100%;border-radius:4px}
+#c-scenario .comp-val{font-size:10.5px;line-height:1.35;text-align:right;color:#42526b;white-space:nowrap}
+#c-scenario .comp-val b{display:block;font-size:10px}
+#c-scenario .comp-title{margin-top:0}
+#c-scenario .comp-legend{margin-bottom:6px}
+#c-scenario .comp-hint{font-size:10px;color:#6b7686;margin-top:8px;line-height:1.35}
+@media(max-width:900px){#c-scenario .sc-viz{grid-template-columns:1fr}#c-scenario .sc-viz-side{border-left:0;border-top:1px solid #e3e8f0;padding-left:0;padding-top:12px}}
+@media(max-width:600px){#c-scenario .sc-chart text{font-size:13px}#c-scenario .comp-row{grid-template-columns:76px minmax(0,1fr) 112px;gap:7px}#c-scenario .comp-val{font-size:9.5px}}
 </style>
 
 <link rel="manifest" href="manifest.webmanifest">
@@ -2918,8 +2935,9 @@ function renderScenario(){
     const fa=a==null?0:Math.max(0,Math.min(100,a));
     const fs=s==null?0:Math.max(0,Math.min(100,s));
     const delta=(a!=null&&s!=null)?s-a:null;
-    const dcol=delta==null?"#6b7686":(delta<=0?"#2e9e6a":"#e4572e");
-    const dtxt=delta==null?"sin dato":`${delta<0?"−":"+"}${fmt(Math.abs(delta),1)} pts`;
+    const noChange=delta!=null&&Math.abs(delta)<0.05;
+    const dcol=delta==null?"#6b7686":(noChange?"#6b7686":(delta<0?"#2e9e6a":"#e4572e"));
+    const dtxt=delta==null?"sin dato":(noChange?"sin cambio":`${delta<0?"−":"+"}${fmt(Math.abs(delta),1)} pts`);
     return `<div class="comp-row">
       <div class="comp-label">${label}</div>
       <div class="comp-bars">
@@ -2929,30 +2947,39 @@ function renderScenario(){
       <div class="comp-val">${a==null?"sin dato":fmt(a,1)} → ${s==null?"sin dato":fmt(s,1)}<b style="color:${dcol}">${dtxt}</b></div>
     </div>`;
   }).join("");
+  const pmMissing = c.pm25==null;
   box.innerHTML=`
     <div class="sc-kpis">
       <div class="sc-kpi"><small>Cambio</small><b>${diff>=0?"+":""}${fmt(diff,1)} pts</b></div>
       <div class="sc-kpi"><small>Cambio relativo</small><b>${pct>=0?"+":""}${fmt(pct,1)} %</b></div>
       <div class="sc-kpi"><small>Territorios en alerta alta</small><b>${alert0} → ${alert1}</b></div>
     </div>
-    <svg viewBox="0 0 ${W} ${H}" class="sc-chart" role="img" aria-label="Trayectoria del índice: actual vs. escenario">
-      <defs><linearGradient id="scGap" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#2e9e6a" stop-opacity="0.18"/>
-        <stop offset="100%" stop-color="#2e9e6a" stop-opacity="0.03"/>
-      </linearGradient></defs>
-      ${grid}${xlab}
-      <path d="${area}" fill="url(#scGap)" stroke="none"/>
-      <polyline points="${pts0}" fill="none" stroke="#718096" stroke-width="1.8" stroke-dasharray="5 4"/>
-      <polyline points="${pts1}" fill="none" stroke="#2e9e6a" stroke-width="2.4"/>
-      ${dots0}${dots1}
-      <text x="${px(actual.length-1)+6}" y="${yv(actual[actual.length-1])+3}" font-size="8.5" fill="#718096" font-weight="600">${fmt(actual[actual.length-1],1)}</text>
-      <text x="${px(scenario.length-1)+6}" y="${yv(scenario[scenario.length-1])+3}" font-size="8.5" fill="#2e9e6a" font-weight="600">${fmt(scenario[scenario.length-1],1)}</text>
-      <text x="${L}" y="10" font-size="8" fill="#718096">— — Actual</text>
-      <text x="${L+78}" y="10" font-size="8" fill="#2e9e6a">── Escenario</text>
-    </svg>
-    <div class="comp-title">Componentes del índice (percentil 0–100)</div>
-    <div class="comp-legend"><span><i style="background:#b9c3d4"></i>Actual</span><span><i style="background:#2e9e6a"></i>Escenario</span></div>
-    ${compRows}
+    <div class="sc-viz">
+      <div class="sc-viz-main">
+        <div class="sc-viz-title">Trayectoria del índice</div>
+        <svg viewBox="0 0 ${W} ${H}" class="sc-chart" role="img" aria-label="Trayectoria del índice: actual vs. escenario">
+          <defs><linearGradient id="scGap" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2e9e6a" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="#2e9e6a" stop-opacity="0.03"/>
+          </linearGradient></defs>
+          ${grid}${xlab}
+          <path d="${area}" fill="url(#scGap)" stroke="none"/>
+          <polyline points="${pts0}" fill="none" stroke="#718096" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <polyline points="${pts1}" fill="none" stroke="#2e9e6a" stroke-width="2.4"/>
+          ${dots0}${dots1}
+          <text x="${px(actual.length-1)+6}" y="${yv(actual[actual.length-1])+3}" font-size="8.5" fill="#718096" font-weight="600">${fmt(actual[actual.length-1],1)}</text>
+          <text x="${px(scenario.length-1)+6}" y="${yv(scenario[scenario.length-1])+3}" font-size="8.5" fill="#2e9e6a" font-weight="600">${fmt(scenario[scenario.length-1],1)}</text>
+          <text x="${L}" y="10" font-size="8" fill="#718096">— — Actual</text>
+          <text x="${L+78}" y="10" font-size="8" fill="#2e9e6a">── Escenario</text>
+        </svg>
+      </div>
+      <div class="sc-viz-side">
+        <div class="comp-title">Componentes del índice <span style="font-weight:400;color:#718096">(percentil 0–100)</span></div>
+        <div class="comp-legend"><span><i style="background:#b9c3d4"></i>Actual</span><span><i style="background:#2e9e6a"></i>Escenario</span></div>
+        ${compRows}
+        ${pmMissing?`<div class="comp-hint"><b>PM2.5:</b> sin medición en la línea base; el escenario no lo estima.</div>`:""}
+      </div>
+    </div>
     <div class="sc-note">Línea base: ${MONTHS[base.m-1]} ${base.y} (último mes con índice). Proyección ilustrativa a ${year}.
       Los tres deslizadores recalculan el índice: PM2.5 y pobreza bajan su componente, y el deslizador de <b>mortalidad (salud)</b> reduce el componente de mortalidad; el agua por red pública se mantiene porque no hay una intervención propuesta.
       El índice es descriptivo; el modelo ambiental no generaliza, así que esto <b>no</b> es una predicción validada ni un efecto causal.</div>`;
