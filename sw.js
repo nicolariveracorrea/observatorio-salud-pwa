@@ -3,7 +3,7 @@
    - Las navegaciones usan red primero (para recibir actualizaciones);
      si no hay internet, responde con la copia guardada. */
 
-const CACHE = "observatorio-salud-v12";
+const CACHE = "observatorio-salud-v13";
 const ASSETS = [
   "./",
   "./index.html",

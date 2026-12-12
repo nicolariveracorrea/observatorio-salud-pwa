@@ -531,6 +531,45 @@ body.modal-open{overflow:hidden}
   .bot-connect-form{grid-template-columns:1fr}
   .bot-connect-form .btn{grid-column:auto;width:100%}
 }
+
+/* V9: arquitectura de datos y modelo */
+.arch-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.arch-head>div{flex:1;min-width:0}
+.arch-head .pill{flex:0 0 auto;margin-top:2px}
+.arch-flow{display:grid;grid-template-columns:1fr 22px 1fr 22px 1.12fr 22px 1fr;gap:6px;align-items:stretch;margin-top:14px}
+.arch-step{position:relative;border:1px solid #e3e8f0;border-top:3px solid #3a6fb0;border-radius:9px;background:#fbfcfe;padding:12px 11px;min-width:0;display:flex;flex-direction:column}
+.arch-step.prep{border-top-color:#2e9e6a}
+.arch-step.model{border-top-color:#7a5cb8}
+.arch-step.decision{border-top-color:#e07a2a}
+.arch-num{font-size:9px;font-weight:800;color:#9aa7b8;letter-spacing:.08em;margin-bottom:3px}
+.arch-step h3{font-size:11.5px;line-height:1.25;color:#1b2535;margin:0 0 6px}
+.arch-step p{font-size:9.5px;line-height:1.45;color:#6b7686;margin:0 0 7px}
+.arch-arrow{display:flex;align-items:center;justify-content:center;color:#9aa7b8;font-size:18px;font-weight:800;line-height:1}
+.arch-chips{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 8px}
+.arch-chips span{font-size:8.5px;line-height:1.2;padding:3px 5px;border-radius:999px;background:#eef3fa;border:1px solid #dbe5f1;color:#3a4a63;white-space:nowrap}
+.arch-src{font-size:8.5px;line-height:1.4;color:#8a95a5;margin-top:auto;border-top:1px dashed #e3e8f0;padding-top:6px}
+.arch-list{margin:0;padding-left:14px;color:#475569;font-size:9.5px;line-height:1.5}
+.arch-list li{margin:3px 0}
+.arch-split{margin-top:auto;background:#f1f5fa;border-radius:5px;padding:5px 6px;font-size:8.5px;line-height:1.4;color:#42526b;font-weight:700}
+.arch-model{display:flex;align-items:center;justify-content:space-between;gap:5px;border:1px solid #e3e8f0;border-radius:5px;background:#fff;padding:4px 5px;margin:3px 0;font-size:9px;color:#475569}
+.arch-model b{font-size:8.5px;color:#6b7686;font-weight:700;text-align:right;white-space:nowrap}
+.arch-model.win{border-color:#bfe3cf;background:#f1faf5}
+.arch-model.win span,.arch-model.win b{color:#1b6b46}
+.arch-small{font-size:8.5px;line-height:1.4;color:#8a5d00;margin-top:6px}
+.arch-evidence{margin-top:12px;border:1px dashed #cfd9e6;border-radius:9px;background:#fffdf7;padding:10px 12px}
+.arch-evidence-label{font-size:8.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8a5d00;margin-bottom:6px}
+.arch-evidence-flow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;color:#475569;font-size:9.5px;font-weight:700}
+.arch-evidence-flow span{background:#fff;border:1px solid #eadfca;border-radius:5px;padding:4px 6px}
+.arch-evidence-flow i{font-style:normal;color:#b08a4a}
+.arch-evidence p{font-size:9.5px;line-height:1.5;color:#6b7686;margin:6px 0 0}
+.arch-decision{margin-top:12px;border:1px solid #dbe5f1;border-radius:9px;background:#f7f9fc;padding:11px 12px}
+.arch-decision-title{font-size:11px;font-weight:800;color:#1b2535;margin-bottom:7px}
+.arch-decision-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.arch-decision-grid b{display:block;font-size:9.5px;color:#3a6fb0;margin-bottom:3px}
+.arch-decision-grid p{font-size:9px;line-height:1.45;color:#5b6778;margin:0}
+.arch-note{margin-top:10px;font-size:9.5px;line-height:1.5;color:#6b7686;border-left:3px solid #7a5cb8;padding-left:9px}
+@media(max-width:1100px){.arch-flow{grid-template-columns:1fr}.arch-arrow{height:16px;transform:rotate(90deg)}}
+@media(max-width:800px){.arch-decision-grid{grid-template-columns:1fr}.arch-evidence-flow{line-height:1.6}}
 </style>
 
 <link rel="manifest" href="manifest.webmanifest">
@@ -557,6 +596,7 @@ body.modal-open{overflow:hidden}
     <a data-t="c-index"><i></i>Índice integrador</a>
     <a data-t="c-guide"><i></i>Cómo leer</a>
     <a data-t="prediccion"><i></i>Predicción</a>
+    <a data-t="c-arch"><i></i>Arquitectura</a>
     <a data-t="c-map"><i></i>Mapa de riesgo</a>
     <a data-t="c-rank"><i></i>Alertas</a>
     <a data-t="c-trend"><i></i>Tendencias</a>
@@ -619,6 +659,7 @@ body.modal-open{overflow:hidden}
       <tr><td>Factores ambientales</td><td>PM2.5, temperatura y precipitación del territorio y año seleccionados, con su mini serie.</td><td>La cifra grande es el último mes con dato del año elegido; debajo se indica cuántos de los 12 meses tienen fuente.</td><td>El PM2.5 satelital es un proxy: no sustituye la medición oficial OEFA ni permite atribuir casos individuales.</td></tr>
       <tr><td>Indicadores socioeconómicos</td><td>Pobreza monetaria y agua por red pública (y saneamiento solo en 2024).</td><td>La línea vertical marca el promedio nacional; la barra muestra el valor del territorio elegido.</td><td>Son datos anuales: se repiten en los 12 meses porque la fuente solo publica una vez al año.</td></tr>
       <tr><td>Evaluación predictiva</td><td>Qué tan bien predijo el modelo la mortalidad del mes siguiente en 2021–2022.</td><td>El AUC 0,915 es de la persistencia (el valor del mes previo); el ambiente alcanza AUC 0,509–0,627 y R² negativo.</td><td>No autoriza a priorizar territorios con el modelo ambiental ni a usarlo como alerta temprana.</td></tr>
+      <tr><td>Arquitectura de datos y modelo</td><td>La ruta real: panel estructurado → preparación → Random Forest / Gradient Boosting → evaluación temporal → índice descriptivo y revisión humana. También muestra la vía documental del bot.</td><td>Sirve para explicar de dónde salen los datos, qué modelos se compararon y en qué se basa la decisión. El deep learning (LLM) solo resume papers; no alimenta el modelo predictivo.</td><td>No es un diagrama de deep learning predictivo ni una validación causal. Random Forest y Gradient Boosting se evaluaron, pero no superaron a la persistencia.</td></tr>
       <tr><td>Simulador de escenarios</td><td>Cómo cambiaría el índice si bajan el PM2.5, la pobreza y la mortalidad (variable salud) el porcentaje indicado.</td><td>Tres deslizadores recalculan el índice: PM2.5, pobreza y mortalidad. Dos barras verticales comparan el índice actual con el proyectado; una franja resume el cambio en puntos, el porcentaje y los territorios en alerta alta (índice ≥ 60).</td><td>No es una predicción ni una intervención causal validada: no promete que bajar esos indicadores produzca ese resultado.</td></tr>
       <tr><td>Carga de datos y documentos</td><td>Permite añadir años o corregir celdas con CSV/XLSX y guardar papers, informes o notas en una biblioteca local.</td><td>Los datos se validan y se aplican solo en este navegador; el índice se recalcula en los periodos afectados. Los documentos quedan disponibles como evidencia de lectura, también junto al simulador.</td><td>Los documentos no entrenan el modelo ni cambian el índice; no reemplazan una fuente oficial ni una validación estadística.</td></tr>
       <tr><td>Cobertura (heatmap)</td><td>Qué porcentaje de departamentos tiene dato de cada variable en cada año.</td><td>Celda oscura = más departamentos con dato; celda clara o vacía = poca o ninguna cobertura.</td><td>No mide la calidad del dato ni implica que el país entero esté representado.</td></tr>
@@ -639,6 +680,88 @@ body.modal-open{overflow:hidden}
     <span class="pill">Evaluación nacional · temporal 2021–2022</span>
   </div>
   <div id="predictive"></div>
+</section>
+
+<section class="card" id="c-arch" style="margin-bottom:16px">
+  <div class="arch-head">
+    <div>
+      <h2>Arquitectura de datos y modelo</h2>
+      <div class="sub">Ruta real: panel estructurado → preparación → Random Forest / Gradient Boosting → evaluación temporal → decisión. El deep learning se usa solo para resumir evidencia documental.</div>
+    </div>
+    <span class="pill warn">ML clásico · sin deep learning predictivo</span>
+  </div>
+
+  <div class="arch-flow">
+    <div class="arch-step src">
+      <div class="arch-num">01</div>
+      <h3>Datos de entrada</h3>
+      <p>Panel mensual por departamento, 2014–2025.</p>
+      <div class="arch-chips">
+        <span>Mortalidad</span><span>Morbilidad</span><span>PM2.5</span>
+        <span>Temperatura</span><span>Precipitación</span><span>Pobreza</span><span>Agua</span>
+      </div>
+      <div class="arch-small" style="color:#6b7686">25 departamentos · 12 meses · 3 600 celdas</div>
+      <div class="arch-src">MINSA · SINADEF · OEFA · SENAMHI · INEI</div>
+    </div>
+
+    <div class="arch-arrow" aria-hidden="true">→</div>
+
+    <div class="arch-step prep">
+      <div class="arch-num">02</div>
+      <h3>Preparación</h3>
+      <ul class="arch-list">
+        <li>Lags de mortalidad, PM2.5, temperatura y lluvia.</li>
+        <li>Pobreza y agua del año previo.</li>
+        <li>Estacionalidad (mes sin/cos).</li>
+      </ul>
+      <div class="arch-split">Train 2017–2020<br>Test 2021–2022</div>
+    </div>
+
+    <div class="arch-arrow" aria-hidden="true">→</div>
+
+    <div class="arch-step model">
+      <div class="arch-num">03</div>
+      <h3>Modelos comparados</h3>
+      <div class="arch-model win"><span>Persistencia</span><b>AUC 0,915</b></div>
+      <div class="arch-model"><span>Random Forest</span><b>evaluado</b></div>
+      <div class="arch-model"><span>Gradient Boosting</span><b>evaluado</b></div>
+      <div class="arch-model"><span>Ridge / logística</span><b>evaluado</b></div>
+      <div class="arch-small">Mejor AUC ambiental: 0,509 · mejor R²: −0,535. No supera a la persistencia.</div>
+    </div>
+
+    <div class="arch-arrow" aria-hidden="true">→</div>
+
+    <div class="arch-step decision">
+      <div class="arch-num">04</div>
+      <h3>Capa de decisión</h3>
+      <ul class="arch-list">
+        <li>Índice descriptivo 0–100 (percentiles).</li>
+        <li>Mapa y alertas ≥ 60.</li>
+        <li>Simulador de escenarios.</li>
+        <li>Revisión humana.</li>
+      </ul>
+      <div class="arch-split">Decisión descriptiva<br>no causal</div>
+    </div>
+  </div>
+
+  <div class="arch-evidence">
+    <div class="arch-evidence-label">Vía paralela · no alimenta el modelo predictivo</div>
+    <div class="arch-evidence-flow">
+      <span>PubMed / Google News</span><i>→</i><span>LLM NVIDIA · resumen (deep learning)</span><i>→</i><span>Documentos</span>
+    </div>
+    <p>El bot usa un modelo de lenguaje para resumir papers y noticias. Es evidencia de lectura para revisión humana: <b>no entrena el modelo, no cambia el índice y no toma decisiones clínicas</b>.</p>
+  </div>
+
+  <div class="arch-decision">
+    <div class="arch-decision-title">¿En qué datos se toman las decisiones?</div>
+    <div class="arch-decision-grid">
+      <div><b>Índice y alertas</b><p>Usan los percentiles de mortalidad, pobreza, falta de agua y PM2.5 del territorio y periodo. Alerta alta = índice ≥ 60.</p></div>
+      <div><b>Modelo predictivo</b><p>Se evalúa con mortalidad del mes siguiente, pero no se usa como alerta: la persistencia gana y el modelo ambiental no generaliza.</p></div>
+      <div><b>Simulador</b><p>Recalcula el índice con reducciones supuestas de PM2.5, pobreza y mortalidad. Es un ejercicio mecánico, no una predicción causal.</p></div>
+    </div>
+  </div>
+
+  <div class="arch-note"><b>Ruta real:</b> datos estructurados → Random Forest / Gradient Boosting (evaluados) → comparación temporal → índice descriptivo y revisión humana. <b>No hay un modelo deep learning predictivo:</b> el LLM solo resume evidencia documental.</div>
 </section>
 
 <section class="grid">
@@ -1149,7 +1272,7 @@ function renderIndex(){
 /* ------------------------------------------------------------------ */
 /* Guía "cómo se lee" por tarjeta                                     */
 /* ------------------------------------------------------------------ */
-const HOWTO_IDS=["c-index","c-guide","prediccion","c-map","c-rank","c-trend","c-env","c-socio","c-model","c-extended","c-coverage","c-scenario","c-table","c-docs"];
+const HOWTO_IDS=["c-index","c-guide","prediccion","c-arch","c-map","c-rank","c-trend","c-env","c-socio","c-model","c-extended","c-coverage","c-scenario","c-table","c-docs"];
 function howtoHTML(id){
   const L=IND[st.ind].label, per=periodLabel();
   const T={
@@ -1161,6 +1284,7 @@ function howtoHTML(id){
     "c-trend":`<b>Evolución mensual / anual.</b> Muestra los valores observados mes a mes (o año a año) de ${L} en el territorio elegido. Los huecos son periodos sin dato: no se interpoló nada. Si el territorio es Nacional, el promedio es simple y puede cambiar de composición si varía el número de departamentos con dato.`,
     "c-env":"<b>Factores ambientales.</b> El número grande es el último mes con dato del año elegido; la mini serie muestra los 12 meses y debajo se indica cuántos tienen fuente. El PM2.5 satelital es un proxy: no sustituye la medición oficial OEFA.",
     "c-socio":"<b>Indicadores socioeconómicos.</b> Barras anuales de pobreza y agua por red pública; la línea vertical marca el promedio nacional cuando se elige un departamento. Son datos anuales: se repiten en los 12 meses porque la fuente publica una sola vez al año.",
+    "c-arch":"<b>Arquitectura de datos y modelo.</b> Muestra la ruta real: datos estructurados por departamento y mes → preparación de lags y estacionalidad → Random Forest, Gradient Boosting y otros modelos comparados → evaluación temporal 2021–2022 → índice descriptivo y revisión humana. El deep learning (LLM de NVIDIA) se usa solo para resumir papers y noticias en la vía documental; no entrena el modelo predictivo ni cambia el índice. La decisión se basa en los cuatro componentes del índice, no en una predicción ambiental.",
     "c-model":"<b>Modelo (predicción a 1 mes).</b> Resumen de la evaluación temporal 2021–2022: la persistencia (usar el valor del mes previo) ganó; los modelos con variables ambientales quedaron con R² negativo. Se muestra como control metodológico, no como herramienta de alerta.",
     "c-extended":"<b>Datos ampliados.</b> Inventario de las fuentes incorporadas (PISCO, PM2.5 satelital, PM10 y PM2.5 de OEFA, ASMR) con sus observaciones, departamentos y periodo. Sirve para dimensionar la cobertura real antes de comparar territorios.",
     "c-coverage":"<b>Cobertura de la base.</b> Cada celda es el porcentaje de departamentos con al menos un dato de esa variable en ese año. Léalo antes de comparar: donde la celda está clara, la comparación se basa en pocos departamentos.",
