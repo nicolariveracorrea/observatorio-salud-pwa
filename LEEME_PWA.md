@@ -137,10 +137,11 @@ La contraseña no se guarda. Solo se conserva la URL y el token de sesión. Si e
 
 Con la biblioteca del equipo conectada, dentro de **Documentos** aparece el panel **Radar del bot**. Es una búsqueda autónoma, no un chat: no hay que escribirle instrucciones.
 
-- Corre cada 12 horas y también se puede lanzar con **Buscar ahora**.
+- Corre cada 5 horas y también se puede lanzar con **Buscar ahora**.
 - Busca papers en PubMed y noticias en Google News sobre aire/PM2.5, clima, agua y saneamiento, pobreza, vigilancia y aprendizaje automático.
 - Resume cada resultado con NVIDIA y muestra fuente, fecha, relevancia, resumen, hallazgo clave y cautela.
-- Puedes **Guardar** o **Descartar** cada hallazgo. Guardar lo deja en el radar; no lo convierte en un documento de la biblioteca.
+- Guarda **automáticamente** cada hallazgo como documento Markdown en **Documentos**, sin pulsar Guardar. Aparece como **“Guardado en Documentos”** con un enlace **Ver en Documentos**. El botón **Guardar** queda solo como respaldo para un hallazgo pendiente; **Descartar** lo retira del radar.
+- No duplica documentos: usa el SHA-256 del contenido. Si no puede guardar, el hallazgo queda pendiente para el siguiente run o el siguiente arranque.
 - Los resúmenes son automáticos y pueden contener errores. **No entrenan el modelo ni cambian el índice.**
 
 Si el panel dice **“No disponible”**, el backend conectado no tiene el módulo del bot, le falta `OBS_NVIDIA_API_KEY` o está caído. La PWA pública solo podrá usar el radar cuando el backend esté desplegado con la clave configurada.

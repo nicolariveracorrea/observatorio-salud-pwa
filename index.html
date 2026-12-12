@@ -765,7 +765,7 @@ body.modal-open{overflow:hidden}
       <div>
         <div class="bot-kicker">Búsqueda autónoma</div>
         <h3>Radar del bot</h3>
-        <div class="bot-sub" id="botSub">Busca papers y noticias cada 12 horas, los resume y los deja aquí para revisión. No necesita instrucciones.</div>
+        <div class="bot-sub" id="botSub">Busca papers y noticias cada 5 horas y guarda solo los hallazgos en Documentos.</div>
       </div>
       <div class="bot-actions">
         <span class="bot-status" id="botStatus">Sin conectar</span>
@@ -779,7 +779,7 @@ body.modal-open{overflow:hidden}
     <div id="botBody" hidden>
       <div class="bot-meta" id="botMeta"></div>
       <div class="bot-findings" id="botFindings"></div>
-      <div class="bot-note" id="botNote">Los hallazgos son resúmenes automáticos de PubMed y noticias; pueden contener errores. Revísalos antes de usarlos. No alimentan el modelo ni modifican el índice.</div>
+      <div class="bot-note" id="botNote">El bot guarda solo sus hallazgos en Documentos. Los resúmenes son automáticos de PubMed y noticias; pueden contener errores. Revísalos antes de usarlos. No alimentan el modelo ni modifican el índice.</div>
     </div>
   </div>
   <div id="docsList"></div>
@@ -2858,15 +2858,24 @@ function botFindingHTML(f){
   if(f.evidence_type) tags.push(`<span class="bot-tag">${esc(f.evidence_type)}</span>`);
   if(f.published) tags.push(`<span class="bot-tag">${esc(botDate(f.published))}</span>`);
   const saved=String(f.status||"")==="guardado";
-  const actions=botCanWrite()
-    ? `<div class="bot-finding-actions">
-        ${saved
-          ? `<span class="bot-saved">Guardado en el radar</span>`
-          : `<button class="btn ghost" data-bot-act="guardado" data-bot-id="${id}" type="button">Guardar</button>`}
+  const docsLink=`<a class="btn ghost" href="#docsList" style="text-decoration:none;display:inline-flex;align-items:center">Ver en Documentos</a>`;
+  let actions="";
+  if(saved){
+    actions=`<div class="bot-finding-actions">
+        <span class="bot-saved">Guardado en Documentos</span>
+        ${docsLink}
+        ${botCanWrite()?`<button class="btn ghost" data-bot-act="descartado" data-bot-id="${id}" type="button">Descartar</button>`:""}
+        ${url?`<a class="btn ghost" href="${esc(url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center">Abrir fuente</a>`:""}
+      </div>`;
+  } else if(botCanWrite()){
+    actions=`<div class="bot-finding-actions">
+        <button class="btn ghost" data-bot-act="guardado" data-bot-id="${id}" type="button">Guardar</button>
         <button class="btn ghost" data-bot-act="descartado" data-bot-id="${id}" type="button">Descartar</button>
         ${url?`<a class="btn ghost" href="${esc(url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center">Abrir fuente</a>`:""}
-      </div>`
-    : (url?`<div class="bot-finding-actions"><a class="btn ghost" href="${esc(url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center">Abrir fuente</a></div>`:"");
+      </div>`;
+  } else if(url){
+    actions=`<div class="bot-finding-actions"><a class="btn ghost" href="${esc(url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center">Abrir fuente</a></div>`;
+  }
   return `<article class="bot-finding">
     <div class="bot-finding-top">
       <span class="bot-source">${esc(f.source||"Fuente")}</span>
@@ -2935,7 +2944,7 @@ function renderBotPanel(){
   }
   const items=(BOT.findings||[]).filter(f=>String(f.status||"")!=="descartado");
   if(!items.length){
-    list.innerHTML=`<div class="bot-empty"><b>Todavía no hay hallazgos.</b><br>Pulsa “Buscar ahora” para que el bot revise PubMed y noticias. También se ejecuta solo cada ${esc(s.interval_hours||12)} horas.</div>`;
+    list.innerHTML=`<div class="bot-empty"><b>Todavía no hay hallazgos.</b><br>Pulsa “Buscar ahora” para que el bot revise PubMed y noticias. También se ejecuta solo cada ${esc(s.interval_hours||5)} horas y guarda sus hallazgos en Documentos.</div>`;
     return;
   }
   list.innerHTML=items.map(botFindingHTML).join("");
@@ -2996,7 +3005,8 @@ function startBotPoll(){
         botStopPoll();
         BOT.running=false;
         await loadBot();
-        showToast("Búsqueda del bot terminada. Revisa los hallazgos.","ok");
+        if(BACKEND.online) await loadBackendDocs();
+        showToast("Búsqueda del bot terminada. Revisa los hallazgos guardados en Documentos.","ok");
       } else {
         BOT.running=true;
         BOT.error="";
@@ -3054,7 +3064,8 @@ async function markBotFinding(id,nextStatus){
       showToast("Hallazgo descartado.","ok");
     } else {
       if(current) current.status="guardado";
-      showToast("Hallazgo guardado en el radar.","ok");
+      if(BACKEND.online) await loadBackendDocs();
+      showToast("Hallazgo guardado en Documentos.","ok");
     }
     renderBotPanel();
   }catch(e){

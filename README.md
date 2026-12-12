@@ -48,5 +48,5 @@ La sección **Documentos** permite conectar la PWA con el backend FastAPI para c
 - La contraseña no se almacena; solo se guarda el token de sesión.
 - Vista previa: PDF, imágenes y texto; DOCX se descarga.
 - Duplicados: se avisa por nombre y tamaño antes de subir.
-- **Radar del bot:** búsqueda autónoma cada 12 horas en PubMed y Google News, resumen con NVIDIA y revisión humana. Se puede lanzar con “Buscar ahora”; los hallazgos se guardan o descartan. No entrenan ni cambian el modelo.
+- **Radar del bot:** búsqueda autónoma cada 5 horas en PubMed y Google News, resumen con NVIDIA y autoguardado en Documentos. Se puede lanzar con “Buscar ahora”; los hallazgos se pueden guardar o descartar. No entrenan ni cambian el modelo.
 - Los documentos son evidencia documental: no entrenan ni cambian el modelo.
