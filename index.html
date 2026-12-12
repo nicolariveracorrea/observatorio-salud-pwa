@@ -433,6 +433,26 @@ body.modal-open{overflow:hidden}
 @media(max-width:900px){#c-scenario .sc-viz{grid-template-columns:1fr}#c-scenario .sc-viz-side{border-left:0;border-top:1px solid #e3e8f0;padding-left:0;padding-top:12px}}
 @media(max-width:600px){#c-scenario .comp-axis{grid-template-columns:76px minmax(0,1fr) 112px;gap:8px}}
 @media(max-width:600px){#c-scenario .sc-chart text{font-size:13px}#c-scenario .comp-row{grid-template-columns:76px minmax(0,1fr) 112px;gap:7px}#c-scenario .comp-val{font-size:9.5px}}
+/* V7: simulador de escenarios como comparación simple de dos barras */
+#c-scenario .sc-compare-head{font-size:12.5px;font-weight:700;color:#42526b;text-align:center;margin:14px 0 0;line-height:1.35}
+#c-scenario .sc-compare-plot{display:flex;justify-content:center;align-items:flex-end;gap:clamp(30px,9vw,76px);max-width:520px;margin:4px auto 0;padding:0 6px;box-sizing:border-box}
+#c-scenario .sc-bar-col{display:flex;flex-direction:column;align-items:center;width:100%;min-width:0;flex:0 1 150px}
+#c-scenario .sc-bar-value{position:absolute;left:50%;bottom:calc(var(--h,50) * 1% + 8px);transform:translateX(-50%);font-size:21px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap;z-index:1}
+#c-scenario .sc-bar-track{position:relative;display:flex;align-items:flex-end;justify-content:center;width:100%;height:220px;border-bottom:1px solid #e3e8f0}
+#c-scenario .sc-bar{display:block;width:min(112px,100%);min-height:8px;border-radius:8px 8px 3px 3px;box-shadow:inset 0 -1px 0 rgba(0,0,0,.06);transition:height .25s ease}
+#c-scenario .sc-bar-label{font-size:12px;font-weight:700;color:#42526b;margin-top:8px}
+#c-scenario .sc-compare-summary{max-width:520px;margin:14px auto 0;border-radius:8px;padding:9px 12px;font-size:11.5px;line-height:1.5;text-align:center;font-weight:600;box-sizing:border-box}
+#c-scenario .sc-compare-summary.down{background:#eef8f2;border:1px solid #bfe3cf;color:#1b6b46}
+#c-scenario .sc-compare-summary.up{background:#fff0ed;border:1px solid #f1c2b5;color:#a52a12}
+#c-scenario .sc-compare-summary b{font-weight:800}
+#c-scenario .sc-note{max-width:720px;margin-left:auto;margin-right:auto}
+@media(max-width:600px){
+  #c-scenario .sc-compare-head{font-size:11.5px;text-align:left;margin-top:12px}
+  #c-scenario .sc-compare-plot{gap:clamp(24px,10vw,46px);padding:0 2px}
+  #c-scenario .sc-bar-value{font-size:18px}
+  #c-scenario .sc-bar-track{height:200px}
+  #c-scenario .sc-compare-summary{font-size:11px}
+}
 </style>
 
 <link rel="manifest" href="manifest.webmanifest">
@@ -521,7 +541,7 @@ body.modal-open{overflow:hidden}
       <tr><td>Factores ambientales</td><td>PM2.5, temperatura y precipitación del territorio y año seleccionados, con su mini serie.</td><td>La cifra grande es el último mes con dato del año elegido; debajo se indica cuántos de los 12 meses tienen fuente.</td><td>El PM2.5 satelital es un proxy: no sustituye la medición oficial OEFA ni permite atribuir casos individuales.</td></tr>
       <tr><td>Indicadores socioeconómicos</td><td>Pobreza monetaria y agua por red pública (y saneamiento solo en 2024).</td><td>La línea vertical marca el promedio nacional; la barra muestra el valor del territorio elegido.</td><td>Son datos anuales: se repiten en los 12 meses porque la fuente solo publica una vez al año.</td></tr>
       <tr><td>Evaluación predictiva</td><td>Qué tan bien predijo el modelo la mortalidad del mes siguiente en 2021–2022.</td><td>El AUC 0,915 es de la persistencia (el valor del mes previo); el ambiente alcanza AUC 0,509–0,627 y R² negativo.</td><td>No autoriza a priorizar territorios con el modelo ambiental ni a usarlo como alerta temprana.</td></tr>
-      <tr><td>Simulador de escenarios</td><td>Cómo cambiaría el índice si bajan el PM2.5, la pobreza y la mortalidad (variable salud) el porcentaje indicado.</td><td>Tres deslizadores recalculan el índice: PM2.5, pobreza y mortalidad. La gráfica muestra la trayectoria anual (2022 hasta el horizonte) con la línea actual y la del escenario, y debajo el desglose de los cuatro componentes. Cuenta los territorios que saldrían o entrarían en alerta alta (≥ 60).</td><td>No es una predicción ni una intervención causal validada: no promete que bajar esos indicadores produzca ese resultado.</td></tr>
+      <tr><td>Simulador de escenarios</td><td>Cómo cambiaría el índice si bajan el PM2.5, la pobreza y la mortalidad (variable salud) el porcentaje indicado.</td><td>Tres deslizadores recalculan el índice: PM2.5, pobreza y mortalidad. Dos barras verticales comparan el índice actual con el proyectado; una franja resume el cambio en puntos, el porcentaje y los territorios en alerta alta (índice ≥ 60).</td><td>No es una predicción ni una intervención causal validada: no promete que bajar esos indicadores produzca ese resultado.</td></tr>
       <tr><td>Carga de datos y documentos</td><td>Permite añadir años o corregir celdas con CSV/XLSX y guardar papers, informes o notas en una biblioteca local.</td><td>Los datos se validan y se aplican solo en este navegador; el índice se recalcula en los periodos afectados. Los documentos quedan disponibles como evidencia de lectura, también junto al simulador.</td><td>Los documentos no entrenan el modelo ni cambian el índice; no reemplazan una fuente oficial ni una validación estadística.</td></tr>
       <tr><td>Cobertura (heatmap)</td><td>Qué porcentaje de departamentos tiene dato de cada variable en cada año.</td><td>Celda oscura = más departamentos con dato; celda clara o vacía = poca o ninguna cobertura.</td><td>No mide la calidad del dato ni implica que el país entero esté representado.</td></tr>
     </tbody>
@@ -607,7 +627,7 @@ body.modal-open{overflow:hidden}
 
 <section class="card" id="c-scenario" style="margin-top:16px">
   <h2>Simulador de escenarios</h2>
-  <div class="sub">Explora reducciones de PM2.5, pobreza y mortalidad (variable salud) sobre el índice de vulnerabilidad. Alerta alta = índice ≥ 60. Simulación descriptiva, no predicción validada.</div>
+  <div class="sub">Explorar el efecto de distintas decisiones.</div>
   <div class="scenario-grid">
     <div><label>Reducción de PM2.5 <b id="scPMVal">18%</b></label><input id="scPM" type="range" min="0" max="50" step="1" value="18"></div>
     <div><label>Reducción de pobreza <b id="scPovVal">10%</b></label><input id="scPov" type="range" min="0" max="50" step="1" value="10"></div>
@@ -1027,7 +1047,7 @@ function howtoHTML(id){
     "c-model":"<b>Modelo (predicción a 1 mes).</b> Resumen de la evaluación temporal 2021–2022: la persistencia (usar el valor del mes previo) ganó; los modelos con variables ambientales quedaron con R² negativo. Se muestra como control metodológico, no como herramienta de alerta.",
     "c-extended":"<b>Datos ampliados.</b> Inventario de las fuentes incorporadas (PISCO, PM2.5 satelital, PM10 y PM2.5 de OEFA, ASMR) con sus observaciones, departamentos y periodo. Sirve para dimensionar la cobertura real antes de comparar territorios.",
     "c-coverage":"<b>Cobertura de la base.</b> Cada celda es el porcentaje de departamentos con al menos un dato de esa variable en ese año. Léalo antes de comparar: donde la celda está clara, la comparación se basa en pocos departamentos.",
-    "c-scenario":"<b>Simulador de escenarios.</b> Tres deslizadores recalculan el índice integrador: reducción de PM2.5, de pobreza y de mortalidad (variable salud); el agua por red pública se mantiene fija porque no hay una intervención propuesta. La gráfica muestra la trayectoria anual del índice (línea actual vs. escenario) y el desglose de los cuatro componentes en percentil. También cuenta cuántos territorios entrarían o saldrían de la alerta alta (índice ≥ 60). Es un cálculo mecánico, no una predicción ni un efecto causal.",
+    "c-scenario":"<b>Simulador de escenarios.</b> Tres deslizadores recalculan el índice integrador: reducción de PM2.5, de pobreza y de mortalidad (variable salud); el agua por red pública se mantiene fija porque no hay una intervención propuesta. Dos barras verticales comparan el índice actual con el del escenario; una franja resume cuánto cambia el índice y cuántos territorios quedan en alerta alta (índice ≥ 60). Es un cálculo mecánico, no una predicción ni un efecto causal.",
     "c-table":"<b>Tabla de datos.</b> Los 25 departamentos con el valor del indicador elegido, su unidad, su fuente y su estado. “Sin dato” indica ausencia de fuente para ese periodo; nunca se rellena con un valor estimado. “Cargado” indica que la celda viene de un archivo que añadiste en este navegador; puedes quitar esos datos con el enlace superior.",
     "c-docs":"<b>Documentos de vigilancia.</b> Biblioteca de evidencia para guardar papers, informes y notas junto al tablero. Sin conexión, los archivos quedan en este navegador (IndexedDB); al conectar con el backend del equipo, la lista y las cargas se centralizan en el servidor con control de acceso. Se pueden buscar, previsualizar, descargar y quitar. No entrenan el modelo ni cambian el índice: son material de apoyo para leer y decidir."
   };
@@ -2911,93 +2931,41 @@ function renderScenario(){
     }).length;
   } else { alert0=v0>=60?1:0; alert1=vNew>=60?1:0; }
   const diff=vNew-v0, pct=v0?diff/v0*100:0;
-  /* Trayectoria anual: año base -> horizonte, con dos series y brecha sombreada */
-  const y0=base.y;
-  const years=[]; for(let yy=y0; yy<=Math.max(year,y0+1); yy++) years.push(yy);
-  const actual=years.map(()=>v0);
-  const scenario=years.map((_,i)=>v0+(vNew-v0)*(i/Math.max(1,years.length-1)));
-  let loV=Math.min(v0,vNew), hiV=Math.max(v0,vNew);
-  if(hiV-loV<8){ const mid=(loV+hiV)/2; loV=Math.max(0,mid-4); hiV=Math.min(100,mid+4); }
-  const span=Math.max(1,hiV-loV);
-  const rawStep=span/4;
-  const mag=Math.pow(10,Math.floor(Math.log10(rawStep)));
-  let step=mag;
-  for(const mult of [1,2,5,10]){ step=mult*mag; if(span/step<=5) break; }
-  step=Math.max(1,step);
-  let lo=Math.max(0,Math.floor(loV/step)*step), hi=Math.min(100,Math.ceil(hiV/step)*step);
-  if(hi-lo<step){ if(lo+step<=100) hi=lo+step; else lo=Math.max(0,hi-step); }
-  const W=560,H=230,L=36,R=66,T=14,B=30;
-  const px=i=>L+i*(W-L-R)/Math.max(1,years.length-1);
-  const yv=v=>T+(hi-v)/Math.max(1,hi-lo)*(H-T-B);
-  let grid="";
-  const nT=Math.round((hi-lo)/step);
-  for(let k=0;k<=nT;k++){
-    const v=lo+step*k;
-    grid+=`<line x1="${L}" y1="${yv(v)}" x2="${W-R}" y2="${yv(v)}" stroke="#e2e8f0" stroke-width="0.8"/><text x="4" y="${yv(v)+3}" font-size="7.5" fill="#718096">${fmt(v,0)}</text>`;
-  }
-  const xlab=years.map((yy,i)=>`<text x="${px(i)}" y="${H-8}" font-size="8" fill="#718096" text-anchor="middle">${yy}</text>`).join("");
-  const pts0=actual.map((v,i)=>`${px(i)},${yv(v)}`).join(" ");
-  const pts1=scenario.map((v,i)=>`${px(i)},${yv(v)}`).join(" ");
-  const area=`M ${actual.map((v,i)=>`${px(i)} ${yv(v)}`).join(" L ")} L ${scenario.map((v,i)=>`${px(i)} ${yv(v)}`).reverse().join(" L ")} Z`;
-  const dots0=actual.map((v,i)=>`<circle cx="${px(i)}" cy="${yv(v)}" r="2.4" fill="#718096"/>`).join("");
-  const dots1=scenario.map((v,i)=>`<circle cx="${px(i)}" cy="${yv(v)}" r="2.8" fill="#2e9e6a"/>`).join("");
-  const comps=[["mort","Mortalidad"],["pov","Pobreza"],["water","Falta de agua"],["pm25","PM2.5"]];
-  const compRows=comps.map(([k,label])=>{
-    const a=c[k], s=parts[k];
-    const fa=a==null?0:Math.max(0,Math.min(100,a));
-    const fs=s==null?0:Math.max(0,Math.min(100,s));
-    const delta=(a!=null&&s!=null)?s-a:null;
-    const noChange=delta!=null&&Math.abs(delta)<0.05;
-    const dcol=delta==null?"#6b7686":(noChange?"#6b7686":(delta<0?"#2e9e6a":"#e4572e"));
-    const dtxt=delta==null?"sin dato":(noChange?"sin cambio":`${delta<0?"−":"+"}${fmt(Math.abs(delta),1)} pts`);
-    return `<div class="comp-row">
-      <div class="comp-label">${label}</div>
-      <div class="comp-bars">
-        <div class="comp-track"><div class="comp-fill" style="width:${fa}%;background:#b9c3d4"></div></div>
-        <div class="comp-track"><div class="comp-fill" style="width:${fs}%;background:#2e9e6a"></div></div>
-      </div>
-      <div class="comp-val">${a==null?"sin dato":fmt(a,1)} → ${s==null?"sin dato":fmt(s,1)}<b style="color:${dcol}">${dtxt}</b></div>
-    </div>`;
-  }).join("");
-  const pmMissing = c.pm25==null;
+  const noChange=Math.abs(diff)<0.05;
+  const up=!noChange && diff>0;
+  const scenarioColor=up?"#e4572e":"#2e9e6a";
+  const h0=Math.max(8,Math.min(100,v0));
+  const h1=Math.max(8,Math.min(100,vNew));
+  const territory=deptName(u);
+  const month=MONTHS[base.m-1];
+  const period=`${month.charAt(0).toLowerCase()}${month.slice(1)} ${base.y}`;
+  const changeText=noChange
+    ? "El índice se mantiene"
+    : (up
+      ? `El índice sube <b>${fmt(Math.abs(diff),1)} puntos</b> (${fmt(Math.abs(pct),1)} %)`
+      : `El índice baja <b>${fmt(Math.abs(diff),1)} puntos</b> (${fmt(Math.abs(pct),1)} %)`);
+  const pmMissing=c.pm25==null;
   box.innerHTML=`
-    <div class="sc-kpis">
-      <div class="sc-kpi"><small>Cambio</small><b>${diff>=0?"+":""}${fmt(diff,1)} pts</b></div>
-      <div class="sc-kpi"><small>Cambio relativo</small><b>${pct>=0?"+":""}${fmt(pct,1)} %</b></div>
-      <div class="sc-kpi"><small>Territorios en alerta alta</small><b>${alert0} → ${alert1}</b></div>
-    </div>
-    <div class="sc-viz">
-      <div class="sc-viz-main">
-        <div class="sc-viz-title">Trayectoria del índice</div>
-        <svg viewBox="0 0 ${W} ${H}" class="sc-chart" role="img" aria-label="Trayectoria del índice: actual vs. escenario">
-          <defs><linearGradient id="scGap" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#2e9e6a" stop-opacity="0.18"/>
-            <stop offset="100%" stop-color="#2e9e6a" stop-opacity="0.03"/>
-          </linearGradient></defs>
-          ${grid}${xlab}
-          <path d="${area}" fill="url(#scGap)" stroke="none"/>
-          <polyline points="${pts0}" fill="none" stroke="#718096" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <polyline points="${pts1}" fill="none" stroke="#2e9e6a" stroke-width="2.4"/>
-          ${dots0}${dots1}
-          <text x="${px(actual.length-1)+6}" y="${yv(actual[actual.length-1])+3}" font-size="8.5" fill="#718096" font-weight="600">${fmt(actual[actual.length-1],1)}</text>
-          <text x="${px(scenario.length-1)+6}" y="${yv(scenario[scenario.length-1])+3}" font-size="8.5" fill="#2e9e6a" font-weight="600">${fmt(scenario[scenario.length-1],1)}</text>
-          <text x="${L}" y="10" font-size="8" fill="#718096">— — Actual</text>
-          <text x="${L+78}" y="10" font-size="8" fill="#2e9e6a">── Escenario</text>
-        </svg>
-      </div>
-      <div class="sc-viz-side">
-        <div class="comp-title">Componentes del índice <span style="font-weight:400;color:#718096">(percentil 0–100)</span></div>
-        <div class="comp-sub">Barras agrupadas · actual vs. escenario</div>
-        <div class="comp-legend"><span><i style="background:#b9c3d4"></i>Actual</span><span><i style="background:#2e9e6a"></i>Escenario</span></div>
-        <div class="comp-chart">
-          <div class="comp-axis"><span class="comp-axis-label">Indicador</span><div class="comp-axis-ticks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div><span></span></div>
-          ${compRows}
+    <div class="sc-compare-head">Índice de riesgo proyectado · ${territory} · ${period}</div>
+    <div class="sc-compare-plot" role="img" aria-label="Índice actual ${fmt(v0,1)}; escenario ${fmt(vNew,1)}">
+      <div class="sc-bar-col">
+        <div class="sc-bar-track" style="--h:${h0}">
+          <div class="sc-bar-value" style="color:#e07a2a">${fmt(v0,1)}</div>
+          <div class="sc-bar" style="height:${h0}%;background:#e07a2a"></div>
         </div>
-        ${pmMissing?`<div class="comp-hint"><b>PM2.5:</b> sin medición en la línea base; el escenario no lo estima.</div>`:""}
+        <div class="sc-bar-label">Actual</div>
+      </div>
+      <div class="sc-bar-col">
+        <div class="sc-bar-track" style="--h:${h1}">
+          <div class="sc-bar-value" style="color:${scenarioColor}">${fmt(vNew,1)}</div>
+          <div class="sc-bar" style="height:${h1}%;background:${scenarioColor}"></div>
+        </div>
+        <div class="sc-bar-label">Escenario</div>
       </div>
     </div>
+    <div class="sc-compare-summary ${up?"up":"down"}">${changeText}. Territorios en alerta alta: <b>${alert0} → ${alert1}</b>.</div>
     <div class="sc-note">Línea base: ${MONTHS[base.m-1]} ${base.y} (último mes con índice). Proyección ilustrativa a ${year}.
-      Los tres deslizadores recalculan el índice: PM2.5 y pobreza bajan su componente, y el deslizador de <b>mortalidad (salud)</b> reduce el componente de mortalidad; el agua por red pública se mantiene porque no hay una intervención propuesta.
+      Los tres deslizadores recalculan el índice: PM2.5 y pobreza bajan su componente, y el deslizador de <b>mortalidad (salud)</b> reduce el componente de mortalidad; el agua por red pública se mantiene fija porque no hay una intervención propuesta.${pmMissing?" PM2.5 no tiene medición en la línea base: el escenario no lo estima.":""}
       El índice es descriptivo; el modelo ambiental no generaliza, así que esto <b>no</b> es una predicción validada ni un efecto causal.</div>`;
 }
 function renderAll(){
