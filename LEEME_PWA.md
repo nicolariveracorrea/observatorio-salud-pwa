@@ -126,7 +126,7 @@ Para conectarla:
 
 1. Abre **Documentos** y busca el bloque **Biblioteca del equipo**.
 2. Escribe la URL del backend. En local es `http://127.0.0.1:8010`; en producción debe ser una URL HTTPS, por ejemplo `https://observatorio-salud-api.onrender.com`.
-3. Ingresa el correo y la contraseña del backend.
+3. Ingresa el correo y la contraseña del backend. En la **demo local** son `admin@observatorio.local` y `AdminDemo2026!`; no uses esa contraseña en producción. En la nube, el administrador te crea tu propio usuario.
 4. Pulsa **Conectar**.
 
 La contraseña no se guarda. Solo se conserva la URL y el token de sesión. Si el token vence, la PWA vuelve a la biblioteca local y pide reconectar.

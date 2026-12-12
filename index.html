@@ -377,6 +377,16 @@ body.modal-open{overflow:hidden}
 .tl-error{font-size:10.5px;line-height:1.45;color:#a52a12;background:#fff7f5;border:1px solid #f5d6ce;border-radius:6px;padding:7px 9px;margin-top:8px}
 .tl-error[hidden]{display:none}
 .tl-note{font-size:9.5px;color:#6b7686;line-height:1.45;margin-top:8px;border-top:1px dashed #dbe3ee;padding-top:7px}
+.tl-guide{margin-top:9px;border-top:1px dashed #dbe3ee;padding-top:8px}
+.tl-guide summary{cursor:pointer;font-size:10.5px;font-weight:800;color:#3a6fb0;list-style:none;outline:none}
+.tl-guide summary::-webkit-details-marker{display:none}
+.tl-guide summary:before{content:"▸ ";color:#6b7686}
+.tl-guide[open] summary:before{content:"▾ "}
+.tl-guide-body{margin-top:7px;font-size:10px;line-height:1.55;color:#475569;background:#fff;border:1px solid #e3e8f0;border-radius:6px;padding:9px 10px}
+.tl-guide-body p{margin:0 0 6px}
+.tl-guide-body p:last-child{margin-bottom:0}
+.tl-guide-body b{color:#13213f}
+.tl-guide-body code{font:inherit;font-weight:700;color:#1b4d36;background:#eef8f2;border:1px solid #d9e6d9;border-radius:4px;padding:0 4px;word-break:break-all}
 .preview-frame{width:100%;height:min(66vh,640px);border:1px solid #d5dce8;border-radius:8px;background:#f8fafc}
 .preview-img{display:block;max-width:100%;max-height:66vh;margin:0 auto;border-radius:6px;border:1px solid #e3e8f0}
 .preview-text{max-height:60vh;overflow:auto;background:#f8fafc;border:1px solid #d5dce8;border-radius:8px;padding:12px;font-size:11px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
@@ -686,6 +696,14 @@ body.modal-open{overflow:hidden}
     </div>
     <div class="tl-error" id="backendError" hidden></div>
     <div class="tl-note">Con la conexión activa, la lista y las cargas van al servidor del equipo con control de acceso. Sin conexión, la biblioteca queda en este navegador. Los documentos son apoyo documental: no entrenan el modelo ni cambian el índice.</div>
+    <details class="tl-guide">
+      <summary>¿Qué URL, correo y contraseña uso?</summary>
+      <div class="tl-guide-body">
+        <p><b>Demo local</b> (solo en la computadora donde corre el backend): URL <code>http://127.0.0.1:8010</code>, correo <code>admin@observatorio.local</code>, contraseña <code>AdminDemo2026!</code>. No uses esta contraseña en producción.</p>
+        <p><b>Para otra persona o computadora:</b> el backend debe estar publicado (por ejemplo, en Render). El administrador te entrega la URL HTTPS y te crea un correo y una contraseña personal. No compartas la cuenta de administrador.</p>
+        <p><b>¿Los documentos alimentan la IA?</b> No. Se guardan como biblioteca y se pueden leer, buscar y descargar. El modelo predictivo usa indicadores estructurados (mortalidad, pobreza, agua y PM2.5), no PDFs. Para que un documento influya en un modelo haría falta un proceso de extracción y validación que todavía no está implementado.</p>
+      </div>
+    </details>
   </div>
   <div id="docsList"></div>
 </section>
@@ -2882,13 +2900,11 @@ async function downloadDoc(id){
 /* ------------------------------------------------------------------ */
 /* Render general                                                     */
 /* ------------------------------------------------------------------ */
-function latestIndex(u){
+function indexAt(u, y, m, requirePm25){
+  const ok=x=>x.c && x.n>=2 && (!requirePm25 || x.c.pm25!=null);
   if(u==="NACIONAL"){
-    const months=[...new Set(DATA.index.filter(x=>x.c&&x.n>=2).map(x=>x.y+"-"+String(x.m).padStart(2,"0")))];
-    if(!months.length) return null;
-    const last=months.sort((a,b)=>a.localeCompare(b))[months.length-1];
-    const [y,m]=last.split("-").map(Number);
-    const entries=DATA.index.filter(x=>x.y===y && x.m===m && x.c && x.n>=2);
+    const entries=DATA.index.filter(x=>x.y===y && x.m===m && ok(x));
+    if(!entries.length) return null;
     const c={};
     ["mort","pov","water","pm25"].forEach(k=>{
       const vals=entries.map(x=>x.c[k]).filter(v=>v!=null&&!Number.isNaN(v));
@@ -2898,12 +2914,38 @@ function latestIndex(u){
     const v=vv.length?vv.reduce((a,x)=>a+x,0)/vv.length:null;
     return {y,m,v,c};
   }
-  const arr=DATA.index.filter(x=>x.u===u && x.c && x.n>=2).sort((a,b)=>a.y-b.y||a.m-b.m);
+  return DATA.index.find(x=>x.u===u && x.y===y && x.m===m && ok(x)) || null;
+}
+function latestIndex(u, requirePm25){
+  const ok=x=>x.c && x.n>=2 && (!requirePm25 || x.c.pm25!=null);
+  if(u==="NACIONAL"){
+    const months=[...new Set(DATA.index.filter(ok).map(x=>x.y+"-"+String(x.m).padStart(2,"0")))];
+    if(!months.length) return null;
+    const last=months.sort((a,b)=>a.localeCompare(b))[months.length-1];
+    const [y,m]=last.split("-").map(Number);
+    const entries=DATA.index.filter(x=>x.y===y && x.m===m && ok(x));
+    const c={};
+    ["mort","pov","water","pm25"].forEach(k=>{
+      const vals=entries.map(x=>x.c[k]).filter(v=>v!=null&&!Number.isNaN(v));
+      c[k]=vals.length?vals.reduce((a,v)=>a+v,0)/vals.length:null;
+    });
+    const vv=Object.values(c).filter(v=>v!=null&&!Number.isNaN(v));
+    const v=vv.length?vv.reduce((a,x)=>a+x,0)/vv.length:null;
+    return {y,m,v,c};
+  }
+  const arr=DATA.index.filter(x=>x.u===u && ok(x)).sort((a,b)=>a.y-b.y||a.m-b.m);
   return arr.length?arr[arr.length-1]:null;
 }
 function renderScenario(){
   const u=st.dept;
-  const base=latestIndex(u);
+  /* Para que el deslizador de PM2.5 tenga efecto, la simulación usa el periodo
+     seleccionado si tiene PM2.5; si no, el último mes con PM2.5. Solo si no
+     existe ningún PM2.5 cae al índice sin ese componente y avisa. */
+  let base=indexAt(u, st.year, st.month, true);
+  if(!base) base=latestIndex(u, true);
+  if(!base) base=indexAt(u, st.year, st.month, false);
+  if(!base) base=latestIndex(u, false);
+  const pmAvailable=!!(base && base.c && base.c.pm25!=null);
   const pm=+document.getElementById("scPM").value;
   const pov=+document.getElementById("scPov").value;
   const mort=+document.getElementById("scMort").value;
@@ -2912,7 +2954,11 @@ function renderScenario(){
   document.getElementById("scPovVal").textContent=pov+"%";
   document.getElementById("scMortVal").textContent=mort+"%";
   const box=document.getElementById("scenario");
-  if(!base){ box.innerHTML=`<div class="sc-note">Sin índice de vulnerabilidad para este territorio.</div>`; return; }
+  if(!base){
+    document.getElementById("scPM").disabled=true;
+    box.innerHTML=`<div class="sc-note">Sin índice de vulnerabilidad para este territorio.</div>`;
+    return;
+  }
   const c=base.c||{};
   const adj=(v,r)=> v==null?null:Math.max(0,v*(1-r/100));
   const parts={mort:adj(c.mort,mort),pov:adj(c.pov,pov),water:c.water,pm25:adj(c.pm25,pm)};
@@ -2944,7 +2990,18 @@ function renderScenario(){
     : (up
       ? `El índice sube <b>${fmt(Math.abs(diff),1)} puntos</b> (${fmt(Math.abs(pct),1)} %)`
       : `El índice baja <b>${fmt(Math.abs(diff),1)} puntos</b> (${fmt(Math.abs(pct),1)} %)`);
-  const pmMissing=c.pm25==null;
+  const pmMissing=!pmAvailable || c.pm25==null;
+  const baseIsSelected=base.y===st.year && base.m===st.month;
+  const baseWhy=baseIsSelected
+    ? "periodo seleccionado"
+    : (pmAvailable
+      ? "último mes con PM2.5 e índice; el periodo seleccionado no tiene PM2.5"
+      : "último mes con índice");
+  const pmInput=document.getElementById("scPM");
+  if(pmInput){
+    pmInput.disabled=pmMissing;
+    pmInput.parentElement.style.opacity=pmMissing?"0.5":"1";
+  }
   box.innerHTML=`
     <div class="sc-compare-head">Índice de riesgo proyectado · ${territory} · ${period}</div>
     <div class="sc-compare-plot" role="img" aria-label="Índice actual ${fmt(v0,1)}; escenario ${fmt(vNew,1)}">
@@ -2964,7 +3021,7 @@ function renderScenario(){
       </div>
     </div>
     <div class="sc-compare-summary ${up?"up":"down"}">${changeText}. Territorios en alerta alta: <b>${alert0} → ${alert1}</b>.</div>
-    <div class="sc-note">Línea base: ${MONTHS[base.m-1]} ${base.y} (último mes con índice). Proyección ilustrativa a ${year}.
+    <div class="sc-note">Línea base: ${MONTHS[base.m-1]} ${base.y} (${baseWhy}). Proyección ilustrativa a ${year}.
       Los tres deslizadores recalculan el índice: PM2.5 y pobreza bajan su componente, y el deslizador de <b>mortalidad (salud)</b> reduce el componente de mortalidad; el agua por red pública se mantiene fija porque no hay una intervención propuesta.${pmMissing?" PM2.5 no tiene medición en la línea base: el escenario no lo estima.":""}
       El índice es descriptivo; el modelo ambiental no generaliza, así que esto <b>no</b> es una predicción validada ni un efecto causal.</div>`;
 }
