@@ -420,7 +420,18 @@ body.modal-open{overflow:hidden}
 #c-scenario .comp-title{margin-top:0}
 #c-scenario .comp-legend{margin-bottom:6px}
 #c-scenario .comp-hint{font-size:10px;color:#6b7686;margin-top:8px;line-height:1.35}
+#c-scenario .comp-chart{background:#fbfcfe;border:1px solid #e3e8f0;border-radius:8px;padding:9px 12px 7px;margin-top:6px}
+#c-scenario .comp-axis{display:grid;grid-template-columns:88px minmax(0,1fr) 128px;gap:10px;align-items:end;margin-bottom:4px}
+#c-scenario .comp-axis-label{font-size:8px;color:#718096;text-transform:uppercase;letter-spacing:.04em}
+#c-scenario .comp-axis-ticks{display:flex;justify-content:space-between;font-size:8px;color:#718096;border-bottom:1px solid #dfe6f0;padding-bottom:2px}
+#c-scenario .comp-sub{font-size:9px;color:#718096;margin:-1px 0 5px}
+#c-scenario .comp-row{border-bottom:1px dashed #edf1f7;padding:2px 0}
+#c-scenario .comp-row:last-child{border-bottom:0}
+#c-scenario .comp-bars{background-image:linear-gradient(to right,#edf1f7 1px,transparent 1px);background-size:25% 100%;padding:1px 0}
+#c-scenario .comp-track{height:7px;margin:2px 0}
+#c-scenario .comp-fill{height:100%}
 @media(max-width:900px){#c-scenario .sc-viz{grid-template-columns:1fr}#c-scenario .sc-viz-side{border-left:0;border-top:1px solid #e3e8f0;padding-left:0;padding-top:12px}}
+@media(max-width:600px){#c-scenario .comp-axis{grid-template-columns:76px minmax(0,1fr) 112px;gap:8px}}
 @media(max-width:600px){#c-scenario .sc-chart text{font-size:13px}#c-scenario .comp-row{grid-template-columns:76px minmax(0,1fr) 112px;gap:7px}#c-scenario .comp-val{font-size:9.5px}}
 </style>
 
@@ -2976,8 +2987,12 @@ function renderScenario(){
       </div>
       <div class="sc-viz-side">
         <div class="comp-title">Componentes del índice <span style="font-weight:400;color:#718096">(percentil 0–100)</span></div>
+        <div class="comp-sub">Barras agrupadas · actual vs. escenario</div>
         <div class="comp-legend"><span><i style="background:#b9c3d4"></i>Actual</span><span><i style="background:#2e9e6a"></i>Escenario</span></div>
-        ${compRows}
+        <div class="comp-chart">
+          <div class="comp-axis"><span class="comp-axis-label">Indicador</span><div class="comp-axis-ticks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div><span></span></div>
+          ${compRows}
+        </div>
         ${pmMissing?`<div class="comp-hint"><b>PM2.5:</b> sin medición en la línea base; el escenario no lo estima.</div>`:""}
       </div>
     </div>
