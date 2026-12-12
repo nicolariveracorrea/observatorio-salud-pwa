@@ -4,7 +4,7 @@
 
 Panel de riesgo sanitario territorial con datos reales 2014–2025, instalable
 como aplicación web (PWA). Incluye manifest, service worker (funciona sin
-internet), íconos, pantalla de contraseña, simulador de escenarios y carga local de datos (CSV/XLSX) y documentos de vigilancia.
+internet), íconos, pantalla de contraseña, simulador de escenarios, carga local de datos (CSV/XLSX), biblioteca de documentos de vigilancia y el diagrama **Arquitectura de datos y modelo** para presentaciones.
 
 ## Demo en línea
 

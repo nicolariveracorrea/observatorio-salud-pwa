@@ -83,6 +83,10 @@ cuando no la hay.
 - **Los documentos no entrenan el modelo ni cambian el índice.** Son evidencia de lectura. Para entrenar un modelo haría falta un backend con datos etiquetados y validación.
 - Si actualizas la PWA, cierra y vuelve a abrir la app (o recarga) para que el service worker tome la versión nueva.
 
+## Arquitectura de datos y modelo
+
+La sección **Arquitectura** muestra la ruta real del estudio: datos estructurados → preparación → Random Forest / Gradient Boosting evaluados → índice descriptivo y revisión humana. También aclara que el LLM del bot solo resume evidencia documental y no alimenta el modelo. La misma tarjeta está exportada como imagen y PDF en `04_Dashboard/arquitectura_modelo.png` y `.pdf` para presentaciones.
+
 ---
 
 ## Cambiar la contraseña
