@@ -82,6 +82,7 @@ cuando no la hay.
 - Ambos usan el almacenamiento local del navegador y funcionan sin conexión. No se suben a ningún servidor.
 - **Los documentos no entrenan el modelo ni cambian el índice.** Son evidencia de lectura. Para entrenar un modelo haría falta un backend con datos etiquetados y validación.
 - **Evidencia por territorio:** en Documentos, los chips de los 25 departamentos y “Todos/Nacional” muestran cuántos documentos hay. Al elegir un territorio, se actualiza el mapa, el simulador y la lista de evidencia; los documentos globales se muestran en todos. Es contexto para revisión, no una variable del modelo.
+- **Modelo en vivo:** al conectar la Biblioteca del equipo, el panel Modelo carga el estado real, muestra el candidato y permite **Entrenar ahora** solo a un administrador. La corrida no reemplaza el modelo activo ni actualiza el dashboard sin revisión.
 - Si actualizas la PWA, cierra y vuelve a abrir la app (o recarga) para que el service worker tome la versión nueva.
 
 ## Arquitectura de datos y modelo

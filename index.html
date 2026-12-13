@@ -586,6 +586,49 @@ body.modal-open{overflow:hidden}
   .bot-connect-form .btn{grid-column:auto;width:100%}
 }
 
+/* Modelo en vivo dentro de la tarjeta Modelo (PWA) */
+.model-live{margin-top:13px;border:1px solid #d9e3f0;border-radius:9px;background:linear-gradient(180deg,#f8fbff,#fff);padding:12px 13px;min-width:0;overflow-wrap:anywhere}
+.ml-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ml-head>div{min-width:0}
+.ml-kicker{font-size:9px;text-transform:uppercase;letter-spacing:.09em;color:#3a6fb0;font-weight:800}
+.ml-head h3{font-size:13px;line-height:1.25;margin:2px 0 0;color:#1b2535}
+.ml-status{display:inline-flex;align-items:center;gap:5px;flex:none;border:1px solid #d5dce8;background:#eef2f7;color:#6b7686;border-radius:999px;padding:4px 9px;font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.ml-status:before{content:"";width:6px;height:6px;border-radius:50%;background:#9aa7b8}
+.ml-status.on{border-color:#bfe3cf;background:#eef8f2;color:#1b6b46}
+.ml-status.on:before{background:#2e9e6a}
+.ml-status.busy{border-color:#f3d9a4;background:#fff8e7;color:#8a5d00}
+.ml-status.busy:before{background:#f2ac0a;animation:pulse 1s infinite}
+.ml-status.bad{border-color:#f3c2bd;background:#fdecea;color:#a52a12}
+.ml-status.bad:before{background:#e4572e}
+.ml-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px;min-width:0}
+.ml-cell{background:#fff;border:1px solid #e3e8f0;border-radius:7px;padding:7px 9px;min-width:0}
+.ml-cell small{display:block;font-size:8.5px;line-height:1.25;color:#6b7686;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.ml-cell b{display:block;font-size:11.5px;line-height:1.35;color:#13213f;margin-top:2px;overflow-wrap:anywhere}
+.ml-cell .ml-sub{display:block;font-size:9.5px;line-height:1.4;color:#6b7686;margin-top:2px;overflow-wrap:anywhere}
+.ml-cell.span2{grid-column:1/-1}
+.ml-locked,.ml-empty{border:1px dashed #d5dce8;border-radius:8px;background:#fbfcfe;padding:11px 12px;color:#6b7686;font-size:11px;line-height:1.5;margin-top:10px}
+.ml-locked b{display:block;color:#42526b;margin-bottom:2px}
+.ml-empty{text-align:center}
+.ml-warn,.ml-error{border:1px solid #f3d9a4;border-radius:7px;background:#fff8e7;color:#8a5d00;padding:8px 10px;font-size:10.5px;line-height:1.45;margin-top:9px;overflow-wrap:anywhere}
+.ml-error{border-color:#f1c2b5;background:#fff0ed;color:#a52a12}
+.ml-progress{border:1px solid #d5e3f2;border-radius:7px;background:#eef5fc;color:#2d5d92;padding:8px 10px;font-size:10.5px;line-height:1.45;margin-top:9px}
+.ml-message{border:1px solid #bfe3cf;border-radius:7px;background:#eef8f2;color:#1b6b46;padding:8px 10px;font-size:10.5px;line-height:1.45;margin-top:9px}
+.ml-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ml-actions .btn{margin:0;height:30px;padding:0 10px;font-size:10.5px;white-space:nowrap}
+.ml-role{font-size:9.5px;color:#6b7686;line-height:1.45}
+.ml-note{font-size:9.5px;color:#6b7686;line-height:1.45;margin-top:9px;border-top:1px dashed #dbe3ee;padding-top:7px;overflow-wrap:anywhere}
+@media(max-width:892px){
+  .ml-grid{grid-template-columns:1fr}
+  .ml-cell.span2{grid-column:auto}
+  .ml-head{flex-direction:column;gap:6px}
+  .ml-actions .btn{width:100%}
+}
+@media(max-width:390px){
+  .model-live{padding:10px}
+  .ml-cell{padding:6px 8px}
+  .ml-status{white-space:normal}
+}
+
 /* V9: arquitectura de datos y modelo */
 .arch-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:4px}
 .arch-head>div{flex:1;min-width:0}
@@ -864,6 +907,16 @@ body.modal-open{overflow:hidden}
       <h2>Predicción a 1 mes</h2>
       <div class="sub">Evaluación temporal 2021–2022 · 600 casos de prueba</div>
       <div id="model"></div>
+      <div class="model-live" id="modelLive" aria-live="polite">
+        <div class="ml-head">
+          <div>
+            <div class="ml-kicker">Estado del servidor</div>
+            <h3>Modelo en vivo · backend</h3>
+          </div>
+          <span class="ml-status" id="modelLiveStatus">Sin conectar</span>
+        </div>
+        <div id="modelLiveBody"></div>
+      </div>
     </div>
 
     <div class="card" id="c-extended">
@@ -2994,6 +3047,7 @@ function backendSessionExpired(){
   renderBackendPanel();
   showToast("La sesión del backend venció. Ahora ves la biblioteca local; vuelve a conectar.","bad");
   botReset();
+  modelReset();
   loadDocs();
 }
 function backendMapDoc(item){
@@ -3058,6 +3112,7 @@ async function backendRestoreSession(){
     DOC_SEARCH="";
     await loadBackendDocs();
     await loadBot();
+    await loadModelPanel();
   }catch(e){
     BACKEND.online=false;
     BACKEND.token="";
@@ -3071,6 +3126,7 @@ async function backendRestoreSession(){
     else backendShowError(e.message);
     renderBackendPanel();
     botReset();
+    modelReset();
     loadDocs();
   } finally {
     BACKEND.busy=false;
@@ -3126,6 +3182,7 @@ async function backendConnect(event){
     DOC_SEARCH="";
     await loadBackendDocs();
     await loadBot();
+    await loadModelPanel();
     if(BACKEND.online){
       showToast(`Conectado como ${(data.user && (data.user.name||data.user.email))||email}.`,"ok");
     }
@@ -3142,6 +3199,7 @@ async function backendConnect(event){
     showToast(e.message,"bad");
     renderBackendPanel();
     botReset();
+    modelReset();
     await loadDocs();
   } finally {
     BACKEND.busy=false;
@@ -3178,6 +3236,7 @@ async function backendDisconnect(){
   if(quickError){ quickError.textContent=""; quickError.hidden=true; }
   renderBackendPanel();
   botReset();
+  modelReset();
   await loadDocs();
   showToast("Desconectado. Ahora ves la biblioteca local de este navegador.","ok");
 }
@@ -3200,6 +3259,7 @@ function initBackendLibrary(){
   const quickRemember=document.getElementById("botRemember");
   if(quickRemember) quickRemember.checked=remember || !token;
   initBot();
+  renderModelPanel();
   renderBackendPanel();
   if(token && BACKEND.url){
     BACKEND.token=token;
@@ -3568,6 +3628,291 @@ function initBot(){
     };
   }
   renderBotPanel();
+}
+
+/* ---------------------------- MODELO EN VIVO ---------------------- */
+/* Vista compacta del estado real del modelo en el backend. No replica
+   el panel administrativo: solo muestra el modelo activo, la última
+   corrida candidata y permite lanzar un reentrenamiento si eres admin. */
+const MODEL_POLL_MS=3500;
+const MODEL={
+  status:null,
+  loading:false,
+  error:"",
+  trainError:"",
+  trainBusy:false,
+  message:"",
+  poll:null,
+  pollBusy:false,
+  pollStarted:0,
+  seq:0
+};
+
+function modelStopPoll(){
+  if(MODEL.poll){ clearInterval(MODEL.poll); MODEL.poll=null; }
+  MODEL.pollBusy=false;
+}
+function modelReset(){
+  MODEL.seq++;
+  modelStopPoll();
+  MODEL.status=null;
+  MODEL.loading=false;
+  MODEL.error="";
+  MODEL.trainError="";
+  MODEL.trainBusy=false;
+  MODEL.message="";
+  MODEL.pollStarted=0;
+  renderModelPanel();
+}
+function modelTraining(training){
+  const t=training||{};
+  const latest=t.latest || ((t.runs||[])[0]||null);
+  return {t,latest,running:Boolean(t.running || (latest && latest.status==="running"))};
+}
+function modelDate(value){
+  if(!value) return "—";
+  const d=new Date(value);
+  if(Number.isNaN(d.getTime())) return String(value).replace("T"," ").slice(0,16);
+  return d.toLocaleString("es-PE",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
+}
+function modelTriggerLabel(trigger){
+  if(trigger==="auto") return "automática";
+  if(trigger==="manual") return "manual";
+  return trigger || "—";
+}
+function modelMetric(value){
+  if(value===null || value===undefined || value==="") return "—";
+  const n=Number(value);
+  return Number.isFinite(n) ? fmt(n,3) : "—";
+}
+function modelActiveMetrics(status){
+  const s=(status && status.summary) || null;
+  if(!s) return {version:"—",evaluation:"",aucP:null,aucE:null};
+  const rows=Array.isArray(s.classification) ? s.classification : [];
+  const persistence=rows.find(r=>/^persistencia/i.test(String(r.model_id||"")))
+    || rows.find(r=>/persistencia/i.test(String(r.model_id||"")) && !/\+/.test(String(r.model_id||"")))
+    || null;
+  const environmental=rows.filter(r=>r && r.auc!=null && !/persistencia/i.test(String(r.model_id||"")));
+  const best=environmental.reduce((acc,row)=>{
+    if(!acc) return row;
+    return Number(row.auc)>Number(acc.auc) ? row : acc;
+  },null);
+  return {
+    version:s.version || "—",
+    evaluation:s.evaluation_id || "",
+    aucP:persistence ? persistence.auc : (s.persistence ? s.persistence.auc : null),
+    aucE:best ? best.auc : (s.best_environmental ? s.best_environmental.auc : null)
+  };
+}
+function modelCandidateLabel(t,latest,running){
+  if(running) return "Entrenando…";
+  if(!latest) return (t.runs && t.runs.length) ? "Sin corrida reciente" : "Sin corridas";
+  if(latest.status==="ok") return `Candidato listo${latest.version?" · "+latest.version:""}`;
+  if(latest.status==="error") return "Error en la última corrida";
+  return "En cola";
+}
+function renderModelPanel(){
+  const panel=document.getElementById("modelLive");
+  if(!panel) return;
+  const chip=document.getElementById("modelLiveStatus");
+  const body=document.getElementById("modelLiveBody");
+  if(!chip || !body) return;
+  chip.className="ml-status";
+  if(!BACKEND.online){
+    chip.textContent="Sin conectar";
+    body.innerHTML=`<div class="ml-locked">
+      <b>Conecta la Biblioteca del equipo para ver el modelo y entrenar.</b>
+      <span>La conexión se hace desde Documentos o el Radar del bot; es la misma sesión. Conectarse no cambia el modelo activo ni el índice.</span>
+    </div>`;
+    return;
+  }
+  if(MODEL.loading && !MODEL.status){
+    chip.textContent="Cargando…";
+    chip.classList.add("busy");
+    body.innerHTML=`<div class="ml-empty">Consultando el estado del modelo en el backend…</div>`;
+    return;
+  }
+  if(MODEL.error && !MODEL.status){
+    chip.textContent="Error";
+    chip.classList.add("bad");
+    body.innerHTML=`<div class="ml-error">${esc(MODEL.error)}</div>
+      <div class="ml-actions"><button class="btn ghost" id="modelRetryBtn" type="button">Reintentar</button></div>`;
+    const retry=document.getElementById("modelRetryBtn");
+    if(retry) retry.onclick=loadModelPanel;
+    return;
+  }
+  if(!MODEL.status){
+    chip.textContent="Sin datos";
+    body.innerHTML=`<div class="ml-empty">Todavía no hay estado del modelo para mostrar.</div>`;
+    return;
+  }
+  const {t,latest,running}=modelTraining(MODEL.status.training);
+  const active=modelActiveMetrics(MODEL.status);
+  const busy=Boolean(running || MODEL.trainBusy);
+  const canTrain=Boolean(BACKEND.user && BACKEND.user.role==="admin");
+  const available=t.available!==false;
+  if(MODEL.error){
+    chip.textContent="Error";
+    chip.classList.add("bad");
+  } else if(busy){
+    chip.textContent="Entrenando…";
+    chip.classList.add("busy");
+  } else if(!latest){
+    chip.textContent="Sin corridas";
+  } else if(latest.status==="ok"){
+    chip.textContent="Candidato listo";
+    chip.classList.add("on");
+  } else if(latest.status==="error"){
+    chip.textContent="Error";
+    chip.classList.add("bad");
+  } else {
+    chip.textContent="En cola";
+    chip.classList.add("busy");
+  }
+  const candidate=modelCandidateLabel(t,latest,busy);
+  const nextRun=!t.autotrain
+    ? "Manual"
+    : (t.next_run ? modelDate(t.next_run) : "—");
+  const lastRun=latest
+    ? `${modelDate(latest.started_at)} · ${modelTriggerLabel(latest.trigger)}`
+    : "Sin corridas";
+  const warnings=[];
+  if(!available) warnings.push(`<div class="ml-warn"><b>Pipeline no disponible.</b> ${esc(t.message||"Faltan dependencias de entrenamiento en el servidor.")}</div>`);
+  if(MODEL.status.available===false) warnings.push(`<div class="ml-warn"><b>Sin resumen del modelo activo.</b> ${esc(MODEL.status.message||"El servidor no encuentra la evaluación del modelo.")}</div>`);
+  if(latest && latest.status==="error" && !busy) warnings.push(`<div class="ml-warn"><b>La última corrida falló.</b> ${esc(latest.message||"Revisa el detalle en el panel del backend.")}</div>`);
+  if(MODEL.error) warnings.push(`<div class="ml-error">${esc(MODEL.error)}</div>`);
+  if(MODEL.trainError) warnings.push(`<div class="ml-error">${esc(MODEL.trainError)}</div>`);
+  const action=canTrain
+    ? `<button class="btn" id="modelTrainBtn" type="button" ${(busy||!available)?"disabled":""}>${busy?"Entrenando…":"Entrenar ahora"}</button>`
+    : `<span class="ml-role">Solo un administrador puede lanzar el reentrenamiento.</span>`;
+  body.innerHTML=`
+    <div class="ml-grid">
+      <div class="ml-cell span2"><small>Modelo activo</small><b>${esc(active.version)}</b>${active.evaluation?`<span class="ml-sub">${esc(active.evaluation)} · referencia vigente, no se reemplaza sola</span>`:""}</div>
+      <div class="ml-cell"><small>AUC persistencia (activo)</small><b>${modelMetric(active.aucP)}</b></div>
+      <div class="ml-cell"><small>Mejor AUC ambiental (activo)</small><b>${modelMetric(active.aucE)}</b></div>
+      <div class="ml-cell"><small>Próxima corrida</small><b>${esc(nextRun)}</b></div>
+      <div class="ml-cell"><small>Última corrida</small><b>${esc(lastRun)}</b></div>
+      <div class="ml-cell span2"><small>Estado del candidato</small><b>${esc(candidate)}</b>${latest && latest.message?`<span class="ml-sub">${esc(latest.message)}</span>`:""}</div>
+    </div>
+    ${warnings.join("")}
+    ${busy?`<div class="ml-progress">Entrenando… El backend sigue trabajando; esta tarjeta se actualiza cada 3,5 s.</div>`:""}
+    ${MODEL.message?`<div class="ml-message">${esc(MODEL.message)}</div>`:""}
+    <div class="ml-actions">${action}</div>
+    <div class="ml-note">El candidato no reemplaza el modelo activo ni cambia el dashboard; queda para revisión humana.</div>`;
+  const button=document.getElementById("modelTrainBtn");
+  if(button) button.onclick=trainModel;
+}
+async function loadModelPanel(){
+  if(!BACKEND.online){ modelReset(); return; }
+  const seq=++MODEL.seq;
+  if(!MODEL.status) MODEL.loading=true;
+  MODEL.error="";
+  renderModelPanel();
+  try{
+    const data=await backendRequest("/api/model/status");
+    if(seq!==MODEL.seq || !BACKEND.online) return;
+    MODEL.status=data;
+    MODEL.loading=false;
+    const {running}=modelTraining(data.training);
+    if(running){
+      MODEL.message="";
+      startModelPoll();
+    } else {
+      modelStopPoll();
+    }
+    renderModelPanel();
+  }catch(e){
+    if(seq!==MODEL.seq || !BACKEND.online) return;
+    MODEL.loading=false;
+    MODEL.error=e.status===404
+      ? "El backend conectado todavía no tiene el módulo de entrenamiento. Actualiza el backend para verlo."
+      : e.message;
+    modelStopPoll();
+    renderModelPanel();
+  }
+}
+function startModelPoll(){
+  modelStopPoll();
+  if(!BACKEND.online) return;
+  MODEL.pollStarted=Date.now();
+  const tick=async()=>{
+    if(!BACKEND.online){ modelStopPoll(); return; }
+    if(MODEL.pollBusy) return;
+    MODEL.pollBusy=true;
+    try{
+      const data=await backendRequest("/api/model/status");
+      if(!BACKEND.online){ modelStopPoll(); return; }
+      MODEL.status=data;
+      MODEL.loading=false;
+      MODEL.error="";
+      const {latest,running}=modelTraining(data.training);
+      if(running){
+        renderModelPanel();
+        return;
+      }
+      modelStopPoll();
+      const failed=Boolean(latest && latest.status==="error");
+      MODEL.message=failed
+        ? "La corrida terminó con error. Revisa el detalle en el panel del backend."
+        : "Candidato listo. Queda para revisión humana; no reemplaza el modelo activo.";
+      renderModelPanel();
+      showToast(failed
+        ? "El reentrenamiento terminó con error."
+        : "Reentrenamiento terminado: candidato listo para revisión.",failed?"bad":"ok");
+      await loadModelPanel();
+    }catch(e){
+      modelStopPoll();
+      MODEL.loading=false;
+      MODEL.error=e.message;
+      renderModelPanel();
+    }finally{
+      MODEL.pollBusy=false;
+    }
+  };
+  MODEL.poll=setInterval(tick,MODEL_POLL_MS);
+}
+async function trainModel(){
+  if(!BACKEND.online){
+    showToast("Conecta la Biblioteca del equipo para entrenar.","bad");
+    return;
+  }
+  if(!BACKEND.user || BACKEND.user.role!=="admin"){
+    showToast("Solo un administrador puede lanzar el reentrenamiento.","bad");
+    return;
+  }
+  if(MODEL.trainBusy) return;
+  MODEL.trainBusy=true;
+  MODEL.trainError="";
+  MODEL.message="";
+  renderModelPanel();
+  try{
+    const result=await backendRequest("/api/model/train",{method:"POST"});
+    showToast((result && result.message) || "Reentrenamiento iniciado. Es un candidato para revisión.","ok");
+    MODEL.message="Entrenando… El candidato no reemplaza el modelo activo.";
+    startModelPoll();
+    await loadModelPanel();
+  }catch(e){
+    if(e.status===409){
+      MODEL.trainError="Ya hay un entrenamiento en curso; se mostrará el avance.";
+      showToast("Ya hay un reentrenamiento en curso.","ok");
+      startModelPoll();
+      await loadModelPanel();
+    } else if(e.status===503){
+      MODEL.trainError="Pipeline no disponible: "+(e.message||"faltan dependencias en el servidor.");
+      showToast("El pipeline de entrenamiento no está disponible en este backend.","bad");
+      renderModelPanel();
+    } else if(e.status===401){
+      /* backendRequest ya cerró la sesión y avisó al usuario. */
+      return;
+    } else {
+      MODEL.trainError=e.message;
+      showToast(e.message,"bad");
+      renderModelPanel();
+    }
+  }finally{
+    MODEL.trainBusy=false;
+    renderModelPanel();
+  }
 }
 
 /* ---------------------------- SUBIDA AL EQUIPO -------------------- */
