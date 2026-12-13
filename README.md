@@ -51,3 +51,4 @@ La sección **Documentos** permite conectar la PWA con el backend FastAPI para c
 - Duplicados: se avisa por nombre y tamaño antes de subir.
 - **Radar del bot:** búsqueda autónoma cada hora en PubMed y Google News, resumen con NVIDIA y autoguardado en Documentos. Se puede lanzar con “Buscar ahora”; cada hallazgo se puede abrir en Documentos o descartar. No entrenan ni cambian el modelo. **1 hora es un intervalo prudente:** si se baja a 5 minutos puede agotar cuotas de PubMed/Google News/NVIDIA.
 - Los documentos son evidencia documental: no entrenan ni cambian el modelo.
+- **Evidencia por territorio:** el panel muestra los 25 departamentos y Todos/Nacional con su conteo de documentos; al elegir uno, la PWA cambia el territorio del panel y del simulador y muestra hasta cuatro documentos relacionados. Los documentos globales se comparten con todos los territorios. Es contexto para revisión: no modifica el índice, el modelo ni el cálculo del simulador.

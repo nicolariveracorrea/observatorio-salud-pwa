@@ -81,6 +81,7 @@ cuando no la hay.
 - **Documentos de vigilancia:** guarda papers, informes y notas (PDF, DOCX, TXT, MD, CSV o imágenes) en una biblioteca local, con búsqueda y filtros por territorio.
 - Ambos usan el almacenamiento local del navegador y funcionan sin conexión. No se suben a ningún servidor.
 - **Los documentos no entrenan el modelo ni cambian el índice.** Son evidencia de lectura. Para entrenar un modelo haría falta un backend con datos etiquetados y validación.
+- **Evidencia por territorio:** en Documentos, los chips de los 25 departamentos y “Todos/Nacional” muestran cuántos documentos hay. Al elegir un territorio, se actualiza el mapa, el simulador y la lista de evidencia; los documentos globales se muestran en todos. Es contexto para revisión, no una variable del modelo.
 - Si actualizas la PWA, cierra y vuelve a abrir la app (o recarga) para que el service worker tome la versión nueva.
 
 ## Arquitectura de datos y modelo

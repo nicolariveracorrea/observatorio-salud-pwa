@@ -394,12 +394,66 @@ body.modal-open{overflow:hidden}
 .preview-unsupported{text-align:center;padding:28px 18px;border:1px dashed #cbd5e1;border-radius:8px;background:#fafcff;color:#475569;font-size:12px;line-height:1.6}
 @media (max-width:1000px){.tl-form{grid-template-columns:1fr 1fr}.tl-form .btn{grid-column:1/-1;width:100%}}
 @media (max-width:800px){.tl-form{grid-template-columns:1fr}.tl-form .btn{width:100%}.tl-connected{align-items:flex-start}.tl-connected .btn{width:100%}}
-.sc-evidence{margin-top:8px;border:1px solid #d9e6d9;background:#f4fbf6;border-radius:7px;padding:8px 10px;font-size:10.5px;color:#1b4d36}
-.sc-evidence b{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px;color:#2e6b4d}
-.sc-evidence a{color:#1b6b46;font-weight:700;text-decoration:none;cursor:pointer}
-.sc-evidence a:hover{text-decoration:underline}
+/* Evidencia documental por territorio */
+.evidence-map{border:1px solid #d9e3f0;background:linear-gradient(180deg,#f8fbff,#fff);border-radius:9px;padding:13px 14px;margin:0 0 12px;min-width:0}
+.ev-head{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.ev-head h3{font-size:13px;color:#13213f;margin:0 0 3px}
+.ev-sub{font-size:10px;color:#5b6778;line-height:1.5;max-width:640px;margin:0}
+.ev-summary{display:flex;gap:6px;flex-wrap:wrap;flex:none}
+.ev-stat{background:#eef5fc;border:1px solid #d5e3f2;border-radius:999px;padding:4px 9px;font-size:9.5px;color:#2d5d92;font-weight:700;white-space:nowrap}
+.ev-stat b{font-size:11px;color:#13213f}
+.ev-stat.nat{background:#eef8f2;border-color:#bfe3cf;color:#1b6b46}
+.ev-stat.nat b{color:#1b6b46}
+.ev-stat.muted{background:#f1f4f9;border-color:#e1e7f0;color:#5b6675}
+.ev-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px;margin-top:11px}
+.ev-chip{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;background:#fff;border:1px solid #d9e3f0;border-radius:7px;padding:7px 9px;font:inherit;font-size:10.5px;color:#334155;cursor:pointer;text-align:left;transition:border-color .15s,background .15s}
+.ev-chip:hover{border-color:#3a6fb0;background:#f4f8fd}
+.ev-chip:focus-visible{outline:2px solid #3a6fb0;outline-offset:1px}
+.ev-chip .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.ev-chip .n{flex:none;min-width:22px;text-align:center;border-radius:999px;background:#eef2f7;color:#475569;padding:2px 6px;font-size:9.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.ev-chip.is-active{border-color:#13213f;background:#13213f;color:#fff;box-shadow:0 2px 8px rgba(19,33,63,.16)}
+.ev-chip.is-active .n{background:#4fd1c5;color:#13213f}
+.ev-chip.is-national{border-style:dashed}
+.ev-chip.is-national.is-active{border-style:solid}
+.ev-chip.zero{color:#718096}
+.ev-chip.zero .n{background:#f6f8fb;color:#8a97a8}
+.ev-detail{margin-top:11px;border-top:1px dashed #dbe3ee;padding-top:10px;min-width:0}
+.ev-detail-head{display:flex;gap:8px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:6px}
+.ev-detail-head h4{font-size:11.5px;color:#13213f;margin:0}
+.ev-detail-head span{font-size:10px;color:#6b7686}
+.ev-docs{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.ev-doc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;border:1px solid #e3e8f0;border-radius:7px;padding:7px 8px;background:#fbfcfe;min-width:0}
+.ev-doc-ic{width:28px;height:28px;border-radius:5px;background:#eef5fc;color:#2d5d92;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:800;letter-spacing:.2px}
+.ev-doc-ic.pdf{background:#fff0ed;color:#a52a12}
+.ev-doc-ic.doc{background:#eef5fc;color:#2d5d92}
+.ev-doc-ic.txt{background:#eef8f2;color:#1b6b46}
+.ev-doc-body{min-width:0}
+.ev-doc-title{font-size:10.5px;font-weight:700;color:#13213f;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ev-doc-meta{font-size:9px;color:#6b7686;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:1px}
+.ev-open{background:#fff;border:1px solid #d5dce8;border-radius:5px;padding:4px 7px;font:inherit;font-size:9.5px;font-weight:700;color:#13213f;cursor:pointer;white-space:nowrap}
+.ev-open:hover{background:#eef5fc;border-color:#3a6fb0}
+.ev-more{font-size:10px;color:#6b7686;margin-top:6px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.ev-link{background:none;border:0;padding:0;font:inherit;font-size:10px;font-weight:800;color:#3a6fb0;cursor:pointer;text-decoration:underline}
+.ev-link:hover{color:#1d3f73}
+.ev-empty{border:1px dashed #cbd5e1;border-radius:7px;background:#fafcff;padding:12px 13px;font-size:10.5px;line-height:1.5;color:#5b6778}
+.ev-empty b{color:#13213f}
+.ev-empty .ev-link{margin-top:4px}
+.ev-empty-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:7px}
+.ev-note{font-size:9.5px;color:#6b7686;line-height:1.45;margin-top:8px;border-top:1px dashed #dbe3ee;padding-top:7px}
+.sc-evidence{margin-top:10px;border:1px solid #d9e6d9;background:#f4fbf6;border-radius:7px;padding:8px 10px;font-size:10.5px;color:#1b4d36;min-width:0}
+.sc-evidence-head{display:flex;gap:8px;justify-content:space-between;align-items:baseline;flex-wrap:wrap;margin-bottom:4px}
+.sc-evidence-head b{font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:#2e6b4d;font-weight:800}
+.sc-evidence-count{font-size:9.5px;font-weight:700;color:#2e6b4d;background:#e4f4ea;border:1px solid #cbe7d5;border-radius:999px;padding:2px 7px;white-space:nowrap}
+.sc-evidence a,.sc-evidence-link{color:#1b6b46;font-weight:700;text-decoration:none;cursor:pointer}
+.sc-evidence a:hover,.sc-evidence-link:hover{text-decoration:underline}
+.sc-evidence-link{background:none;border:0;padding:0;font:inherit;font-weight:800}
 .sc-evidence .ev-item{display:flex;gap:5px;justify-content:space-between;padding:2px 0;border-bottom:1px dashed #d9e6d9}
 .sc-evidence .ev-item:last-child{border-bottom:0}
+.sc-evidence-empty{font-size:10.5px;line-height:1.45;color:#4a6b58;padding:2px 0}
+.sc-evidence-note{font-size:9.5px;color:#4a6b58;line-height:1.45;margin-top:4px}
+@media (max-width:1100px){.ev-docs{grid-template-columns:1fr}}
+@media (max-width:800px){.ev-summary{width:100%}.ev-chips{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}.ev-detail-head{flex-direction:column;gap:2px}}
+@media (max-width:420px){.ev-chips{grid-template-columns:1fr 1fr;gap:5px}.ev-chip{padding:6px 7px;font-size:10px}.ev-doc{grid-template-columns:minmax(0,1fr) auto}.ev-doc-ic{display:none}}
 .toast{position:fixed;right:18px;bottom:18px;z-index:9500;background:#13213f;color:#fff;border-radius:8px;padding:10px 14px;font-size:11.5px;box-shadow:0 12px 40px rgba(0,0,0,.28);opacity:0;transform:translateY(8px);pointer-events:none;transition:.2s;max-width:360px}
 .toast.show{opacity:1;transform:translateY(0)}
 .toast.ok{background:#1b6b46}
@@ -897,6 +951,7 @@ body.modal-open{overflow:hidden}
       </div>
     </details>
   </div>
+  <div class="evidence-map" id="evidenceMap" aria-live="polite"></div>
   <div class="bot-panel" id="botPanel">
     <div class="bot-head">
       <div>
@@ -2363,6 +2418,7 @@ async function loadDocs(){
   }
   renderDocs();
   renderScenarioEvidence();
+  renderEvidenceMap();
 }
 function formatBytes(n){
   if(!n) return "0 KB";
@@ -2386,8 +2442,156 @@ function formatDocDate(value){
   if(Number.isNaN(d.getTime())) return String(value);
   return d.toLocaleDateString("es-PE",{year:"numeric",month:"short",day:"2-digit"});
 }
+/* ------------------- EVIDENCIA DOCUMENTAL POR TERRITORIO ---------- */
+const EVIDENCE_GLOBAL_KEYS = new Set(["", "todos", "nacional", "peru", "todo_el_pais", "global"]);
+function normalizeTerritory(raw){
+  const s=String(raw==null?"":raw).trim();
+  const n=normKey(s);
+  if(!s || EVIDENCE_GLOBAL_KEYS.has(n)) return "NACIONAL";
+  const code=s.replace(/\.0+$/,"").trim();
+  if(/^\d{1,2}$/.test(code)){
+    const u=DEPT_BY_CODE.get(code.padStart(2,"0"));
+    if(u) return u;
+  }
+  const name=normKey(s)
+    .replace(/^departamento_de_/,"")
+    .replace(/^departamento_/,"")
+    .replace(/^region_/,"");
+  return DEPT_BY_NAME.get(name)||null;
+}
+function compareDocs(a,b){
+  const ya=Number(String(a.year==null?"":a.year).slice(0,4))||0;
+  const yb=Number(String(b.year==null?"":b.year).slice(0,4))||0;
+  if(ya!==yb) return yb-ya;
+  const ta=String(a.title||a.filename||a.name||"");
+  const tb=String(b.title||b.filename||b.name||"");
+  return ta.localeCompare(tb,"es",{sensitivity:"base"});
+}
+function selectDocsForTerritory(source,target,includeGlobals){
+  const t=target||"NACIONAL";
+  const seen=new Set(), found=[];
+  (source||[]).forEach(d=>{
+    if(!d || d.id==null) return;
+    const u=normalizeTerritory(d.territory);
+    const include=t==="NACIONAL"
+      ? u==="NACIONAL"
+      : (u===t || (includeGlobals && u==="NACIONAL"));
+    if(!include || seen.has(d.id)) return;
+    seen.add(d.id);
+    found.push({doc:d,global:u==="NACIONAL"});
+  });
+  found.sort((a,b)=>{
+    if(a.global!==b.global) return a.global?1:-1;
+    return compareDocs(a.doc,b.doc);
+  });
+  return found.map(x=>x.doc);
+}
+function evidenceStats(source){
+  const counts=new Map(DATA.depts.map(d=>[d.u,0]));
+  let global=0, unclassified=0;
+  (source||[]).forEach(d=>{
+    const u=normalizeTerritory(d.territory);
+    if(u==="NACIONAL") global++;
+    else if(u && counts.has(u)) counts.set(u,counts.get(u)+1);
+    else unclassified++;
+  });
+  const assigned=[...counts.values()].reduce((a,b)=>a+b,0);
+  return {counts,global,unclassified,assigned,total:(source||[]).length};
+}
+function gotoDocsLibrary(){
+  const target=document.getElementById("docsList")||document.getElementById("c-docs");
+  if(target && target.scrollIntoView) target.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function selectEvidenceTerritory(u){
+  st.dept=u||"NACIONAL";
+  const fd=document.getElementById("fDept");
+  if(fd) fd.value=st.dept;
+  renderAll();
+}
+function bindEvidenceActions(root){
+  if(!root) return;
+  root.querySelectorAll("[data-ev-dept]").forEach(b=>{
+    b.onclick=()=>selectEvidenceTerritory(b.dataset.evDept);
+  });
+  root.querySelectorAll("[data-ev-open]").forEach(b=>{
+    b.onclick=(event)=>{
+      if(event && event.preventDefault) event.preventDefault();
+      openDoc(b.dataset.evOpen);
+    };
+  });
+  root.querySelectorAll("[data-ev-goto-docs]").forEach(b=>{
+    b.onclick=(event)=>{
+      if(event && event.preventDefault) event.preventDefault();
+      gotoDocsLibrary();
+    };
+  });
+  root.querySelectorAll("[data-ev-upload]").forEach(b=>{
+    b.onclick=(event)=>{
+      if(event && event.preventDefault) event.preventDefault();
+      showDocsModal();
+    };
+  });
+}
+function renderEvidenceMap(){
+  const el=document.getElementById("evidenceMap");
+  if(!el) return;
+  const source=Array.isArray(activeDocs())?activeDocs():[];
+  const stats=evidenceStats(source);
+  const active=st.dept||"NACIONAL";
+  const activeName=active==="NACIONAL"?"Todos / Nacional":deptName(active);
+  const docs=selectDocsForTerritory(source,active,false);
+  const remote=DOCS_MODE==="remote";
+  const libLabel=remote?"biblioteca del equipo":"biblioteca local";
+  const docWord=n=>n===1?"documento":"documentos";
+  const summary=[
+    `<span class="ev-stat"><b>${stats.total}</b> ${docWord(stats.total)}</span>`,
+    `<span class="ev-stat"><b>${stats.assigned}</b> con territorio</span>`,
+    `<span class="ev-stat nat"><b>${stats.global}</b> ${stats.global===1?"global":"globales"}</span>`
+  ];
+  if(stats.unclassified) summary.push(`<span class="ev-stat muted"><b>${stats.unclassified}</b> sin clasificar</span>`);
+  let h=`<div class="ev-head">
+    <div>
+      <h3>Evidencia por territorio</h3>
+      <p class="ev-sub">Documentos conectados a cada departamento. Son contexto para revisión: no entrenan el modelo ni cambian el índice.</p>
+    </div>
+    <div class="ev-summary">${summary.join("")}</div>
+  </div>`;
+  const deptChips=DATA.depts.map(d=>({u:d.u,name:d.name,n:stats.counts.get(d.u)||0}))
+    .sort((a,b)=>b.n-a.n || a.name.localeCompare(b.name,"es",{sensitivity:"base"}));
+  const chips=[{u:"NACIONAL",name:"Todos / Nacional",n:stats.global,national:true}].concat(deptChips);
+  h+=`<div class="ev-chips">`+chips.map(d=>{
+    const isActive=active===d.u;
+    const title=d.national
+      ? `${d.n} ${docWord(d.n)} de alcance nacional`
+      : (d.n?`${d.n} ${docWord(d.n)} de ${d.name}`:`Sin documentos de ${d.name}`);
+    return `<button class="ev-chip${d.national?" is-national":""}${isActive?" is-active":""}${d.n?"":" zero"}" type="button" data-ev-dept="${esc(d.u)}" aria-pressed="${isActive?"true":"false"}" title="${esc(title)}"><span class="t">${esc(d.name)}</span><span class="n">${d.n}</span></button>`;
+  }).join("")+`</div>`;
+  h+=`<div class="ev-detail">
+    <div class="ev-detail-head"><h4>${esc(activeName)}</h4><span>${docs.length} ${docWord(docs.length)} · ${libLabel}</span></div>`;
+  if(!DOCS_LOADED){
+    h+=`<div class="ev-empty"><b>La biblioteca de documentos se está cargando.</b> Si no aparece, abre el tablero desde el servidor del equipo para consultar la biblioteca compartida.<div class="ev-empty-actions"><button class="ev-link" type="button" data-ev-goto-docs>Ver biblioteca</button></div></div>`;
+  } else if(!stats.total){
+    h+=`<div class="ev-empty">Aún no hay documentos cargados. Sube papers o informes en la biblioteca; aparecerán aquí conectados al territorio.<div class="ev-empty-actions"><button class="ev-link" type="button" data-ev-upload>Subir documentos</button><button class="ev-link" type="button" data-ev-goto-docs>Ver biblioteca</button></div></div>`;
+  } else if(!docs.length){
+    h+=`<div class="ev-empty"><b>${esc(activeName)} aún no tiene documentos conectados.</b> La ${libLabel} tiene ${stats.total} ${docWord(stats.total)}.${active!=="NACIONAL"&&stats.global?` Los nacionales se consultan en <button class="ev-link" type="button" data-ev-dept="NACIONAL">Todos / Nacional</button>.`:""}<div class="ev-empty-actions"><button class="ev-link" type="button" data-ev-goto-docs>Ver biblioteca</button></div></div>`;
+  } else {
+    const shown=docs.slice(0,4);
+    h+=`<div class="ev-docs">`+shown.map(d=>{
+      const ext=docExt(d);
+      const cls=ext==="PDF"?"pdf":(["DOC","DOCX"].includes(ext)?"doc":(["TXT","MD","CSV"].includes(ext)?"txt":""));
+      const title=d.title||d.filename||d.name||"Documento";
+      const meta=[d.year||"",d.topic||"Sin tema",ext].filter(Boolean).join(" · ");
+      return `<div class="ev-doc"><div class="ev-doc-ic ${cls}">${esc(ext)}</div><div class="ev-doc-body"><div class="ev-doc-title" title="${esc(title)}">${esc(title)}</div><div class="ev-doc-meta" title="${esc(meta)}">${esc(meta)}</div></div><button class="ev-open" type="button" data-ev-open="${esc(d.id)}">Abrir</button></div>`;
+    }).join("")+`</div>`;
+    h+=`<div class="ev-more"><span>${docs.length>4?`y ${docs.length-4} más`:`Mostrando ${docs.length} de ${docs.length}`}</span><button class="ev-link" type="button" data-ev-goto-docs>Ver biblioteca</button></div>`;
+  }
+  h+=`<div class="ev-note">${active==="NACIONAL"?"Documentos de alcance nacional.":"Los documentos nacionales se consultan en Todos / Nacional y también se listan en la sección del simulador."} Contexto para revisión; no son variables del modelo ni cambian el índice.</div></div>`;
+  el.innerHTML=h;
+  bindEvidenceActions(el);
+}
 function renderDocs(){
   const el=document.getElementById("docsList");
+  renderEvidenceMap();
   if(!el) return;
   const remote=DOCS_MODE==="remote";
   const source=activeDocs();
@@ -2440,17 +2644,37 @@ function renderDocs(){
 function renderScenarioEvidence(){
   const el=document.getElementById("scEvidence");
   if(!el) return;
+  const source=Array.isArray(activeDocs())?activeDocs():[];
+  const target=st.dept||"NACIONAL";
+  const territory=deptName(target);
   const remote=DOCS_MODE==="remote";
-  const source=activeDocs();
-  if(!DOCS_LOADED || !source.length){ el.innerHTML=""; return; }
-  const territory=st.dept==="NACIONAL"?"TODOS":deptName(st.dept);
-  const docs=source.filter(d=>!d.territory||d.territory==="TODOS"||d.territory===territory);
-  if(!docs.length){ el.innerHTML=""; return; }
+  const docs=selectDocsForTerritory(source,target,true);
+  const docWord=n=>n===1?"documento":"documentos";
+  const note="Los documentos son contexto para revisión: esta evidencia no entrena el modelo ni cambia el cálculo del índice.";
+  if(!docs.length){
+    const emptyText=!DOCS_LOADED
+      ? "La biblioteca de documentos se está cargando."
+      : "Sin documentos conectados a este territorio todavía.";
+    el.innerHTML=`<div class="sc-evidence is-empty">
+      <div class="sc-evidence-head"><b>Evidencia para ${esc(territory)}</b><span class="sc-evidence-count">0 ${docWord(0)}</span></div>
+      <div class="sc-evidence-empty">${emptyText} <button class="sc-evidence-link" type="button" data-ev-goto-docs>Ver Documentos</button></div>
+      <div class="sc-evidence-note">${note}</div>
+    </div>`;
+    bindEvidenceActions(el);
+    return;
+  }
+  const own=docs.filter(d=>normalizeTerritory(d.territory)===target).length;
+  const globals=docs.filter(d=>normalizeTerritory(d.territory)==="NACIONAL").length;
+  const breakdown=target==="NACIONAL"
+    ? "Documentos de alcance nacional."
+    : `${own} del territorio · ${globals} de alcance nacional.`;
   const top=docs.slice(0,3);
-  el.innerHTML=`<div class="sc-evidence"><b>Evidencia ${remote?"del equipo":"local"} para ${esc(territory==="TODOS"?"todo el país":territory)} (${docs.length})</b>
-    ${top.map(d=>`<div class="ev-item"><a data-open-doc="${esc(d.id)}">${esc(d.title||d.filename||d.name)}</a><span>${esc(d.year||"")}</span></div>`).join("")}
-    <div style="margin-top:4px;color:#4a6b58">Biblioteca ${remote?"del equipo":"local"} de apoyo a la lectura; no entrena el modelo ni cambia el cálculo del índice.</div></div>`;
-  el.querySelectorAll("[data-open-doc]").forEach(b=>b.onclick=()=>openDoc(b.dataset.openDoc));
+  el.innerHTML=`<div class="sc-evidence">
+    <div class="sc-evidence-head"><b>Evidencia para ${esc(territory)}</b><span class="sc-evidence-count">${docs.length} ${docWord(docs.length)}</span></div>
+    ${top.map(d=>`<div class="ev-item"><a href="#" data-ev-open="${esc(d.id)}">${esc(d.title||d.filename||d.name||"Documento")}</a><span>${esc(d.year||"s/f")}</span></div>`).join("")}
+    <div class="sc-evidence-note">${esc(breakdown)} ${note} Biblioteca ${remote?"del equipo":"local"}.</div>
+  </div>`;
+  bindEvidenceActions(el);
 }
 async function openDoc(id){
   if(typeof previewDoc==="function"){ previewDoc(id); return; }
@@ -2477,7 +2701,7 @@ async function removeDoc(id){
   try{
     await docsDelete(id);
     DOCS_CACHE=DOCS_CACHE.filter(x=>x.id!==id);
-    renderDocs(); renderScenarioEvidence();
+    renderDocs(); renderScenarioEvidence(); renderEvidenceMap();
     showToast("Documento quitado.","ok");
   }catch(e){ showToast("No se pudo quitar el documento.","bad"); }
 }
@@ -2491,7 +2715,7 @@ function showDocsModal(){
     <div class="doc-form">
       <label>Título común (opcional)<input id="docTitle" placeholder="Ej. Vigilancia de IRA en Loreto"></label>
       <label>Año<input id="docYear" type="number" min="2000" max="2035" value="${st.year}"></label>
-      <label>Territorio<select id="docTerritory"><option value="TODOS">Todo el país</option>${opts}</select></label>
+      <label>Territorio<select id="docTerritory"><option value="TODOS"${st.dept==="NACIONAL"?" selected":""}>Todo el país</option>${opts}</select></label>
       <label>Tema<input id="docTopic" placeholder="Vigilancia epidemiológica, calidad del aire…"></label>
       <label style="grid-column:1/-1">Nota<textarea id="docNote" rows="2" placeholder="Para qué sirve este documento, hallazgo principal, etc."></textarea></label>
     </div>
@@ -2548,6 +2772,7 @@ async function saveDocs(){
     }
     closeModal();
     await loadDocs();
+    renderEvidenceMap();
     const msg=saved
       ? `${saved} documento(s) guardados en este navegador.${skipped?` ${skipped} omitido(s) por duplicado.`:""}`
       : `No se guardó ningún documento: ${skipped} archivo(s) duplicado(s).`;
@@ -2804,11 +3029,14 @@ async function loadBackendDocs(){
     DOCS_MODE="remote";
     renderDocs();
     renderScenarioEvidence();
+    renderEvidenceMap();
   }catch(e){
     if(seq!==BACKEND_LOAD_SEQ || !BACKEND.online){ renderDocs(); return; }
     DOCS_MODE="remote";
     DOCS_LOADED=true;
     renderDocs();
+    renderScenarioEvidence();
+    renderEvidenceMap();
     backendShowError(e.message);
     showToast(e.message,"bad");
   }
@@ -3405,6 +3633,7 @@ async function saveRemoteDocs(){
   if(uploaded){
     renderDocs();
     renderScenarioEvidence();
+    renderEvidenceMap();
     await loadBackendDocs();
     if(!BACKEND.online) return;
   }
@@ -3423,6 +3652,7 @@ async function removeRemoteDoc(id){
     DOCS_REMOTE=DOCS_REMOTE.filter(x=>x.id!==id);
     renderDocs();
     renderScenarioEvidence();
+    renderEvidenceMap();
     showToast("Documento eliminado de la biblioteca del equipo.","ok");
     await loadBackendDocs();
   }catch(e){
@@ -3668,7 +3898,7 @@ function renderAll(){
   fm.disabled=annual; fm.parentElement.style.opacity=annual?0.55:1;
   renderKPIs(); renderBanner(); renderIndex(); renderMap(); renderRanking();
   renderTrend(); renderEnv(); renderSocio(); renderModel(); renderPredictive(); renderExtended(); renderScenario(); renderCoverage(); renderTable();
-  renderDataStatus(); renderScenarioEvidence();
+  renderDataStatus(); renderScenarioEvidence(); renderEvidenceMap();
   updateHowto();
 }
 
