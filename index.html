@@ -3645,6 +3645,7 @@ const MODEL={
   poll:null,
   pollBusy:false,
   pollStarted:0,
+  refresh:null,
   seq:0
 };
 
@@ -3652,9 +3653,19 @@ function modelStopPoll(){
   if(MODEL.poll){ clearInterval(MODEL.poll); MODEL.poll=null; }
   MODEL.pollBusy=false;
 }
+function modelStopRefresh(){
+  if(MODEL.refresh){ clearInterval(MODEL.refresh); MODEL.refresh=null; }
+}
+function modelStartRefresh(){
+  if(MODEL.refresh) return;
+  MODEL.refresh=setInterval(()=>{
+    if(BACKEND.online && !document.hidden && !MODEL.poll && !MODEL.trainBusy) loadModelPanel();
+  },60000);
+}
 function modelReset(){
   MODEL.seq++;
   modelStopPoll();
+  modelStopRefresh();
   MODEL.status=null;
   MODEL.loading=false;
   MODEL.error="";
@@ -3701,7 +3712,9 @@ function modelActiveMetrics(status){
     version:s.version || "—",
     evaluation:s.evaluation_id || "",
     aucP:persistence ? persistence.auc : (s.persistence ? s.persistence.auc : null),
-    aucE:best ? best.auc : (s.best_environmental ? s.best_environmental.auc : null)
+    aucE:best ? best.auc : (s.best_environmental ? s.best_environmental.auc : null),
+    promoted:Boolean(s.promoted),
+    promotedAt:s.promoted_at || null
   };
 }
 function modelCandidateLabel(t,latest,running){
@@ -3757,6 +3770,9 @@ function renderModelPanel(){
   } else if(busy){
     chip.textContent="Entrenando…";
     chip.classList.add("busy");
+  } else if(active.promoted){
+    chip.textContent="Promovido";
+    chip.classList.add("on");
   } else if(!latest){
     chip.textContent="Sin corridas";
   } else if(latest.status==="ok"){
@@ -3787,7 +3803,9 @@ function renderModelPanel(){
     : `<span class="ml-role">Solo un administrador puede lanzar el reentrenamiento.</span>`;
   body.innerHTML=`
     <div class="ml-grid">
-      <div class="ml-cell span2"><small>Modelo activo</small><b>${esc(active.version)}</b>${active.evaluation?`<span class="ml-sub">${esc(active.evaluation)} · referencia vigente, no se reemplaza sola</span>`:""}</div>
+      <div class="ml-cell span2"><small>Modelo activo</small><b>${esc(active.version)}</b>${active.promoted
+        ? `<span class="ml-sub">Promovido automáticamente${active.promotedAt?` · ${esc(modelDate(active.promotedAt))}`:""} · actualiza la ficha activa, no el dashboard ni el índice.</span>`
+        : (active.evaluation?`<span class="ml-sub">${esc(active.evaluation)} · referencia vigente, no se reemplaza sola</span>`:"")}</div>
       <div class="ml-cell"><small>AUC persistencia (activo)</small><b>${modelMetric(active.aucP)}</b></div>
       <div class="ml-cell"><small>Mejor AUC ambiental (activo)</small><b>${modelMetric(active.aucE)}</b></div>
       <div class="ml-cell"><small>Próxima corrida</small><b>${esc(nextRun)}</b></div>
@@ -3798,12 +3816,15 @@ function renderModelPanel(){
     ${busy?`<div class="ml-progress">Entrenando… El backend sigue trabajando; esta tarjeta se actualiza cada 3,5 s.</div>`:""}
     ${MODEL.message?`<div class="ml-message">${esc(MODEL.message)}</div>`:""}
     <div class="ml-actions">${action}</div>
-    <div class="ml-note">El candidato no reemplaza el modelo activo ni cambia el dashboard; queda para revisión humana.</div>`;
+    <div class="ml-note">${active.promoted
+      ? "La promoción automática actualizó la ficha activa. El dashboard y el índice siguen estáticos; la decisión final sigue siendo humana."
+      : "El candidato no reemplaza el modelo activo ni cambia el dashboard; queda para revisión humana."}</div>`;
   const button=document.getElementById("modelTrainBtn");
   if(button) button.onclick=trainModel;
 }
 async function loadModelPanel(){
   if(!BACKEND.online){ modelReset(); return; }
+  modelStartRefresh();
   const seq=++MODEL.seq;
   if(!MODEL.status) MODEL.loading=true;
   MODEL.error="";
