@@ -452,6 +452,16 @@ body.modal-open{overflow:hidden}
 .sc-evidence .ev-item:last-child{border-bottom:0}
 .sc-evidence-empty{font-size:10.5px;line-height:1.45;color:#4a6b58;padding:2px 0}
 .sc-evidence-note{font-size:9.5px;color:#4a6b58;line-height:1.45;margin-top:4px}
+.ev-approved{margin-top:10px;border:1px solid #d8e2f1;background:#fbfdff;border-radius:7px;padding:9px 11px;min-width:0}
+.ev-approved-head{display:flex;gap:8px;justify-content:space-between;align-items:baseline;flex-wrap:wrap;margin-bottom:5px}
+.ev-approved-head b{font-size:9.5px;text-transform:uppercase;letter-spacing:.05em;color:#2f5d91;font-weight:800}
+.ev-approved-count{font-size:9.5px;font-weight:700;color:#2f5d91;background:#eaf2fb;border:1px solid #d3e2f3;border-radius:999px;padding:2px 7px;white-space:nowrap}
+.ev-approved-item{padding:5px 0;border-bottom:1px dashed #dbe5f0}
+.ev-approved-item:last-child{border-bottom:0}
+.ev-approved-title{font-size:10.5px;font-weight:750;color:#193b60;line-height:1.4;overflow-wrap:anywhere}
+.ev-approved-meta{font-size:9.5px;color:#526b86;margin-top:1px;line-height:1.45}
+.ev-approved-quote{font-size:9.5px;color:#5a6b7e;font-style:italic;line-height:1.45;margin-top:2px}
+.ev-approved-note{font-size:9px;color:#6b7686;line-height:1.45;margin-top:6px;border-top:1px dashed #dbe3ee;padding-top:5px}
 @media (max-width:1100px){.ev-docs{grid-template-columns:1fr}}
 @media (max-width:800px){.ev-summary{width:100%}.ev-chips{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}.ev-detail-head{flex-direction:column;gap:2px}}
 @media (max-width:420px){.ev-chips{grid-template-columns:1fr 1fr;gap:5px}.ev-chip{padding:6px 7px;font-size:10px}.ev-doc{grid-template-columns:minmax(0,1fr) auto}.ev-doc-ic{display:none}}
@@ -844,10 +854,10 @@ body.modal-open{overflow:hidden}
       <tr><td>Factores ambientales</td><td>PM2.5, temperatura y precipitación del territorio y año seleccionados, con su mini serie.</td><td>La cifra grande es el último mes con dato del año elegido; debajo se indica cuántos de los 12 meses tienen fuente.</td><td>El PM2.5 satelital es un proxy: no sustituye la medición oficial OEFA ni permite atribuir casos individuales.</td></tr>
       <tr><td>Indicadores socioeconómicos</td><td>Pobreza monetaria y agua por red pública (y saneamiento solo en 2024).</td><td>La línea vertical marca el promedio nacional; la barra muestra el valor del territorio elegido.</td><td>Son datos anuales: se repiten en los 12 meses porque la fuente solo publica una vez al año.</td></tr>
       <tr><td>Evaluación predictiva</td><td>Qué tan bien predijo el modelo la mortalidad del mes siguiente en 2021–2022.</td><td>El AUC 0,915 es de la persistencia (el valor del mes previo); el ambiente alcanza AUC 0,509–0,627 y R² negativo.</td><td>No autoriza a priorizar territorios con el modelo ambiental ni a usarlo como alerta temprana.</td></tr>
-      <tr><td>Arquitectura de datos y modelo</td><td>La ruta real: panel estructurado → preparación → Random Forest / Gradient Boosting → evaluación temporal → índice descriptivo y revisión humana. También muestra la vía documental del bot.</td><td>Sirve para explicar de dónde salen los datos, qué modelos se compararon y en qué se basa la decisión. El deep learning (LLM) solo resume papers; no alimenta el modelo predictivo.</td><td>No es un diagrama de deep learning predictivo ni una validación causal. Random Forest y Gradient Boosting se evaluaron, pero no superaron a la persistencia.</td></tr>
+      <tr><td>Arquitectura de datos y modelo</td><td>La ruta real: panel estructurado → preparación → Random Forest / Gradient Boosting → evaluación temporal → índice descriptivo y revisión humana. También muestra la vía documental del bot.</td><td>Sirve para explicar de dónde salen los datos, qué modelos se compararon y en qué se basa la decisión. El deep learning (LLM) solo resume papers; su salida no alimenta el modelo hasta que una persona la revisa y el backend habilita la evidencia aprobada.</td><td>No es un diagrama de deep learning predictivo ni una validación causal. Random Forest y Gradient Boosting se evaluaron, pero no superaron a la persistencia.</td></tr>
       <tr><td>Simulador de escenarios</td><td>Cómo cambiaría el índice si bajan el PM2.5, la pobreza y la mortalidad (variable salud) el porcentaje indicado.</td><td>Tres deslizadores recalculan el índice: PM2.5, pobreza y mortalidad. Dos barras verticales comparan el índice actual con el proyectado; una franja resume el cambio en puntos, el porcentaje y los territorios en alerta alta (índice ≥ 60).</td><td>No es una predicción ni una intervención causal validada: no promete que bajar esos indicadores produzca ese resultado.</td></tr>
-      <tr><td>Carga de datos y documentos</td><td>Permite añadir años o corregir celdas con CSV/XLSX y guardar papers, informes o notas en una biblioteca local.</td><td>Los datos se validan y se aplican solo en este navegador; el índice se recalcula en los periodos afectados. Los documentos quedan disponibles como evidencia de lectura, también junto al simulador.</td><td>Los documentos no entrenan el modelo ni cambian el índice; no reemplazan una fuente oficial ni una validación estadística.</td></tr>
-      <tr><td>Datos abiertos por territorio</td><td>La base numérica estructurada: 3 600 celdas departamento–mes (25 departamentos × 12 meses × 2014–2025) y siete indicadores. Permite ver la tabla mensual de un departamento y descargar el año o la serie completa en CSV.</td><td>“Ver” muestra los valores observados con su unidad y fuente; “sin dato” significa que no hay fuente para ese mes. Pobreza y agua son anuales y se muestran como referencia, no como variación mensual. La descarga reproduce las columnas del CSV del panel.</td><td>No es la biblioteca de documentos ni una ingesta automática. Los documentos son una capa aparte y no entrenan el modelo; la carga automática con login requiere conectores y credenciales del backend.</td></tr>
+      <tr><td>Carga de datos y documentos</td><td>Permite añadir años o corregir celdas con CSV/XLSX y guardar papers, informes o notas en una biblioteca local.</td><td>Los datos se validan y se aplican solo en este navegador; el índice se recalcula en los periodos afectados. Los documentos quedan disponibles como evidencia de lectura, también junto al simulador.</td><td>Los documentos no entrenan automáticamente ni cambian el índice; solo la evidencia aprobada puede usarse si el backend lo habilita y nunca reemplazan una fuente oficial ni una validación estadística.</td></tr>
+      <tr><td>Datos abiertos por territorio</td><td>La base numérica estructurada: 3 600 celdas departamento–mes (25 departamentos × 12 meses × 2014–2025) y siete indicadores. Permite ver la tabla mensual de un departamento y descargar el año o la serie completa en CSV.</td><td>“Ver” muestra los valores observados con su unidad y fuente; “sin dato” significa que no hay fuente para ese mes. Pobreza y agua son anuales y se muestran como referencia, no como variación mensual. La descarga reproduce las columnas del CSV del panel.</td><td>No es la biblioteca de documentos ni una ingesta automática. Los documentos son una capa aparte: no entrenan automáticamente y la carga no cambia el índice; la carga automática con login requiere conectores y credenciales del backend.</td></tr>
       <tr><td>Cobertura (heatmap)</td><td>Qué porcentaje de departamentos tiene dato de cada variable en cada año.</td><td>Celda oscura = más departamentos con dato; celda clara o vacía = poca o ninguna cobertura.</td><td>No mide la calidad del dato ni implica que el país entero esté representado.</td></tr>
     </tbody>
   </table>
@@ -931,11 +941,11 @@ body.modal-open{overflow:hidden}
   </div>
 
   <div class="arch-evidence">
-    <div class="arch-evidence-label">Vía paralela · no alimenta el modelo predictivo</div>
+    <div class="arch-evidence-label">Vía paralela · requiere revisión humana</div>
     <div class="arch-evidence-flow">
       <span>PubMed / Google News</span><i>→</i><span>LLM NVIDIA · resumen (deep learning)</span><i>→</i><span>Documentos</span>
     </div>
-    <p>El bot usa un modelo de lenguaje para resumir papers y noticias. Es evidencia de lectura para revisión humana: <b>no entrena el modelo, no cambia el índice y no toma decisiones clínicas</b>.</p>
+    <p>El bot usa un modelo de lenguaje para resumir papers y noticias. Es evidencia de lectura para revisión humana: <b>no entrena automáticamente; solo la evidencia aprobada puede usarse si el backend lo habilita, y nunca cambia el índice ni toma decisiones clínicas</b>.</p>
   </div>
 
   <div class="arch-decision">
@@ -1055,7 +1065,7 @@ body.modal-open{overflow:hidden}
     <div>
       <div class="od-kicker">Base estructurada · datos abiertos</div>
       <h2>Datos abiertos por territorio</h2>
-      <div class="sub">Vista previa mensual y descarga por año de la base numérica. Los documentos son una capa aparte y no entrenan el modelo.</div>
+      <div class="sub">Vista previa mensual y descarga por año de la base numérica. Los documentos son una capa aparte: no entrenan automáticamente el modelo.</div>
     </div>
     <div class="card-actions">
       <button class="btn" id="openDataExplore" type="button">Explorar datos</button>
@@ -1094,7 +1104,7 @@ body.modal-open{overflow:hidden}
   <div class="card-head">
     <div>
       <h2>Documentos de vigilancia</h2>
-      <div class="sub" id="docsSub">Papers, informes y notas de apoyo para la lectura y la decisión · biblioteca local (no entrena el modelo)</div>
+      <div class="sub" id="docsSub">Papers, informes y notas de apoyo para la lectura y la decisión · biblioteca local (no entrena automáticamente)</div>
     </div>
     <div class="card-actions">
       <button class="btn ghost" id="uploadDocs">Cargar documentos</button>
@@ -1123,13 +1133,13 @@ body.modal-open{overflow:hidden}
       <button class="btn ghost" id="backendDisconnect" type="button">Desconectar</button>
     </div>
     <div class="tl-error" id="backendError" hidden></div>
-    <div class="tl-note">Con la conexión activa, la lista y las cargas van al servidor del equipo con control de acceso. Sin conexión, la biblioteca queda en este navegador. Puedes conectar aquí o en el <b>Radar del bot</b>; es la misma sesión. Los documentos son apoyo documental: no entrenan el modelo ni cambian el índice.</div>
+    <div class="tl-note">Con la conexión activa, la lista y las cargas van al servidor del equipo con control de acceso. Sin conexión, la biblioteca queda en este navegador. Puedes conectar aquí o en el <b>Radar del bot</b>; es la misma sesión. Los documentos son apoyo documental: no entrenan automáticamente ni cambian el índice.</div>
     <details class="tl-guide">
       <summary>¿Qué URL, correo y contraseña uso?</summary>
       <div class="tl-guide-body">
         <p><b>Demo local</b> (solo en la computadora donde corre el backend): URL <code>http://127.0.0.1:8010</code>, correo <code>admin@observatorio.local</code>; la contraseña es la que se definió al arrancar el backend (<code>OBS_ADMIN_PASSWORD</code>). No compartas la cuenta de administrador ni uses la contraseña de demo en producción.</p>
         <p><b>Para otra persona o computadora:</b> el backend debe estar publicado (por ejemplo, en Render). El administrador te entrega la URL HTTPS y te crea un correo y una contraseña personal. No compartas la cuenta de administrador.</p>
-        <p><b>¿Los documentos alimentan la IA?</b> No. Se guardan como biblioteca y se pueden leer, buscar y descargar. El modelo predictivo usa indicadores estructurados (mortalidad, pobreza, agua y PM2.5), no PDFs. Para que un documento influya en un modelo haría falta un proceso de extracción y validación que todavía no está implementado.</p>
+        <p><b>¿Los documentos alimentan la IA?</b> No directamente. Se guardan como biblioteca y se pueden leer, buscar y descargar. El modelo predictivo usa indicadores estructurados (mortalidad, pobreza, agua y PM2.5), no PDFs. La extracción de evidencia es automática y requiere revisión humana; solo la evidencia aprobada puede usarse si el backend lo habilita, y nunca cambia el índice.</p>
       </div>
     </details>
   </div>
@@ -1148,7 +1158,7 @@ body.modal-open{overflow:hidden}
     </div>
     <div class="bot-locked" id="botLocked">
       <b>Conecta la biblioteca del equipo para activar el bot.</b>
-      <span>El bot corre en el backend del equipo y guarda los hallazgos para revisión; no entrena el modelo ni cambia el índice.</span>
+      <span>El bot corre en el backend del equipo y guarda los hallazgos para revisión; no entrena automáticamente ni cambia el índice.</span>
       <form class="bot-connect-form" id="botConnectForm" autocomplete="on">
         <label>URL del backend<input id="botUrl" type="url" placeholder="https://observatorio-salud-api.onrender.com" autocomplete="off" spellcheck="false"></label>
         <label>Correo<input id="botEmail" type="email" placeholder="nombre@equipo.org" autocomplete="username"></label>
@@ -1521,14 +1531,14 @@ function howtoHTML(id){
     "c-trend":`<b>Evolución mensual / anual.</b> Muestra los valores observados mes a mes (o año a año) de ${L} en el territorio elegido. Los huecos son periodos sin dato: no se interpoló nada. Si el territorio es Nacional, el promedio es simple y puede cambiar de composición si varía el número de departamentos con dato.`,
     "c-env":"<b>Factores ambientales.</b> El número grande es el último mes con dato del año elegido; la mini serie muestra los 12 meses y debajo se indica cuántos tienen fuente. El PM2.5 satelital es un proxy: no sustituye la medición oficial OEFA.",
     "c-socio":"<b>Indicadores socioeconómicos.</b> Barras anuales de pobreza y agua por red pública; la línea vertical marca el promedio nacional cuando se elige un departamento. Son datos anuales: se repiten en los 12 meses porque la fuente publica una sola vez al año.",
-    "c-arch":"<b>Arquitectura de datos y modelo.</b> Muestra la ruta real: datos estructurados por departamento y mes → preparación de lags y estacionalidad → Random Forest, Gradient Boosting y otros modelos comparados → evaluación temporal 2021–2022 → índice descriptivo y revisión humana. El deep learning (LLM de NVIDIA) se usa solo para resumir papers y noticias en la vía documental; no entrena el modelo predictivo ni cambia el índice. La decisión se basa en los cuatro componentes del índice, no en una predicción ambiental.",
+    "c-arch":"<b>Arquitectura de datos y modelo.</b> Muestra la ruta real: datos estructurados por departamento y mes → preparación de lags y estacionalidad → Random Forest, Gradient Boosting y otros modelos comparados → evaluación temporal 2021–2022 → índice descriptivo y revisión humana. El deep learning (LLM de NVIDIA) se usa solo para resumir papers y noticias en la vía documental; no entrena automáticamente el modelo predictivo ni cambia el índice; solo la evidencia aprobada puede usarse si el backend lo habilita. La decisión se basa en los cuatro componentes del índice, no en una predicción ambiental.",
     "c-model":"<b>Modelo (predicción a 1 mes).</b> Resumen de la evaluación temporal 2021–2022: la persistencia (usar el valor del mes previo) ganó; los modelos con variables ambientales quedaron con R² negativo. Se muestra como control metodológico, no como herramienta de alerta.",
     "c-extended":"<b>Datos ampliados.</b> Inventario de las fuentes incorporadas (PISCO, PM2.5 satelital, PM10 y PM2.5 de OEFA, ASMR) con sus observaciones, departamentos y periodo. Sirve para dimensionar la cobertura real antes de comparar territorios.",
     "c-coverage":"<b>Cobertura de la base.</b> Cada celda es el porcentaje de departamentos con al menos un dato de esa variable en ese año. Léalo antes de comparar: donde la celda está clara, la comparación se basa en pocos departamentos.",
     "c-scenario":"<b>Simulador de escenarios.</b> Tres deslizadores recalculan el índice integrador: reducción de PM2.5, de pobreza y de mortalidad (variable salud); el agua por red pública se mantiene fija porque no hay una intervención propuesta. Dos barras verticales comparan el índice actual con el del escenario; una franja resume cuánto cambia el índice y cuántos territorios quedan en alerta alta (índice ≥ 60). Es un cálculo mecánico, no una predicción ni un efecto causal.",
     "c-table":"<b>Tabla de datos.</b> Los 25 departamentos con el valor del indicador elegido, su unidad, su fuente y su estado. “Sin dato” indica ausencia de fuente para ese periodo; nunca se rellena con un valor estimado. “Cargado” indica que la celda viene de un archivo que añadiste en este navegador; puedes quitar esos datos con el enlace superior.",
-    "c-open":"<b>Datos abiertos por territorio.</b> Es la base numérica estructurada: 3 600 celdas departamento–mes (25 departamentos × 12 meses × 2014–2025) y siete indicadores. El resumen y el grid permiten abrir un departamento, revisar la tabla mensual del año con su unidad y fuente, y descargar el CSV del año o de toda la serie con las mismas columnas del panel. Pobreza y agua son anuales: se indican como tales y no se inventa variación mensual. La evidencia documental es otra capa: no entrena el modelo ni cambia el índice; la ingesta automática con login requiere conectores del backend.",
-    "c-docs":"<b>Documentos de vigilancia.</b> Biblioteca de evidencia para guardar papers, informes y notas junto al tablero. Sin conexión, los archivos quedan en este navegador (IndexedDB); al conectar con el backend del equipo, la lista y las cargas se centralizan en el servidor con control de acceso. Se pueden buscar, previsualizar, descargar y quitar. No entrenan el modelo ni cambian el índice: son material de apoyo para leer y decidir."
+    "c-open":"<b>Datos abiertos por territorio.</b> Es la base numérica estructurada: 3 600 celdas departamento–mes (25 departamentos × 12 meses × 2014–2025) y siete indicadores. El resumen y el grid permiten abrir un departamento, revisar la tabla mensual del año con su unidad y fuente, y descargar el CSV del año o de toda la serie con las mismas columnas del panel. Pobreza y agua son anuales: se indican como tales y no se inventa variación mensual. La evidencia documental es otra capa: no entrena automáticamente el modelo ni cambia el índice; solo la evidencia aprobada puede usarse si el backend lo habilita. La ingesta automática con login requiere conectores del backend.",
+    "c-docs":"<b>Documentos de vigilancia.</b> Biblioteca de evidencia para guardar papers, informes y notas junto al tablero. Sin conexión, los archivos quedan en este navegador (IndexedDB); al conectar con el backend del equipo, la lista y las cargas se centralizan en el servidor con control de acceso. Se pueden buscar, previsualizar, descargar y quitar. No entrenan automáticamente el modelo ni cambian el índice: son material de apoyo para leer y decidir."
   };
   return T[id]||"";
 }
@@ -2154,6 +2164,7 @@ const BASE_REF = buildBaseRef();
 const IMPORT_PATCHES = new Map();
 let DOCS_CACHE = [];
 let DOCS_REMOTE = [];
+let BACKEND_EVIDENCE = [];
 let DOCS_MODE = "local";
 let DOCS_LOADED = false;
 let DOC_SEARCH = "";
@@ -2891,6 +2902,34 @@ function selectDocsForTerritory(source,target,includeGlobals){
   });
   return found.map(x=>x.doc);
 }
+function approvedDirectionLabel(value){
+  return {aumenta:"Aumenta",disminuye:"Disminuye",sin_efecto:"Sin efecto",mixto:"Mixto",no_especificado:"No especificado"}[value] || "No especificado";
+}
+function approvedEvidenceFor(target){
+  if(!BACKEND.online || !Array.isArray(BACKEND_EVIDENCE)) return [];
+  return BACKEND_EVIDENCE.filter(r=>r && normalizeTerritory(r.territory)===target)
+    .sort((a,b)=>Number(b.year||0)-Number(a.year||0));
+}
+function renderApprovedEvidence(target){
+  if(!BACKEND.online) return "";
+  const records=approvedEvidenceFor(target);
+  if(!records.length) return "";
+  const shown=records.slice(0,4);
+  return `<div class="ev-approved">
+    <div class="ev-approved-head"><b>Evidencia aprobada</b><span class="ev-approved-count">${records.length} registro${records.length===1?"":"s"}</span></div>
+    ${shown.map(r=>{
+      const relation=[r.exposure,r.outcome].filter(Boolean).join(" → ");
+      const meta=[r.year||"s/f", relation, approvedDirectionLabel(r.effect_direction)].filter(Boolean).join(" · ");
+      return `<div class="ev-approved-item">
+        <div class="ev-approved-title">${esc(r.document_title||"Documento")}</div>
+        <div class="ev-approved-meta">${esc(meta)}</div>
+        ${r.quote?`<div class="ev-approved-quote">“${esc(r.quote)}”</div>`:""}
+      </div>`;
+    }).join("")}
+    ${records.length>shown.length?`<div class="ev-approved-meta">y ${records.length-shown.length} más en el backend.</div>`:""}
+    <div class="ev-approved-note">Registros revisados y aprobados por el equipo. Son evidencia documental: no cambian el índice ni el cálculo del simulador.</div>
+  </div>`;
+}
 function evidenceStats(source){
   const counts=new Map(DATA.depts.map(d=>[d.u,0]));
   let global=0, unclassified=0;
@@ -2963,7 +3002,7 @@ function renderEvidenceMap(){
   let h=`<div class="ev-head">
     <div>
       <h3>Evidencia por territorio</h3>
-      <p class="ev-sub">Documentos conectados a cada departamento. Son contexto para revisión: no entrenan el modelo ni cambian el índice.</p>
+      <p class="ev-sub">Documentos conectados a cada departamento. Son contexto para revisión: no entrenan automáticamente el modelo ni cambian el índice.</p>
     </div>
     <div class="ev-summary">${summary.join("")}</div>
   </div>`;
@@ -2982,7 +3021,7 @@ function renderEvidenceMap(){
   if(!DOCS_LOADED){
     h+=`<div class="ev-empty"><b>La biblioteca de documentos se está cargando.</b> Si no aparece, abre el tablero desde el servidor del equipo para consultar la biblioteca compartida.<div class="ev-empty-actions"><button class="ev-link" type="button" data-ev-goto-docs>Ver biblioteca</button></div></div>`;
   } else if(!stats.total){
-    h+=`<div class="ev-empty"><b>La base estructurada tiene 3 600 celdas.</b> Los documentos son una capa aparte: aquí se guardan papers, informes y notas, pero no entrenan el modelo ni cambian el índice. La base numérica ya está disponible para verla y descargarla por territorio.<div class="ev-empty-actions"><button class="ev-link" type="button" data-ev-open-data>Ver datos abiertos</button><button class="ev-link" type="button" data-ev-upload>Subir documentos</button><button class="ev-link" type="button" data-ev-goto-docs>Ver biblioteca</button></div></div>`;
+    h+=`<div class="ev-empty"><b>La base estructurada tiene 3 600 celdas.</b> Los documentos son una capa aparte: aquí se guardan papers, informes y notas, pero no entrenan automáticamente el modelo ni cambian el índice. La base numérica ya está disponible para verla y descargarla por territorio.<div class="ev-empty-actions"><button class="ev-link" type="button" data-ev-open-data>Ver datos abiertos</button><button class="ev-link" type="button" data-ev-upload>Subir documentos</button><button class="ev-link" type="button" data-ev-goto-docs>Ver biblioteca</button></div></div>`;
   } else if(!docs.length){
     h+=`<div class="ev-empty"><b>${esc(activeName)} aún no tiene documentos conectados.</b> La ${libLabel} tiene ${stats.total} ${docWord(stats.total)}.${active!=="NACIONAL"&&stats.global?` Los nacionales se consultan en <button class="ev-link" type="button" data-ev-dept="NACIONAL">Todos / Nacional</button>.`:""}<div class="ev-empty-actions"><button class="ev-link" type="button" data-ev-open-data>Ver datos abiertos</button><button class="ev-link" type="button" data-ev-goto-docs>Ver biblioteca</button></div></div>`;
   } else {
@@ -2996,7 +3035,9 @@ function renderEvidenceMap(){
     }).join("")+`</div>`;
     h+=`<div class="ev-more"><span>${docs.length>4?`y ${docs.length-4} más`:`Mostrando ${docs.length} de ${docs.length}`}</span><button class="ev-link" type="button" data-ev-goto-docs>Ver biblioteca</button></div>`;
   }
-  h+=`<div class="ev-note">${active==="NACIONAL"?"Documentos de alcance nacional.":"Los documentos nacionales se consultan en Todos / Nacional y también se listan en la sección del simulador."} Contexto para revisión; no son variables del modelo ni cambian el índice.</div></div>`;
+  h+=`<div class="ev-note">${active==="NACIONAL"?"Documentos de alcance nacional.":"Los documentos nacionales se consultan en Todos / Nacional y también se listan en la sección del simulador."} Contexto para revisión; no son variables del modelo por sí solos ni cambian el índice.</div>`;
+  h+=renderApprovedEvidence(active);
+  h+=`</div>`;
   el.innerHTML=h;
   bindEvidenceActions(el);
 }
@@ -3061,7 +3102,7 @@ function renderScenarioEvidence(){
   const remote=DOCS_MODE==="remote";
   const docs=selectDocsForTerritory(source,target,true);
   const docWord=n=>n===1?"documento":"documentos";
-  const note="Los documentos son contexto para revisión: esta evidencia no entrena el modelo ni cambia el cálculo del índice.";
+  const note="Los documentos son contexto para revisión: esta evidencia no entrena automáticamente ni cambia el cálculo del índice.";
   if(!docs.length){
     const emptyText=!DOCS_LOADED
       ? "La biblioteca de documentos se está cargando."
@@ -3130,7 +3171,7 @@ function showDocsModal(){
       <label>Tema<input id="docTopic" placeholder="Vigilancia epidemiológica, calidad del aire…"></label>
       <label style="grid-column:1/-1">Nota<textarea id="docNote" rows="2" placeholder="Para qué sirve este documento, hallazgo principal, etc."></textarea></label>
     </div>
-    <div class="import-help"><b>${remote?"Biblioteca del equipo.":"Biblioteca local."}</b> ${remote?"Los archivos se suben al servidor del equipo con control de acceso. Si uno ya está en la lista, se avisará antes de subirlo.":"Estos archivos quedan en este navegador (IndexedDB) como biblioteca de evidencia para tu lectura. Conéctate a la biblioteca del equipo para compartirlos."} No entrenan ni modifican el modelo ni el simulador; son material de apoyo documental.</div>`,
+    <div class="import-help"><b>${remote?"Biblioteca del equipo.":"Biblioteca local."}</b> ${remote?"Los archivos se suben al servidor del equipo con control de acceso. Si uno ya está en la lista, se avisará antes de subirlo.":"Estos archivos quedan en este navegador (IndexedDB) como biblioteca de evidencia para tu lectura. Conéctate a la biblioteca del equipo para compartirlos."} No entrenan automáticamente ni modifican el simulador; solo la evidencia aprobada puede usarse si el backend lo habilita. Son material de apoyo documental.</div>`,
     `<button class="btn ghost" id="docsCancel" type="button">Cancelar</button><button class="btn" id="docsSave" type="button">${remote?"Subir al equipo":"Guardar documentos"}</button>`);
   document.getElementById("docsCancel").onclick=closeModal;
   const drop=document.getElementById("docsDrop"), input=document.getElementById("docsFiles");
@@ -3366,7 +3407,7 @@ function renderBackendPanel(){
       meta.textContent=[email,backendRoleLabel(BACKEND.user && BACKEND.user.role),BACKEND.url].filter(Boolean).join(" · ");
     }
     if(help) help.textContent="Biblioteca del equipo conectada; la lista y las cargas van al servidor con acceso autenticado.";
-    if(sub) sub.textContent="Papers, informes y notas · biblioteca del equipo (no entrena el modelo)";
+    if(sub) sub.textContent="Papers, informes y notas · biblioteca del equipo (no entrena automáticamente)";
     if(upload) upload.textContent="Subir documentos al equipo";
   } else {
     status.textContent=BACKEND.busy?"Conectando…":"Solo local";
@@ -3374,7 +3415,7 @@ function renderBackendPanel(){
     if(form) form.hidden=false;
     if(connected) connected.hidden=true;
     if(help) help.textContent="Biblioteca local de este navegador; conéctate para ver la del equipo.";
-    if(sub) sub.textContent="Papers, informes y notas · biblioteca local de este navegador (no entrena el modelo)";
+    if(sub) sub.textContent="Papers, informes y notas · biblioteca local de este navegador (no entrena automáticamente)";
     if(upload) upload.textContent="Cargar documentos";
   }
   const button=document.getElementById("backendConnect");
@@ -3394,6 +3435,7 @@ function backendSessionExpired(){
   BACKEND.user=null;
   BACKEND.admin=false;
   BACKEND.meta=null;
+  BACKEND_EVIDENCE=[];
   backendStoreToken("");
   DOCS_MODE="local";
   DOC_SEARCH="";
@@ -3442,16 +3484,28 @@ async function loadBackendDocs(){
     renderDocs();
     renderScenarioEvidence();
     renderEvidenceMap();
+    await loadBackendEvidence();
   }catch(e){
     if(seq!==BACKEND_LOAD_SEQ || !BACKEND.online){ renderDocs(); return; }
     DOCS_MODE="remote";
     DOCS_LOADED=true;
+    BACKEND_EVIDENCE=[];
     renderDocs();
     renderScenarioEvidence();
     renderEvidenceMap();
     backendShowError(e.message);
     showToast(e.message,"bad");
   }
+}
+async function loadBackendEvidence(){
+  if(!BACKEND.online){ BACKEND_EVIDENCE=[]; return; }
+  try{
+    const data=await backendRequest("/api/evidence?status=aprobado&limit=200");
+    BACKEND_EVIDENCE=Array.isArray(data.items)?data.items:[];
+  }catch(e){
+    BACKEND_EVIDENCE=[];
+  }
+  renderEvidenceMap();
 }
 async function backendRestoreSession(){
   if(!BACKEND.token || !BACKEND.url) return;
@@ -3477,6 +3531,7 @@ async function backendRestoreSession(){
     BACKEND.user=null;
     BACKEND.admin=false;
     BACKEND.meta=null;
+    BACKEND_EVIDENCE=[];
     backendStoreToken("");
     DOCS_MODE="local";
     DOC_SEARCH="";
@@ -3550,6 +3605,7 @@ async function backendConnect(event){
     BACKEND.user=null;
     BACKEND.admin=false;
     BACKEND.meta=null;
+    BACKEND_EVIDENCE=[];
     backendStoreToken("");
     DOCS_MODE="local";
     DOC_SEARCH="";
@@ -3579,6 +3635,7 @@ async function backendDisconnect(){
   BACKEND.user=null;
   BACKEND.admin=false;
   BACKEND.meta=null;
+  BACKEND_EVIDENCE=[];
   BACKEND.busy=false;
   backendStoreToken("");
   DOCS_MODE="local";
