@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Observatorio de indicadores de riesgo sanitario · datos reales</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2313213f'/%3E%3Cellipse cx='16' cy='16' rx='10' ry='6' fill='%234fd1c5'/%3E%3Cellipse cx='16' cy='16' rx='5' ry='3' fill='%2313213f'/%3E%3C/svg%3E">
 <style>
 
 :root{
@@ -667,6 +668,92 @@ body.modal-open{overflow:hidden}
 .arch-note{margin-top:10px;font-size:9.5px;line-height:1.5;color:#6b7686;border-left:3px solid #7a5cb8;padding-left:9px}
 @media(max-width:1100px){.arch-flow{grid-template-columns:1fr}.arch-arrow{height:16px;transform:rotate(90deg)}}
 @media(max-width:800px){.arch-decision-grid{grid-template-columns:1fr}.arch-evidence-flow{line-height:1.6}}
+
+/* ------------------------------------------------------------------ */
+/* V10: datos abiertos por territorio                                 */
+/* ------------------------------------------------------------------ */
+.od-kicker{font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:#3a6fb0;font-weight:800;margin-bottom:2px}
+.od-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 10px}
+.od-stat{background:#f8fafc;border:1px solid #e3e8f0;border-radius:8px;padding:9px 11px;min-width:0}
+.od-stat b{display:block;font-size:18px;line-height:1.2;color:#13213f;font-variant-numeric:tabular-nums}
+.od-stat small{display:block;font-size:9.5px;line-height:1.35;color:#6b7686;margin-top:2px}
+.od-toolbar{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-top:4px}
+.od-toolbar b{font-size:11.5px;color:#13213f}
+.od-toolbar span{font-size:10px;color:#6b7686;line-height:1.4}
+.od-count{white-space:nowrap;background:#eef5fc;border:1px solid #d5e3f2;border-radius:999px;padding:3px 9px;font-size:9.5px;color:#2d5d92;font-weight:700}
+.od-depts{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:7px;margin-top:8px}
+.od-dept{display:flex;flex-direction:column;gap:3px;min-width:0;background:#fff;border:1px solid #d9e3f0;border-radius:7px;padding:8px 9px;font:inherit;color:#13213f;cursor:pointer;text-align:left;transition:border-color .15s,background .15s,box-shadow .15s}
+.od-dept:hover{border-color:#3a6fb0;background:#f4f8fd}
+.od-dept:focus-visible{outline:2px solid #3a6fb0;outline-offset:1px}
+.od-dept.is-selected{border-color:#13213f;box-shadow:inset 3px 0 0 #4fd1c5;background:#f7fbfc}
+.od-dept .nm{display:block;font-size:11.5px;font-weight:800;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.od-dept .mt{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:9px;color:#6b7686;line-height:1.3;min-width:0}
+.od-dept .mt span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.od-dept .go{flex:none;font-weight:800;color:#3a6fb0;font-size:9px}
+.od-sources{margin-top:14px;border-top:1px dashed #dbe3ee;padding-top:11px}
+.od-src-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.od-src-head b{font-size:11.5px;color:#13213f}
+.od-src-head span{font-size:9.5px;color:#6b7686}
+.od-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px;margin:8px 0}
+.od-link{display:flex;flex-direction:column;gap:1px;border:1px solid #e3e8f0;border-radius:6px;background:#fbfcfe;padding:6px 8px;text-decoration:none;color:#13213f;min-width:0}
+.od-link:hover{border-color:#3a6fb0;background:#f4f8fd}
+.od-link b{font-size:10px;line-height:1.3}
+.od-link span{font-size:8.5px;line-height:1.3;color:#6b7686;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.od-honest{font-size:10px;line-height:1.55;color:#5b6778;background:#f8fafc;border:1px solid #e3e8f0;border-left:3px solid #3a6fb0;border-radius:6px;padding:8px 10px;margin-top:4px}
+.od-honest b{color:#13213f}
+.od-modal{min-width:0}
+.od-modal-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;border-bottom:1px solid #e3e8f0;padding-bottom:10px;margin-bottom:8px}
+.od-modal-top b{display:block;font-size:13px;color:#13213f}
+.od-modal-top span{display:block;font-size:9.5px;color:#6b7686;line-height:1.45;margin-top:2px}
+.od-field{display:flex;flex-direction:column;gap:3px;font-size:9px;text-transform:uppercase;letter-spacing:.04em;color:#6b7686;font-weight:800}
+.od-field select{border:1px solid #d5dce8;border-radius:6px;height:31px;padding:0 8px;font:inherit;font-size:11px;color:#13213f;background:#fff;outline:none;min-width:92px}
+.od-field select:focus{border-color:#3a6fb0;box-shadow:0 0 0 2px rgba(58,111,176,.12)}
+.od-tabs{display:flex;gap:4px;background:#eef2f7;border-radius:7px;padding:3px;width:fit-content;margin-bottom:10px}
+.od-tab{border:0;background:transparent;border-radius:5px;padding:6px 14px;font:inherit;font-size:10.5px;font-weight:800;color:#5b6778;cursor:pointer}
+.od-tab:hover{color:#13213f}
+.od-tab.is-active{background:#fff;color:#13213f;box-shadow:0 1px 4px rgba(19,33,63,.14)}
+.od-view-note{font-size:9.5px;line-height:1.5;color:#5b6778;background:#f8fafc;border:1px solid #e3e8f0;border-radius:6px;padding:7px 9px;margin-bottom:8px}
+.od-view-note b{color:#13213f}
+.od-table-wrap{overflow-x:auto;border:1px solid #d9e3f0;border-radius:7px;max-width:100%}
+.od-table{width:100%;border-collapse:collapse;font-size:10px;min-width:700px}
+.od-table th{position:sticky;top:0;background:#13213f;color:#fff;text-align:left;padding:6px 6px;font-size:9px;line-height:1.25;vertical-align:top;white-space:nowrap;z-index:1}
+.od-table th .u{display:block;font-weight:500;font-size:8px;color:#c9d5e8;margin-top:1px}
+.od-table th .od-src{display:block;font-weight:700;font-size:8px;color:#7ee0d4;margin-top:1px}
+.od-table td{padding:5px 6px;border-bottom:1px solid #eef1f5;vertical-align:top;white-space:nowrap}
+.od-table tr:last-child td{border-bottom:0}
+.od-table tr:hover td{background:#f8fafc}
+.od-table td.mes{font-weight:700;color:#42526b;background:#fbfcfe}
+.od-table td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:#13213f}
+.od-table td.num.annual{color:#42526b;background:#fcfbf7}
+.od-table .na{font-weight:400;color:#8a95a5;font-style:italic}
+.od-env{display:inline-block;margin-left:3px;font-size:7.5px;line-height:1.2;font-weight:800;color:#2d5d92;background:#eef5fc;border-radius:3px;padding:1px 3px;vertical-align:middle}
+.od-dl{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:4px 0 10px}
+.od-dl-card{border:1px solid #d9e3f0;border-radius:8px;background:#fbfcfe;padding:11px 12px;min-width:0}
+.od-dl-card>b{display:block;font-size:11.5px;color:#13213f;margin-bottom:3px}
+.od-dl-card p{font-size:9.5px;line-height:1.5;color:#5b6778;margin:0 0 9px}
+.od-dl-card .btn{margin:0;width:100%;justify-content:center}
+.od-portals{border-top:1px dashed #dbe3ee;padding-top:9px;margin-top:4px}
+.od-portals>b{display:block;font-size:10.5px;color:#13213f;margin-bottom:6px}
+.od-portals .od-links{margin:0}
+.od-footnote{font-size:9px;line-height:1.5;color:#6b7686;margin-top:9px;border-top:1px dashed #dbe3ee;padding-top:7px}
+@media(max-width:800px){
+  .od-summary{grid-template-columns:1fr 1fr}
+  .od-modal-top{align-items:flex-start;flex-direction:column;gap:8px}
+  .od-field{width:100%}
+  .od-field select{width:100%}
+  .od-dl{grid-template-columns:1fr}
+  .od-tabs{width:100%}
+  .od-tab{flex:1;text-align:center}
+}
+@media(max-width:420px){
+  .od-depts{grid-template-columns:1fr 1fr;gap:5px}
+  .od-dept{padding:7px}
+  .od-dept .nm{font-size:10.5px}
+  .od-dept .mt{font-size:8px}
+  .od-stat{padding:8px 9px}
+  .od-stat b{font-size:16px}
+  .od-links{grid-template-columns:1fr 1fr}
+}
 </style>
 
 <link rel="manifest" href="manifest.webmanifest">
@@ -702,6 +789,7 @@ body.modal-open{overflow:hidden}
     <a data-t="c-coverage"><i></i>Cobertura</a>
     <a data-t="c-model"><i></i>Modelo</a>
     <a data-t="c-table"><i></i>Datos</a>
+    <a data-t="c-open"><i></i>Datos abiertos</a>
     <a data-t="c-docs"><i></i>Documentos</a>
   </nav>
   <div class="sources">Fuentes integradas<br>MINSA · SINADEF · OEFA<br>SENAMHI · INEI<br><br>V3 · datos reales<br>sin imputación</div>
@@ -759,6 +847,7 @@ body.modal-open{overflow:hidden}
       <tr><td>Arquitectura de datos y modelo</td><td>La ruta real: panel estructurado → preparación → Random Forest / Gradient Boosting → evaluación temporal → índice descriptivo y revisión humana. También muestra la vía documental del bot.</td><td>Sirve para explicar de dónde salen los datos, qué modelos se compararon y en qué se basa la decisión. El deep learning (LLM) solo resume papers; no alimenta el modelo predictivo.</td><td>No es un diagrama de deep learning predictivo ni una validación causal. Random Forest y Gradient Boosting se evaluaron, pero no superaron a la persistencia.</td></tr>
       <tr><td>Simulador de escenarios</td><td>Cómo cambiaría el índice si bajan el PM2.5, la pobreza y la mortalidad (variable salud) el porcentaje indicado.</td><td>Tres deslizadores recalculan el índice: PM2.5, pobreza y mortalidad. Dos barras verticales comparan el índice actual con el proyectado; una franja resume el cambio en puntos, el porcentaje y los territorios en alerta alta (índice ≥ 60).</td><td>No es una predicción ni una intervención causal validada: no promete que bajar esos indicadores produzca ese resultado.</td></tr>
       <tr><td>Carga de datos y documentos</td><td>Permite añadir años o corregir celdas con CSV/XLSX y guardar papers, informes o notas en una biblioteca local.</td><td>Los datos se validan y se aplican solo en este navegador; el índice se recalcula en los periodos afectados. Los documentos quedan disponibles como evidencia de lectura, también junto al simulador.</td><td>Los documentos no entrenan el modelo ni cambian el índice; no reemplazan una fuente oficial ni una validación estadística.</td></tr>
+      <tr><td>Datos abiertos por territorio</td><td>La base numérica estructurada: 3 600 celdas departamento–mes (25 departamentos × 12 meses × 2014–2025) y siete indicadores. Permite ver la tabla mensual de un departamento y descargar el año o la serie completa en CSV.</td><td>“Ver” muestra los valores observados con su unidad y fuente; “sin dato” significa que no hay fuente para ese mes. Pobreza y agua son anuales y se muestran como referencia, no como variación mensual. La descarga reproduce las columnas del CSV del panel.</td><td>No es la biblioteca de documentos ni una ingesta automática. Los documentos son una capa aparte y no entrenan el modelo; la carga automática con login requiere conectores y credenciales del backend.</td></tr>
       <tr><td>Cobertura (heatmap)</td><td>Qué porcentaje de departamentos tiene dato de cada variable en cada año.</td><td>Celda oscura = más departamentos con dato; celda clara o vacía = poca o ninguna cobertura.</td><td>No mide la calidad del dato ni implica que el país entero esté representado.</td></tr>
     </tbody>
   </table>
@@ -959,6 +1048,46 @@ body.modal-open{overflow:hidden}
   </div>
   <div id="dataStatus" class="data-status"></div>
   <div class="table-wrap"><table class="data-table" id="table"></table></div>
+</section>
+
+<section class="card open-card" id="c-open" style="margin-top:16px">
+  <div class="card-head">
+    <div>
+      <div class="od-kicker">Base estructurada · datos abiertos</div>
+      <h2>Datos abiertos por territorio</h2>
+      <div class="sub">Vista previa mensual y descarga por año de la base numérica. Los documentos son una capa aparte y no entrenan el modelo.</div>
+    </div>
+    <div class="card-actions">
+      <button class="btn" id="openDataExplore" type="button">Explorar datos</button>
+      <button class="btn ghost" id="openDataImport" type="button">Cargar archivo</button>
+    </div>
+  </div>
+  <div class="od-summary">
+    <div class="od-stat"><b>3 600</b><small>celdas departamento–mes</small></div>
+    <div class="od-stat"><b>25</b><small>departamentos</small></div>
+    <div class="od-stat"><b>2014–2025</b><small>12 años · 12 meses</small></div>
+    <div class="od-stat"><b>7</b><small>indicadores integrados</small></div>
+  </div>
+  <div class="od-toolbar">
+    <div><b>Elige un departamento</b> <span>· vista previa y descarga sin imputación</span></div>
+    <span class="od-count" id="openDataCount"></span>
+  </div>
+  <div class="od-depts" id="openDataDepts" aria-live="polite"></div>
+  <div class="od-sources">
+    <div class="od-src-head">
+      <b>Fuentes oficiales</b>
+      <span>Los enlaces abren el portal de origen; no descargan datos automáticamente.</span>
+    </div>
+    <div class="od-links">
+      <a class="od-link" href="https://sinadef.minsa.gob.pe/" target="_blank" rel="noopener noreferrer"><b>SINADEF</b><span>Mortalidad · MINSA</span></a>
+      <a class="od-link" href="https://www.minsa.gob.pe/" target="_blank" rel="noopener noreferrer"><b>MINSA</b><span>Morbilidad IRA y salud</span></a>
+      <a class="od-link" href="https://www.oefa.gob.pe/" target="_blank" rel="noopener noreferrer"><b>OEFA</b><span>Calidad del aire · PM2.5</span></a>
+      <a class="od-link" href="https://www.senamhi.gob.pe/" target="_blank" rel="noopener noreferrer"><b>SENAMHI</b><span>Temperatura y precipitación</span></a>
+      <a class="od-link" href="https://www.inei.gob.pe/" target="_blank" rel="noopener noreferrer"><b>INEI</b><span>Pobreza y agua por red</span></a>
+      <a class="od-link" href="https://datosabiertos.gob.pe/" target="_blank" rel="noopener noreferrer"><b>Datos Abiertos Perú</b><span>Catálogo nacional</span></a>
+    </div>
+    <div class="od-honest"><b>Descarga manual disponible.</b> La ingesta automática con login requiere conectores y credenciales del backend; no se simula en este panel. Para añadir o corregir celdas, usa el importador existente con un archivo CSV/XLSX.</div>
+  </div>
 </section>
 
 <section class="card" id="c-docs" style="margin-top:16px">
@@ -1380,7 +1509,7 @@ function renderIndex(){
 /* ------------------------------------------------------------------ */
 /* Guía "cómo se lee" por tarjeta                                     */
 /* ------------------------------------------------------------------ */
-const HOWTO_IDS=["c-index","c-guide","prediccion","c-arch","c-map","c-rank","c-trend","c-env","c-socio","c-model","c-extended","c-coverage","c-scenario","c-table","c-docs"];
+const HOWTO_IDS=["c-index","c-guide","prediccion","c-arch","c-map","c-rank","c-trend","c-env","c-socio","c-model","c-extended","c-coverage","c-scenario","c-table","c-open","c-docs"];
 function howtoHTML(id){
   const L=IND[st.ind].label, per=periodLabel();
   const T={
@@ -1398,6 +1527,7 @@ function howtoHTML(id){
     "c-coverage":"<b>Cobertura de la base.</b> Cada celda es el porcentaje de departamentos con al menos un dato de esa variable en ese año. Léalo antes de comparar: donde la celda está clara, la comparación se basa en pocos departamentos.",
     "c-scenario":"<b>Simulador de escenarios.</b> Tres deslizadores recalculan el índice integrador: reducción de PM2.5, de pobreza y de mortalidad (variable salud); el agua por red pública se mantiene fija porque no hay una intervención propuesta. Dos barras verticales comparan el índice actual con el del escenario; una franja resume cuánto cambia el índice y cuántos territorios quedan en alerta alta (índice ≥ 60). Es un cálculo mecánico, no una predicción ni un efecto causal.",
     "c-table":"<b>Tabla de datos.</b> Los 25 departamentos con el valor del indicador elegido, su unidad, su fuente y su estado. “Sin dato” indica ausencia de fuente para ese periodo; nunca se rellena con un valor estimado. “Cargado” indica que la celda viene de un archivo que añadiste en este navegador; puedes quitar esos datos con el enlace superior.",
+    "c-open":"<b>Datos abiertos por territorio.</b> Es la base numérica estructurada: 3 600 celdas departamento–mes (25 departamentos × 12 meses × 2014–2025) y siete indicadores. El resumen y el grid permiten abrir un departamento, revisar la tabla mensual del año con su unidad y fuente, y descargar el CSV del año o de toda la serie con las mismas columnas del panel. Pobreza y agua son anuales: se indican como tales y no se inventa variación mensual. La evidencia documental es otra capa: no entrena el modelo ni cambia el índice; la ingesta automática con login requiere conectores del backend.",
     "c-docs":"<b>Documentos de vigilancia.</b> Biblioteca de evidencia para guardar papers, informes y notas junto al tablero. Sin conexión, los archivos quedan en este navegador (IndexedDB); al conectar con el backend del equipo, la lista y las cargas se centralizan en el servidor con control de acceso. Se pueden buscar, previsualizar, descargar y quitar. No entrenan el modelo ni cambian el índice: son material de apoyo para leer y decidir."
   };
   return T[id]||"";
@@ -1762,6 +1892,228 @@ function downloadCSV(){
   a.href=URL.createObjectURL(blob);
   a.download=`datos_${ind}_${st.year}${annual?"":"_"+String(st.month).padStart(2,"0")}.csv`;
   a.click(); URL.revokeObjectURL(a.href);
+}
+
+/* ------------------------------------------------------------------ */
+/* Datos abiertos por territorio                                      */
+/* ------------------------------------------------------------------ */
+const OPEN_DATA_KEYS=["mort","morb","pm25","temp","prec","pov","water"];
+const OPEN_DATA_META={
+  mort:{src:"SINADEF"},
+  morb:{src:"MINSA-DAT IRA"},
+  pm25:{src:"OEFA"},
+  temp:{src:"SENAMHI / OEFA"},
+  prec:{src:"SENAMHI / OEFA"},
+  pov:{src:"INEI-ENAHO"},
+  water:{src:"INEI-ENAPRES"}
+};
+const OPEN_DATA_PORTALS=[
+  {label:"SINADEF",desc:"Mortalidad · MINSA",url:"https://sinadef.minsa.gob.pe/"},
+  {label:"MINSA",desc:"Morbilidad IRA y salud",url:"https://www.minsa.gob.pe/"},
+  {label:"OEFA",desc:"Calidad del aire · PM2.5",url:"https://www.oefa.gob.pe/"},
+  {label:"SENAMHI",desc:"Temperatura y precipitación",url:"https://www.senamhi.gob.pe/"},
+  {label:"INEI",desc:"Pobreza y agua por red",url:"https://www.inei.gob.pe/"},
+  {label:"Datos Abiertos Perú",desc:"Catálogo nacional",url:"https://datosabiertos.gob.pe/"}
+];
+const OPEN_DATA={u:null,year:st.year,tab:"view"};
+
+function openDataDefaultU(){
+  if(st.dept && st.dept!=="NACIONAL" && D.has(st.dept)) return st.dept;
+  return D.has("20") ? "20" : (DATA.depts[0]?.u || null);
+}
+function openDataCoverage(u){
+  let n=0;
+  OPEN_DATA_KEYS.forEach(k=>{
+    const col=IND[k].col;
+    if(DATA.rows.some(r=>String(r[ROW.u])===String(u) && r[col]!==null && r[col]!==undefined && !Number.isNaN(Number(r[col])))) n++;
+  });
+  return n;
+}
+function renderOpenDataSection(){
+  const box=document.getElementById("openDataDepts");
+  if(!box) return;
+  box.innerHTML=DATA.depts.map(d=>{
+    const n=openDataCoverage(d.u);
+    const selected=st.dept===d.u;
+    return `<button class="od-dept${selected?" is-selected":""}" type="button" data-od-u="${esc(d.u)}" title="Abrir datos abiertos de ${esc(d.name)}">
+      <span class="nm">${esc(d.name)}</span>
+      <span class="mt"><span>${n}/7 indicadores</span><span class="go">Ver →</span></span>
+    </button>`;
+  }).join("");
+  box.querySelectorAll("[data-od-u]").forEach(btn=>{
+    btn.onclick=()=>openOpenDataModal(btn.dataset.odU, st.year, "view");
+  });
+  const count=document.getElementById("openDataCount");
+  if(count) count.textContent=`${DATA.depts.length} departamentos · ${OPEN_DATA_KEYS.length} indicadores · sin imputación`;
+}
+
+function odCell(ind,row,annual){
+  const v=row ? val(row,ind) : null;
+  if(v===null){
+    return `<td class="num${annual?" annual":""}"><span class="na">sin dato</span></td>`;
+  }
+  const src=sourceFor(ind,row) || OPEN_DATA_META[ind].src;
+  let tag="";
+  if(ind==="temp" || ind==="prec"){
+    const env=(row && row[ROW.envSrc]===2) ? "SENAMHI" : "OEFA";
+    tag=`<span class="od-env" title="Fuente de esta fila: ${env}">${env==="SENAMHI"?"S":"O"}</span>`;
+  }
+  return `<td class="num${annual?" annual":""}" title="Fuente: ${esc(src)}">${fmt(v,IND[ind].dec)}${tag}</td>`;
+}
+function openDataViewHTML(u,y){
+  const heads=OPEN_DATA_KEYS.map(k=>{
+    const annual=IND[k].type==="annual";
+    return `<th title="${esc(IND[k].label)} · Fuente: ${esc(OPEN_DATA_META[k].src)}">${esc(IND[k].short)}
+      <span class="u">${esc(IND[k].unit)}</span>
+      <span class="od-src">${esc(OPEN_DATA_META[k].src)}${annual?" · anual":""}</span></th>`;
+  }).join("");
+  const annualRow=rowFor(u,y,1);
+  let body="";
+  for(let m=1;m<=12;m++){
+    const row=rowFor(u,y,m);
+    body+=`<tr><td class="mes">${MSHORT[m-1]}</td>`;
+    OPEN_DATA_KEYS.forEach(k=>{
+      const annual=IND[k].type==="annual";
+      body+=odCell(k,annual?annualRow:row,annual);
+    });
+    body+=`</tr>`;
+  }
+  return `<div class="od-view-note"><b>Valores observados, sin imputar.</b> “sin dato” indica que no hay fuente para ese periodo. Pobreza y agua son anuales: el mismo valor se repite en los 12 meses como referencia, sin inventar variación mensual. En temperatura y precipitación, <span class="od-env">S</span> = SENAMHI y <span class="od-env">O</span> = OEFA según la fila.</div>
+  <div class="od-table-wrap"><table class="od-table">
+    <thead><tr><th>Mes</th>${heads}</tr></thead>
+    <tbody>${body}</tbody>
+  </table></div>`;
+}
+
+function openDataDownloadHTML(u,y){
+  const portals=OPEN_DATA_PORTALS.map(p=>`<a class="od-link" href="${p.url}" target="_blank" rel="noopener noreferrer"><b>${esc(p.label)}</b><span>${esc(p.desc)}</span></a>`).join("");
+  return `<div class="od-dl">
+    <div class="od-dl-card">
+      <b>CSV del año ${y}</b>
+      <p>Cinco indicadores mensuales × 12 meses + dos anuales = 62 filas potenciales. Las celdas sin fuente se incluyen como “sin dato”.</p>
+      <button class="btn" id="odDlYear" type="button">Descargar CSV del año</button>
+    </div>
+    <div class="od-dl-card">
+      <b>CSV de toda la serie</b>
+      <p>2014–2025 del departamento, con la misma estructura larga: 744 filas potenciales. Útil para auditoría y reutilización.</p>
+      <button class="btn ghost" id="odDlSeries" type="button">Descargar serie completa</button>
+    </div>
+  </div>
+  <div class="od-portals"><b>Abrir portal oficial</b><div class="od-links">${portals}</div></div>
+  <div class="od-footnote">Columnas compatibles con el CSV del panel: <b>UBIGEO, Departamento, Anio, Mes, Indicador, Valor, Unidad, Fuente, Estado</b>. Los indicadores anuales llevan Mes vacío. La descarga es manual y usa los valores observados de esta base; no simula una ingesta con login.</div>`;
+}
+
+function odCsvCell(value){
+  const s=String(value==null?"":value);
+  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g,'""')}"` : s;
+}
+function odSlug(text){
+  return String(text||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9]+/gi,"_").replace(/^_+|_+$/g,"").toLowerCase() || "departamento";
+}
+function downloadOpenDataCSV(scope){
+  const u=OPEN_DATA.u;
+  if(!u) return;
+  const d=D.get(u);
+  if(!d) return;
+  const y=OPEN_DATA.year;
+  const lines=["UBIGEO,Departamento,Anio,Mes,Indicador,Valor,Unidad,Fuente,Estado"];
+  const push=(ind,row,year,month)=>{
+    const v=row ? val(row,ind) : null;
+    const source=v===null?"":sourceFor(ind,row);
+    const loaded=v!==null && typeof isImported==="function" && isImported(ind,row);
+    lines.push([u,d.name,year,month,IND[ind].label,v===null?"":String(v),IND[ind].unit,source,v===null?"sin dato":(loaded?"cargado":"observado")].map(odCsvCell).join(","));
+  };
+  const years=scope==="series" ? YEARS : [y];
+  years.forEach(year=>{
+    OPEN_DATA_KEYS.filter(k=>IND[k].type!=="annual").forEach(ind=>{
+      for(let m=1;m<=12;m++) push(ind,rowFor(u,year,m),year,m);
+    });
+    OPEN_DATA_KEYS.filter(k=>IND[k].type==="annual").forEach(ind=>{
+      push(ind,rowFor(u,year,1),year,"");
+    });
+  });
+  const blob=new Blob(["\ufeff"+lines.join("\n")],{type:"text/csv;charset=utf-8;"});
+  const url=URL.createObjectURL(blob);
+  const filename=scope==="series"
+    ? `datos_abiertos_${odSlug(d.name)}_2014-2025.csv`
+    : `datos_abiertos_${odSlug(d.name)}_${y}.csv`;
+  const a=document.createElement("a");
+  a.href=url;
+  a.download=filename;
+  a.style.display="none";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1200);
+  if(typeof showToast==="function") showToast(`Descarga preparada: ${filename}`,"ok");
+}
+
+function bindOpenDataModal(){
+  const root=document.getElementById("odModalRoot");
+  if(!root) return;
+  const yearSel=document.getElementById("odYear");
+  if(yearSel) yearSel.onchange=()=>{
+    OPEN_DATA.year=+yearSel.value;
+    renderOpenDataModal();
+  };
+  root.querySelectorAll("[data-od-tab]").forEach(btn=>{
+    btn.onclick=()=>{
+      OPEN_DATA.tab=btn.dataset.odTab==="download"?"download":"view";
+      renderOpenDataModal();
+    };
+  });
+  const by=document.getElementById("odDlYear");
+  if(by) by.onclick=()=>downloadOpenDataCSV("year");
+  const bs=document.getElementById("odDlSeries");
+  if(bs) bs.onclick=()=>downloadOpenDataCSV("series");
+}
+function renderOpenDataModal(){
+  const u=OPEN_DATA.u;
+  if(!u) return;
+  const title=`Datos abiertos · ${deptName(u)}`;
+  const titleEl=document.getElementById("modalTitle");
+  if(titleEl) titleEl.textContent=title;
+  const body=document.getElementById("modalBody");
+  if(!body) return;
+  const n=openDataCoverage(u);
+  body.innerHTML=`<div class="od-modal" id="odModalRoot">
+    <div class="od-modal-top">
+      <div>
+        <b>${esc(deptName(u))}</b>
+        <span>UBIGEO ${esc(u)} · 2014–2025 · ${n} de 7 indicadores con dato en la serie</span>
+      </div>
+      <label class="od-field">Año
+        <select id="odYear" aria-label="Año de la vista previa">${YEARS.map(y=>`<option value="${y}"${y===OPEN_DATA.year?" selected":""}>${y}</option>`).join("")}</select>
+      </label>
+    </div>
+    <div class="od-tabs" role="tablist" aria-label="Vista o descarga">
+      <button class="od-tab${OPEN_DATA.tab==="view"?" is-active":""}" type="button" role="tab" aria-selected="${OPEN_DATA.tab==="view"?"true":"false"}" data-od-tab="view">Ver</button>
+      <button class="od-tab${OPEN_DATA.tab==="download"?" is-active":""}" type="button" role="tab" aria-selected="${OPEN_DATA.tab==="download"?"true":"false"}" data-od-tab="download">Descargar</button>
+    </div>
+    <div id="odTabBody">${OPEN_DATA.tab==="view" ? openDataViewHTML(u,OPEN_DATA.year) : openDataDownloadHTML(u,OPEN_DATA.year)}</div>
+  </div>`;
+  bindOpenDataModal();
+}
+function openOpenDataModal(u,year,tab){
+  const code=(u && D.has(u)) ? u : openDataDefaultU();
+  if(!code) return;
+  OPEN_DATA.u=code;
+  OPEN_DATA.year=Math.max(2014,Math.min(2025,Number(year)||st.year||2021));
+  OPEN_DATA.tab=tab==="download"?"download":"view";
+  showModal(`Datos abiertos · ${deptName(code)}`, "", `<button class="btn" id="odClose" type="button">Cerrar</button>`);
+  renderOpenDataModal();
+  const close=document.getElementById("odClose");
+  if(close) close.onclick=closeModal;
+}
+function openOpenDataFromEvidence(){
+  openOpenDataModal(openDataDefaultU(), st.year, "view");
+}
+function initOpenData(){
+  const explore=document.getElementById("openDataExplore");
+  if(explore) explore.onclick=()=>openOpenDataModal(openDataDefaultU(), st.year, "view");
+  const imp=document.getElementById("openDataImport");
+  if(imp) imp.onclick=()=>{ if(typeof showImportModal==="function") showImportModal(); };
 }
 
 /* ================================================================== */
@@ -2584,6 +2936,12 @@ function bindEvidenceActions(root){
       showDocsModal();
     };
   });
+  root.querySelectorAll("[data-ev-open-data]").forEach(b=>{
+    b.onclick=(event)=>{
+      if(event && event.preventDefault) event.preventDefault();
+      if(typeof openOpenDataFromEvidence==="function") openOpenDataFromEvidence();
+    };
+  });
 }
 function renderEvidenceMap(){
   const el=document.getElementById("evidenceMap");
@@ -2624,9 +2982,9 @@ function renderEvidenceMap(){
   if(!DOCS_LOADED){
     h+=`<div class="ev-empty"><b>La biblioteca de documentos se está cargando.</b> Si no aparece, abre el tablero desde el servidor del equipo para consultar la biblioteca compartida.<div class="ev-empty-actions"><button class="ev-link" type="button" data-ev-goto-docs>Ver biblioteca</button></div></div>`;
   } else if(!stats.total){
-    h+=`<div class="ev-empty">Aún no hay documentos cargados. Sube papers o informes en la biblioteca; aparecerán aquí conectados al territorio.<div class="ev-empty-actions"><button class="ev-link" type="button" data-ev-upload>Subir documentos</button><button class="ev-link" type="button" data-ev-goto-docs>Ver biblioteca</button></div></div>`;
+    h+=`<div class="ev-empty"><b>La base estructurada tiene 3 600 celdas.</b> Los documentos son una capa aparte: aquí se guardan papers, informes y notas, pero no entrenan el modelo ni cambian el índice. La base numérica ya está disponible para verla y descargarla por territorio.<div class="ev-empty-actions"><button class="ev-link" type="button" data-ev-open-data>Ver datos abiertos</button><button class="ev-link" type="button" data-ev-upload>Subir documentos</button><button class="ev-link" type="button" data-ev-goto-docs>Ver biblioteca</button></div></div>`;
   } else if(!docs.length){
-    h+=`<div class="ev-empty"><b>${esc(activeName)} aún no tiene documentos conectados.</b> La ${libLabel} tiene ${stats.total} ${docWord(stats.total)}.${active!=="NACIONAL"&&stats.global?` Los nacionales se consultan en <button class="ev-link" type="button" data-ev-dept="NACIONAL">Todos / Nacional</button>.`:""}<div class="ev-empty-actions"><button class="ev-link" type="button" data-ev-goto-docs>Ver biblioteca</button></div></div>`;
+    h+=`<div class="ev-empty"><b>${esc(activeName)} aún no tiene documentos conectados.</b> La ${libLabel} tiene ${stats.total} ${docWord(stats.total)}.${active!=="NACIONAL"&&stats.global?` Los nacionales se consultan en <button class="ev-link" type="button" data-ev-dept="NACIONAL">Todos / Nacional</button>.`:""}<div class="ev-empty-actions"><button class="ev-link" type="button" data-ev-open-data>Ver datos abiertos</button><button class="ev-link" type="button" data-ev-goto-docs>Ver biblioteca</button></div></div>`;
   } else {
     const shown=docs.slice(0,4);
     h+=`<div class="ev-docs">`+shown.map(d=>{
@@ -4264,6 +4622,7 @@ function renderAll(){
   fm.disabled=annual; fm.parentElement.style.opacity=annual?0.55:1;
   renderKPIs(); renderBanner(); renderIndex(); renderMap(); renderRanking();
   renderTrend(); renderEnv(); renderSocio(); renderModel(); renderPredictive(); renderExtended(); renderScenario(); renderCoverage(); renderTable();
+  renderOpenDataSection();
   renderDataStatus(); renderScenarioEvidence(); renderEvidenceMap();
   updateHowto();
 }
@@ -4303,6 +4662,7 @@ function init(){
   });
   initHowto();
   initMap();
+  initOpenData();
   renderAll();
   initDocs();
 }
