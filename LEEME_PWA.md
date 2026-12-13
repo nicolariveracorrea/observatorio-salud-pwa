@@ -142,7 +142,7 @@ La contraseña no se guarda. Se conserva la URL y el token de sesión: en `sessi
 
 Con la biblioteca del equipo conectada, dentro de **Documentos** aparece el panel **Radar del bot**. Es una búsqueda autónoma, no un chat: no hay que escribirle instrucciones.
 
-- Corre cada 5 minutos y también se puede lanzar con **Buscar ahora**. Es modo demo: puede agotar cuotas de PubMed/Google News/NVIDIA; para uso continuo usa 30–60 minutos.
+- Corre cada hora y también se puede lanzar con **Buscar ahora**. Es un intervalo prudente; si se baja a 5 minutos puede agotar cuotas de PubMed/Google News/NVIDIA.
 - Busca papers en PubMed y noticias en Google News sobre aire/PM2.5, clima, agua y saneamiento, pobreza, vigilancia y aprendizaje automático.
 - Resume cada resultado con NVIDIA y muestra fuente, fecha, relevancia, resumen, hallazgo clave y cautela.
 - Guarda **automáticamente** cada hallazgo como documento Markdown en **Documentos**, sin pulsar Guardar. Aparece como **“Guardado en Documentos”** con un enlace **Ver en Documentos**. El botón **Guardar** queda solo como respaldo para un hallazgo pendiente; **Descartar** lo retira del radar.

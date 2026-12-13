@@ -49,5 +49,5 @@ La sección **Documentos** permite conectar la PWA con el backend FastAPI para c
 - El radar incluye su propio formulario **Conectar**, con la misma sesión de la biblioteca, para no tener que subir a buscar el formulario principal.
 - Vista previa: PDF, imágenes y texto; DOCX se descarga.
 - Duplicados: se avisa por nombre y tamaño antes de subir.
-- **Radar del bot:** búsqueda autónoma cada 5 minutos en PubMed y Google News, resumen con NVIDIA y autoguardado en Documentos. Se puede lanzar con “Buscar ahora”; cada hallazgo se puede abrir en Documentos o descartar. No entrenan ni cambian el modelo. **5 minutos es modo demo:** puede agotar cuotas; para uso continuo usa 30–60 minutos o más.
+- **Radar del bot:** búsqueda autónoma cada hora en PubMed y Google News, resumen con NVIDIA y autoguardado en Documentos. Se puede lanzar con “Buscar ahora”; cada hallazgo se puede abrir en Documentos o descartar. No entrenan ni cambian el modelo. **1 hora es un intervalo prudente:** si se baja a 5 minutos puede agotar cuotas de PubMed/Google News/NVIDIA.
 - Los documentos son evidencia documental: no entrenan ni cambian el modelo.
