@@ -770,6 +770,118 @@ body.modal-open{overflow:hidden}
   .od-stat b{font-size:16px}
   .od-links{grid-template-columns:1fr 1fr}
 }
+
+/* ------------------------------------------------------------------ */
+/* V11: pulido visual, resumen ejecutivo y modo presentación          */
+/* ------------------------------------------------------------------ */
+/* Jerarquía del header */
+.header-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;width:100%;min-width:0;flex-wrap:wrap}
+.header-main{min-width:0;flex:1 1 420px}
+.header-eyebrow{font-size:10px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#3a6fb0;margin-bottom:4px}
+header h1{font-size:clamp(18px,2vw,21px);line-height:1.22;letter-spacing:-.3px}
+.header-cta{display:flex;align-items:center;gap:8px;flex:none;margin-left:auto}
+header .filters{width:100%;flex:1 1 100%;gap:10px;align-items:center}
+.filter{min-width:0;max-width:100%}
+.filter select{max-width:100%}
+.filter:focus-within{border-color:#3a6fb0;box-shadow:0 0 0 2px rgba(58,111,176,.12)}
+.present-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#13213f;color:#fff;border:1px solid #13213f;border-radius:7px;padding:8px 12px;font:inherit;font-size:11.5px;font-weight:700;line-height:1.1;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,box-shadow .15s}
+.present-btn svg{width:15px;height:15px;flex:none}
+.present-btn:hover{background:#1d3160;border-color:#1d3160}
+.present-btn[aria-pressed="true"]{background:#fff;color:#13213f;border-color:#13213f}
+.present-btn[aria-pressed="true"]:hover{background:#f1f5fa}
+
+/* Navegación lateral con iconos SVG */
+nav a{gap:11px}
+.nav-ic{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;flex:none;color:#8fa0c0;transition:color .15s}
+.nav-ic svg{width:18px;height:18px;display:block;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav a:hover .nav-ic{color:#dbe5f7}
+nav a.active .nav-ic{color:#4fd1c5}
+
+/* Tarjetas, foco y badges */
+.card{transition:box-shadow .18s ease,border-color .18s ease}
+.card:hover{box-shadow:0 6px 22px rgba(19,33,63,.07);border-color:#d5deec}
+.kpi{min-width:0;transition:box-shadow .18s ease,border-color .18s ease}
+.kpi .v{min-width:0;overflow-wrap:break-word}
+.kpi:hover{box-shadow:0 4px 16px rgba(19,33,63,.07)}
+.card .sub{margin:5px 0 12px;line-height:1.45}
+.btn:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid #3a6fb0;outline-offset:2px}
+aside a:focus-visible{outline-color:#4fd1c5}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;line-height:1.35;border-radius:999px;padding:2px 8px;background:#eef8f2;color:#1b6b46;border:1px solid #cfe8db;white-space:nowrap;vertical-align:middle}
+.pill.ok{background:#eef8f2;color:#1b6b46;border-color:#cfe8db}
+.pill.warn{background:#fff8e9;color:#8a5a00;border-color:#f0d9a8}
+.pill.bad{background:#fff0ed;color:#a52a12;border-color:#f1c2b5}
+.pill.info{background:#eef5fc;color:#2d5d92;border-color:#d5e3f2}
+.pill.muted{background:#f1f4f9;color:#5b6675;border-color:#e1e7f0}
+.pill.lvl-alto{background:#e4572e;color:#fff;border-color:#e4572e}
+.pill.lvl-medio{background:#f4c04f;color:#5b4300;border-color:#e7b238}
+.pill.lvl-bajo{background:#2e9e6a;color:#fff;border-color:#2e9e6a}
+
+/* Resumen ejecutivo */
+.exec-summary{background:linear-gradient(135deg,#f8fbff 0%,#fff 62%);border:1px solid #d9e3f0;border-radius:10px;padding:14px 16px;margin-bottom:16px;min-width:0;transition:box-shadow .18s ease,border-color .18s ease}
+.exec-summary:hover{box-shadow:0 6px 22px rgba(19,33,63,.06);border-color:#cfdbec}
+.exec-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.exec-kicker{font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#3a6fb0;margin-bottom:2px}
+.exec-head h2{font-size:15px;line-height:1.25;margin:0;color:#13213f}
+.exec-chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.exec-chips .chip{font-size:10px;font-weight:700;background:#fff;border:1px solid #dbe4f0;border-radius:999px;padding:3px 9px;color:#3b4a63}
+.exec-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.exec-item{background:#fff;border:1px solid #e3eaf3;border-radius:9px;padding:11px 12px;min-width:0;display:flex;flex-direction:column;gap:5px}
+.exec-item-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.exec-num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#eef5fc;color:#2d5d92;font-size:9.5px;font-weight:800;flex:none}
+.exec-label{font-size:9.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#6b7686}
+.exec-item .pill{margin-left:auto}
+.exec-title{font-size:13px;font-weight:800;line-height:1.3;color:#13213f;overflow-wrap:anywhere}
+.exec-desc{font-size:11px;line-height:1.5;color:#4a5568;overflow-wrap:anywhere}
+.exec-note{font-size:10px;line-height:1.5;color:#6b7686;margin-top:10px;border-top:1px dashed #dbe3ee;padding-top:8px}
+.exec-note b{color:#13213f}
+@media(max-width:1100px){.exec-grid{grid-template-columns:1fr}}
+
+/* Placeholders ligeros */
+.loading-lines{display:grid;gap:7px;padding:4px 0}
+.skeleton{display:block;height:11px;border-radius:6px;background:linear-gradient(90deg,#eef2f7 25%,#f8fafc 37%,#eef2f7 63%);background-size:400% 100%;animation:shimmer 1.4s ease infinite}
+.skeleton.short{width:42%}.skeleton.mid{width:68%}
+@keyframes shimmer{0%{background-position:100% 0}100%{background-position:-100% 0}}
+
+/* Modo presentación */
+body.presenting .app{grid-template-columns:minmax(0,1fr);background-image:none;background-color:var(--bg)}
+body.presenting .sidebar,body.presenting aside{display:none}
+body.presenting main{padding-left:clamp(16px,3vw,40px);padding-right:clamp(16px,3vw,40px);min-width:0;max-width:100%}
+body.presenting header{margin:0 0 18px;padding:16px 20px;border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px}
+body.presenting .kpis{gap:18px}
+body.presenting .kpi{padding:15px 18px}
+body.presenting .kpi .v{font-size:34px}
+body.presenting .card{padding:20px 22px}
+body.presenting .exec-summary{padding:18px 20px}
+body.presenting .grid{gap:20px}
+body.presenting #map{max-width:480px}
+body.presenting .foot{margin-top:16px}
+body.presenting #pwaInstall,body.presenting #pwaIosHint{display:none!important}
+.present-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9600;display:flex;align-items:center;gap:10px;background:#13213f;color:#fff;border:1px solid #2b3f6e;border-radius:999px;padding:8px 10px 8px 14px;font-size:11.5px;line-height:1.2;box-shadow:0 12px 36px rgba(0,0,0,.28);max-width:calc(100vw - 24px)}
+.present-bar[hidden]{display:none!important}
+.present-bar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.present-exit{flex:none;background:#4fd1c5;color:#13213f;border:0;border-radius:999px;padding:6px 12px;font:inherit;font-weight:800;cursor:pointer}
+.present-exit:hover{background:#7ee0d4}
+.present-exit:focus-visible{outline-color:#fff}
+
+@media(max-width:800px){
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.presenting main{padding-left:14px;padding-right:14px}
+  body.presenting header{padding:12px 14px}
+  body.presenting .card{padding:16px 14px}
+  body.presenting .kpis{gap:12px}
+}
+@media(max-width:600px){
+  .header-top{flex-direction:column;align-items:stretch;gap:10px}
+  .header-main{flex:0 0 auto}
+  .header-cta{width:100%;margin-left:0;flex:0 0 auto}
+  .present-btn{width:100%}
+  .exec-summary{padding:12px}
+  .exec-item{padding:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .skeleton{animation:none;background:#eef2f7}
+}
 </style>
 
 <link rel="manifest" href="manifest.webmanifest">
@@ -792,30 +904,39 @@ body.modal-open{overflow:hidden}
     <b>Observatorio de<br>salud territorial</b>
   </div>
   <nav id="nav">
-    <a class="active" data-t="top"><i></i>Resumen</a>
-    <a data-t="c-index"><i></i>Índice integrador</a>
-    <a data-t="c-guide"><i></i>Cómo leer</a>
-    <a data-t="prediccion"><i></i>Predicción</a>
-    <a data-t="c-arch"><i></i>Arquitectura</a>
-    <a data-t="c-map"><i></i>Mapa de riesgo</a>
-    <a data-t="c-rank"><i></i>Alertas</a>
-    <a data-t="c-trend"><i></i>Tendencias</a>
-    <a data-t="c-env"><i></i>Factores ambientales</a>
-    <a data-t="c-socio"><i></i>Socioeconómico</a>
-    <a data-t="c-coverage"><i></i>Cobertura</a>
-    <a data-t="c-model"><i></i>Modelo</a>
-    <a data-t="c-table"><i></i>Datos</a>
-    <a data-t="c-open"><i></i>Datos abiertos</a>
-    <a data-t="c-docs"><i></i>Documentos</a>
+    <a class="active" data-t="top"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>Resumen</a>
+    <a data-t="c-index"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 15a8 8 0 1 1 16 0"/><path d="M12 15l4-4"/><circle cx="12" cy="15" r="1.2"/></svg></span>Índice integrador</a>
+    <a data-t="c-guide"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 4.5h6a2 2 0 0 1 2 2V20a2 2 0 0 0-2-2H4z"/><path d="M20 4.5h-6a2 2 0 0 0-2 2V20a2 2 0 0 1 2-2h6z"/></svg></span>Cómo leer</a>
+    <a data-t="prediccion"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span>Predicción</a>
+    <a data-t="c-arch"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/></svg></span>Arquitectura</a>
+    <a data-t="c-map"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>Mapa de riesgo</a>
+    <a data-t="c-rank"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3l9 16H3z"/><path d="M12 9v4"/><circle cx="12" cy="16.5" r=".8"/></svg></span>Alertas</a>
+    <a data-t="c-trend"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 19V5M4 19h16"/><path d="M7 15l4-4 3 2 4-6"/></svg></span>Tendencias</a>
+    <a data-t="c-env"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h16a3 3 0 1 1-3 3"/><path d="M3 16h7"/></svg></span>Factores ambientales</a>
+    <a data-t="c-socio"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.5a3 3 0 0 1 0 5"/><path d="M17 14a5 5 0 0 1 4 5"/></svg></span>Socioeconómico</a>
+    <a data-t="c-coverage"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 4v16M15 4v16"/></svg></span>Cobertura</a>
+    <a data-t="c-model"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>Modelo</a>
+    <a data-t="c-table"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg></span>Datos</a>
+    <a data-t="c-open"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3v11"/><path d="M8 10l4 4 4-4"/><path d="M4 19h16"/></svg></span>Datos abiertos</a>
+    <a data-t="c-docs"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg></span>Documentos</a>
   </nav>
-  <div class="sources">Fuentes integradas<br>MINSA · SINADEF · OEFA<br>SENAMHI · INEI<br><br>V3 · datos reales<br>sin imputación</div>
+  <div class="sources">Fuentes integradas<br>MINSA · SINADEF · OEFA<br>SENAMHI · INEI<br><br>v23 · datos reales<br>sin imputación</div>
 </aside>
 
 <main id="top">
 <header>
-  <div>
-    <h1>Observatorio de indicadores de riesgo sanitario territorial</h1>
-    <p class="subtitle">Datos reales por departamento y mes · 3 600 celdas · 2014–2025 · sin imputación</p>
+  <div class="header-top">
+    <div class="header-main">
+      <div class="header-eyebrow">Observatorio territorial · Perú</div>
+      <h1>Observatorio de indicadores de riesgo sanitario territorial</h1>
+      <p class="subtitle">Datos reales por departamento y mes · 3 600 celdas · 2014–2025 · sin imputación</p>
+    </div>
+    <div class="header-cta">
+      <button class="present-btn" id="presentBtn" type="button" aria-pressed="false" title="Modo presentación (pantalla completa)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+        <span class="present-label">Presentar</span>
+      </button>
+    </div>
   </div>
   <div class="filters">
     <label class="filter">Año: <select id="fYear"></select></label>
@@ -827,11 +948,31 @@ body.modal-open{overflow:hidden}
 
 <div id="banner" class="banner"></div>
 
+<section id="execSummary" class="exec-summary" aria-labelledby="execTitle">
+  <div class="exec-head">
+    <div>
+      <div class="exec-kicker">Resumen ejecutivo</div>
+      <h2 id="execTitle">Hallazgos del periodo y territorio seleccionados</h2>
+    </div>
+    <div class="exec-chips" id="execChips">
+      <span class="chip">25 departamentos</span>
+      <span class="chip">2014–2025</span>
+      <span class="chip">sin imputación</span>
+    </div>
+  </div>
+  <div class="exec-grid" id="execFindings" aria-live="polite">
+    <article class="exec-item"><div class="loading-lines" aria-hidden="true"><span class="skeleton short"></span><span class="skeleton"></span><span class="skeleton mid"></span></div></article>
+    <article class="exec-item"><div class="loading-lines" aria-hidden="true"><span class="skeleton short"></span><span class="skeleton"></span><span class="skeleton mid"></span></div></article>
+    <article class="exec-item"><div class="loading-lines" aria-hidden="true"><span class="skeleton short"></span><span class="skeleton"></span><span class="skeleton mid"></span></div></article>
+  </div>
+  <p class="exec-note" id="execNote"><b>Cómo leer:</b> “alerta alta” corresponde al índice descriptivo (≥ 60); el AUC es de persistencia, no del modelo ambiental; ninguna cifra es una predicción del ambiente.</p>
+</section>
+
 <section class="kpis">
   <div class="kpi" style="--c:var(--blue)"><small id="k1t">Indicador seleccionado</small><div class="v" id="k1">–</div><div class="s" id="k1s"></div></div>
   <div class="kpi" style="--c:var(--alto)"><small>Territorios en alerta alta</small><div class="v" id="k2">–</div><div class="s" id="k2s">índice ≥ 60</div></div>
   <div class="kpi" style="--c:var(--green)"><small>Capacidad de discriminación</small><div class="v" id="k3">–</div><div class="s" id="k3s">AUC-ROC · persistencia</div></div>
-  <div class="kpi" style="--c:var(--purple)"><small>Variables integradas</small><div class="v">4 componentes</div><div class="s">mortalidad · pobreza · agua · PM2.5</div></div>
+  <div class="kpi" style="--c:var(--purple)"><small>Variables integradas</small><div class="v">4 <span class="u">componentes</span></div><div class="s">mortalidad · pobreza · agua · PM2.5</div></div>
 </section>
 
 <section class="card" id="c-index" style="margin-bottom:16px">
@@ -1203,6 +1344,10 @@ body.modal-open{overflow:hidden}
     <div class="modal-foot" id="modalFoot"></div>
   </div>
 </div>
+<div class="present-bar" id="presentBar" hidden role="status" aria-live="polite">
+  <span>Modo presentación · Esc para salir</span>
+  <button class="present-exit" id="presentExit" type="button">Salir</button>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1446,6 +1591,93 @@ function renderBanner(){
 }
 
 /* ------------------------------------------------------------------ */
+/* Resumen ejecutivo                                                  */
+/* ------------------------------------------------------------------ */
+function renderExecutiveSummary(){
+  const chipsEl=document.getElementById("execChips");
+  const findingsEl=document.getElementById("execFindings");
+  if(!findingsEl) return;
+  const yearsTxt=YEARS.length ? `${YEARS[0]}–${YEARS[YEARS.length-1]}` : "sin periodo";
+  const deptN=DATA.depts ? DATA.depts.length : 0;
+  const rowsN=DATA.rows ? DATA.rows.length : 0;
+  const nInd=Object.keys(IND).filter(k=>k!=="ivt").length;
+  if(chipsEl){
+    chipsEl.innerHTML=[
+      `${fmt(deptN,0)} departamentos`,
+      yearsTxt,
+      "sin imputación"
+    ].map(t=>`<span class="chip">${esc(t)}</span>`).join("");
+  }
+  const per=`${MONTHS[st.month-1]} ${st.year}`;
+  const idxAll=Array.isArray(DATA.index)?DATA.index:[];
+  const idxPeriod=idxAll.filter(x=>x.y===st.year && x.m===st.month);
+  const alerts=idxPeriod.filter(x=>x.v>=60);
+
+  /* Hallazgo 1: alerta alta del índice descriptivo en el periodo/territorio */
+  let f1={cls:"muted",kicker:"Territorio",badge:"Índice descriptivo",title:"",desc:""};
+  if(st.dept==="NACIONAL"){
+    if(idxPeriod.length){
+      const top=alerts.slice().sort((a,b)=>b.v-a.v).slice(0,3).map(x=>deptName(x.u)).join(", ");
+      f1.cls=alerts.length?"warn":"ok";
+      f1.title=`${fmt(alerts.length,0)} de ${fmt(idxPeriod.length,0)} territorios en alerta alta`;
+      f1.desc=alerts.length
+        ? `Índice descriptivo ≥ 60 en ${per}. Mayores valores: ${esc(top)}.`
+        : `Ningún departamento con índice alcanza 60 en ${per}.`;
+    } else {
+      const avail=(DATA.availability && DATA.availability.ivt)||[];
+      f1.title="Sin índice para el periodo";
+      f1.desc=`No hay índice descriptivo para ${per}. Años con índice: ${esc(avail.join(", ")||"sin datos")}.`;
+    }
+  } else {
+    const own=idxPeriod.find(x=>x.u===st.dept);
+    const name=deptName(st.dept);
+    if(own){
+      const lv=idxLevel(own.v);
+      f1.cls=lv.t==="Alto"?"bad":(lv.t==="Medio"?"warn":"ok");
+      f1.title=`${esc(name)}: índice ${fmt(own.v,1)} · nivel ${lv.t.toLowerCase()}`;
+      f1.desc=`${per}. En el país, ${fmt(alerts.length,0)} de ${fmt(idxPeriod.length,0)} departamentos con índice están en alerta alta (≥ 60).`;
+    } else {
+      f1.title=`${esc(name)}: sin índice en el periodo`;
+      f1.desc=`No hay índice descriptivo para ${per}. ${idxPeriod.length?`${fmt(alerts.length,0)} de ${fmt(idxPeriod.length,0)} departamentos con índice están en alerta alta (≥ 60).`:"Sin departamentos con índice en el periodo."}`;
+    }
+  }
+
+  /* Hallazgo 2: AUC real de persistencia (nunca del modelo ambiental) */
+  const auc=DATA.model && DATA.model.auc;
+  const hasAuc=auc!==null && auc!==undefined && !Number.isNaN(Number(auc));
+  const testN=DATA.model && DATA.model.test_n;
+  const f2=hasAuc
+    ? {
+        cls:"info",kicker:"Modelo",badge:"Persistencia",
+        title:`AUC de persistencia ${fmt(auc,3)}`,
+        desc:`Evaluación temporal${testN?` (${fmt(testN,0)} casos de prueba)`:""}: discrimina la persistencia del mes previo; el modelo ambiental no supera esta referencia y no es una predicción del ambiente.`
+      }
+    : {
+        cls:"muted",kicker:"Modelo",badge:"Persistencia",
+        title:"AUC de persistencia sin dato",
+        desc:"La base embebida no reporta AUC de persistencia; no se estima ni se imputa."
+      };
+
+  /* Hallazgo 3: base real y cobertura del indicador seleccionado */
+  const selCov=deptValues(st.ind).length;
+  const f3={
+    cls:"ok",kicker:"Cobertura",badge:"Sin imputación",
+    title:`Base real: ${fmt(rowsN,0)} celdas`,
+    desc:`${fmt(deptN,0)} departamentos · ${fmt(nInd,0)} indicadores · ${yearsTxt}. ${IND[st.ind].label}: ${fmt(selCov,0)} de ${fmt(deptN,0)} con dato en ${periodLabel()}. Sin imputación.`
+  };
+
+  findingsEl.innerHTML=[f1,f2,f3].map((f,i)=>`<article class="exec-item">
+    <div class="exec-item-head">
+      <span class="exec-num">0${i+1}</span>
+      <span class="exec-label">${esc(f.kicker)}</span>
+      <span class="pill ${f.cls}">${esc(f.badge)}</span>
+    </div>
+    <div class="exec-title">${f.title}</div>
+    <div class="exec-desc">${f.desc}</div>
+  </article>`).join("");
+}
+
+/* ------------------------------------------------------------------ */
 /* Índice integrador                                                  */
 /* ------------------------------------------------------------------ */
 const IDX_COMP=[
@@ -1455,9 +1687,9 @@ const IDX_COMP=[
   {k:"pm25",label:"Contaminación PM2.5",unit:"µg/m³",dec:1,raw:null}
 ];
 function idxLevel(v){
-  if(v>=60) return {t:"Alto",c:"#e4572e",fg:"#ffffff"};
-  if(v>=45) return {t:"Medio",c:"#f4c04f",fg:"#5b4300"};
-  return {t:"Bajo",c:"#2e9e6a",fg:"#ffffff"};
+  if(v>=60) return {t:"Alto",c:"#e4572e",fg:"#ffffff",cls:"lvl-alto"};
+  if(v>=45) return {t:"Medio",c:"#f4c04f",fg:"#5b4300",cls:"lvl-medio"};
+  return {t:"Bajo",c:"#2e9e6a",fg:"#ffffff",cls:"lvl-bajo"};
 }
 function idxComponents(){
   if(st.dept==="NACIONAL"){
@@ -1590,7 +1822,7 @@ function renderRanking(){
         const lv=idxLevel(e.v);
         let best=null;
         COMPS.forEach(([k,l])=>{ const v=e.c && e.c[k]; if(v!=null && (!best || v>best.v)) best={v,l}; });
-        src=`<span class="pill" style="background:${lv.c};color:${lv.fg}">${lv.t}</span> ${best?best.l:"—"}`;
+        src=`<span class="pill ${lv.cls}">${lv.t}</span> ${best?best.l:"—"}`;
         tagCls=" has-tag";
       }
     }
@@ -4694,11 +4926,60 @@ function renderAll(){
   const annual=isAnnual(st.ind);
   const fm=document.getElementById("fMonth");
   fm.disabled=annual; fm.parentElement.style.opacity=annual?0.55:1;
-  renderKPIs(); renderBanner(); renderIndex(); renderMap(); renderRanking();
+  renderKPIs(); renderBanner(); renderExecutiveSummary(); renderIndex(); renderMap(); renderRanking();
   renderTrend(); renderEnv(); renderSocio(); renderModel(); renderPredictive(); renderExtended(); renderScenario(); renderCoverage(); renderTable();
   renderOpenDataSection();
   renderDataStatus(); renderScenarioEvidence(); renderEvidenceMap();
   updateHowto();
+}
+
+/* ------------------------------------------------------------------ */
+/* Modo presentación                                                  */
+/* ------------------------------------------------------------------ */
+const PRESENT={on:false};
+function setPresenting(on,opts){
+  opts=opts||{};
+  const active=!!on;
+  if(PRESENT.on===active) return;
+  PRESENT.on=active;
+  document.body.classList.toggle("presenting",active);
+  const btn=document.getElementById("presentBtn");
+  if(btn){
+    btn.setAttribute("aria-pressed",active?"true":"false");
+    btn.title=active?"Salir del modo presentación (Esc)":"Modo presentación (pantalla completa)";
+    const label=btn.querySelector(".present-label");
+    if(label) label.textContent=active?"Salir de presentación":"Presentar";
+  }
+  const bar=document.getElementById("presentBar");
+  if(bar) bar.hidden=!active;
+  if(active){
+    if(!opts.noFullscreen && document.documentElement.requestFullscreen){
+      try{
+        const req=document.documentElement.requestFullscreen();
+        if(req && typeof req.catch==="function") req.catch(()=>{ /* seguir sin pantalla completa */ });
+      }catch(e){ /* seguir sin pantalla completa */ }
+    }
+  } else if(!opts.fromFullscreen && document.fullscreenElement && document.exitFullscreen){
+    try{
+      const ex=document.exitFullscreen();
+      if(ex && typeof ex.catch==="function") ex.catch(()=>{});
+    }catch(e){ /* el navegador ya salió de pantalla completa */ }
+  }
+}
+function initPresentation(){
+  const btn=document.getElementById("presentBtn");
+  const exit=document.getElementById("presentExit");
+  if(btn) btn.addEventListener("click",()=>setPresenting(!PRESENT.on));
+  if(exit) exit.addEventListener("click",()=>setPresenting(false));
+  document.addEventListener("fullscreenchange",()=>{
+    if(PRESENT.on && !document.fullscreenElement) setPresenting(false,{fromFullscreen:true});
+  });
+  document.addEventListener("keydown",e=>{
+    if(e.key!=="Escape" || !PRESENT.on) return;
+    const modal=document.getElementById("modal");
+    if(modal && modal.classList.contains("open")) return;
+    setPresenting(false);
+  });
 }
 
 /* ------------------------------------------------------------------ */
@@ -4728,15 +5009,17 @@ function init(){
   document.getElementById("scMort").oninput=renderScenario;
   document.getElementById("scYear").onchange=renderScenario;
   document.getElementById("download").onclick=downloadCSV;
+  const reduceMotion=window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.querySelectorAll("#nav a").forEach(a=>a.onclick=()=>{
     document.querySelectorAll("#nav a").forEach(x=>x.classList.remove("active"));
     a.classList.add("active");
     const el=document.getElementById(a.dataset.t);
-    if(el) el.scrollIntoView({behavior:"smooth",block:"start"});
+    if(el) el.scrollIntoView({behavior:reduceMotion?"auto":"smooth",block:"start"});
   });
   initHowto();
   initMap();
   initOpenData();
+  initPresentation();
   renderAll();
   initDocs();
 }

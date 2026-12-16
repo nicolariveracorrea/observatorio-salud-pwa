@@ -86,6 +86,13 @@ cuando no la hay.
 - **Modelo en vivo:** al conectar la Biblioteca del equipo, el panel Modelo carga el estado real, muestra el modelo activo y el candidato, y permite **Entrenar ahora** solo a un administrador. La promoción automática con guardrails puede actualizar la ficha activa del backend/PWA sin degradar la persistencia; no regenera el dashboard estático ni el índice. La tarjeta se refresca cada 60 s sin recargar.
 - Si actualizas la PWA, cierra y vuelve a abrir la app (o recarga) para que el service worker tome la versión nueva.
 
+## Resumen ejecutivo, pulido visual y modo presentación (v23)
+
+- **Resumen ejecutivo:** justo debajo del header/banner y antes de los KPIs aparece una franja con 3 hallazgos reales del periodo y territorio elegidos: territorios en alerta alta del índice descriptivo (≥ 60), AUC real de persistencia (0,915; “sin dato” si faltara) y base real (3 600 celdas, 25 departamentos, 7 indicadores), con chips `25 departamentos`, `2014–2025` y `sin imputación`. Se actualiza al cambiar filtros y aclara que la alerta alta es del índice descriptivo, el AUC es de persistencia y no es una predicción del ambiente.
+- **Pulido visual:** la barra lateral usa iconos SVG propios alineados (también en la navegación móvil), el header tiene eyebrow y jerarquía más clara, las tarjetas elevan suavemente al pasar el cursor sin mover el layout, los badges `.pill` (niveles, observado, cargado, sin dato) son consistentes, hay foco visible accesible, se respeta `prefers-reduced-motion` y el resumen muestra placeholders ligeros mientras carga.
+- **Modo presentación:** pulsa **Presentar** en el header. Se oculta la barra lateral, el contenido se expande, los KPIs y tarjetas se agrandan ligeramente y se intenta entrar en pantalla completa (si el navegador no lo permite, sigue funcionando). Aparece la barra flotante **Modo presentación · Esc para salir** con botón **Salir**; también se sale con `Escape` o saliendo de pantalla completa. El layout se restaura exactamente. Probado en 1440, 892 y 390 px.
+- **Service worker:** la caché de la PWA pasa a `observatorio-salud-v23`. Tras actualizar, cierra y vuelve a abrir la app (o recarga) para recibir la versión nueva.
+
 ## Arquitectura de datos y modelo
 
 La sección **Arquitectura** muestra la ruta real del estudio: datos estructurados → preparación → Random Forest / Gradient Boosting evaluados → índice descriptivo y revisión humana. También aclara que el LLM del bot solo resume evidencia documental y no alimenta el modelo. La misma tarjeta está exportada como imagen y PDF en `04_Dashboard/arquitectura_modelo.png` y `.pdf` para presentaciones.

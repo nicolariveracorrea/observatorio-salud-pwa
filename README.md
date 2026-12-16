@@ -6,6 +6,13 @@ Panel de riesgo sanitario territorial con datos reales 2014–2025, instalable
 como aplicación web (PWA). Incluye manifest, service worker (funciona sin
 internet), íconos, pantalla de contraseña, simulador de escenarios, carga local de datos (CSV/XLSX), biblioteca de documentos de vigilancia y el diagrama **Arquitectura de datos y modelo** para presentaciones.
 
+## Novedades v23
+
+- **Resumen ejecutivo:** franja `#execSummary` sobre los KPIs con 3 hallazgos dinámicos del periodo/territorio seleccionado (alerta alta del índice descriptivo ≥ 60, AUC real de persistencia 0,915 y base real de 3 600 celdas / 25 departamentos / 7 indicadores), chips de contexto y nota de honestidad. Se actualiza con los filtros.
+- **Pulido visual:** iconos SVG propios en la navegación lateral, mejor jerarquía del header, hover sutil en tarjetas, badges `.pill` unificados, foco visible y soporte `prefers-reduced-motion`. Sin librerías externas.
+- **Modo presentación:** botón **Presentar** en el header (`#presentBtn`, `aria-pressed`). Oculta lateral, expande el contenido, agranda KPIs/tarjetas y solicita pantalla completa si el navegador lo permite. Se sale con **Salir** (`#presentExit`), `Escape` o al salir de pantalla completa; el layout se restaura igual. Funciona en 1440, 892 y 390 px.
+- **Service worker:** caché actualizada a `observatorio-salud-v23`. No cambian backend, datos, índice, modelo ni umbrales.
+
 ## Demo en línea
 
 - **GitHub Pages:** <https://nicolariveracorrea.github.io/observatorio-salud-pwa/>
