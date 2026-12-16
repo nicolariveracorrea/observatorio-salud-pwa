@@ -959,7 +959,7 @@ body.presenting #pwaInstall,body.presenting #pwaIosHint{display:none!important}
     <a data-t="c-open"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3v11"/><path d="M8 10l4 4 4-4"/><path d="M4 19h16"/></svg></span>Datos abiertos</a>
     <a data-t="c-docs"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg></span>Documentos</a>
   </nav>
-  <div class="sources">Fuentes integradas<br>MINSA · SINADEF · OEFA<br>SENAMHI · INEI<br><br>v25 · datos reales<br>sin imputación</div>
+  <div class="sources">Fuentes integradas<br>MINSA · SINADEF · OEFA<br>SENAMHI · INEI<br><br>v26 · datos reales<br>sin imputación</div>
 </aside>
 
 <main id="top">
@@ -1338,13 +1338,14 @@ body.presenting #pwaInstall,body.presenting #pwaIosHint{display:none!important}
       </div>
       <div class="paper-actions">
         <span class="paper-status" id="paperStatus">Sin conectar</span>
+        <button class="btn" id="paperRecover" type="button" disabled>Recuperar papers OA</button>
         <button class="btn" id="paperExtract" type="button" disabled>Procesar papers</button>
         <button class="btn ghost" id="paperRefresh" type="button" disabled>Actualizar</button>
       </div>
     </div>
     <div class="paper-stats" id="paperStats"></div>
     <div class="paper-run" id="paperRun"></div>
-    <div class="paper-note">El botón llama a la extracción en lote del backend. Si el backend tiene <code>OBS_EVIDENCE_AUTO_APPROVE=1</code>, una regla determinista y auditable puede marcar como <b>Auto-aprobado</b> solo los registros con confianza ≥ mínimo (80 por defecto), departamento peruano, año 2014–2025, exposición/desenlace/tipo/hallazgo/cita no vacíos y dirección aumenta/disminuye/sin_efecto; el resto queda pendiente con el motivo. No es una aprobación a ciegas: todo puede revisarse, editarse o rechazarse después en <a id="paperBackendLink" href="#" target="_blank" rel="noopener noreferrer">la página Evidencia del backend</a>. Los papers crudos no son filas del modelo: solo la evidencia aprobada (manual o auto-aprobada; ≥20 registros y ≥10 territorios, con <code>OBS_MODEL_EVIDENCE=1</code>) puede aportar al feature; si no se alcanza, la corrida declara <code>evidence_used=false</code>. En Render free el servicio duerme y el disco es efímero: los documentos y registros pueden perderse al reiniciar.</div>
+    <div class="paper-note"><b>Recuperar papers OA</b> consulta fuentes oficiales abiertas (Europe PMC REST / PMC OA; Crossref/OpenAlex solo metadatos) y guarda en Documentos únicamente textos completos OA validados (XML/PDF, título/DOI, SHA-256, licencia y procedencia), sin paywalls ni scraping. Puede tardar unos minutos y queda en cola para la extracción de evidencia. <b>Procesar papers</b> llama a la extracción en lote del backend. Si el backend tiene <code>OBS_EVIDENCE_AUTO_APPROVE=1</code>, una regla determinista y auditable puede marcar como <b>Auto-aprobado</b> solo los registros con confianza ≥ mínimo (80 por defecto), departamento peruano, año 2014–2025, exposición/desenlace/tipo/hallazgo/cita no vacíos y dirección aumenta/disminuye/sin_efecto; el resto queda pendiente con el motivo. No es una aprobación a ciegas: todo puede revisarse, editarse o rechazarse después en <a id="paperBackendLink" href="#" target="_blank" rel="noopener noreferrer">la página Evidencia del backend</a>. Los papers crudos no son filas del modelo: solo la evidencia aprobada (manual o auto-aprobada; ≥20 registros y ≥10 territorios, con <code>OBS_MODEL_EVIDENCE=1</code>) puede aportar al feature; si no se alcanza, la corrida declara <code>evidence_used=false</code>. En Render free el servicio duerme y el disco es efímero: los documentos y registros pueden perderse al reiniciar.</div>
   </div>
   <div class="evidence-map" id="evidenceMap" aria-live="polite"></div>
   <div class="bot-panel" id="botPanel">
@@ -1832,7 +1833,7 @@ function howtoHTML(id){
     "c-scenario":"<b>Simulador de escenarios.</b> Tres deslizadores recalculan el índice integrador: reducción de PM2.5, de pobreza y de mortalidad (variable salud); el agua por red pública se mantiene fija porque no hay una intervención propuesta. Dos barras verticales comparan el índice actual con el del escenario; una franja resume cuánto cambia el índice y cuántos territorios quedan en alerta alta (índice ≥ 60). Es un cálculo mecánico, no una predicción ni un efecto causal.",
     "c-table":"<b>Tabla de datos.</b> Los 25 departamentos con el valor del indicador elegido, su unidad, su fuente y su estado. “Sin dato” indica ausencia de fuente para ese periodo; nunca se rellena con un valor estimado. “Cargado” indica que la celda viene de un archivo que añadiste en este navegador; puedes quitar esos datos con el enlace superior.",
     "c-open":"<b>Datos abiertos por territorio.</b> Es la base numérica estructurada: 3 600 celdas departamento–mes (25 departamentos × 12 meses × 2014–2025) y siete indicadores. El resumen y el grid permiten abrir un departamento, revisar la tabla mensual del año con su unidad y fuente, y descargar el CSV del año o de toda la serie con las mismas columnas del panel. Pobreza y agua son anuales: se indican como tales y no se inventa variación mensual. La evidencia documental es otra capa: no entrena automáticamente el modelo ni cambia el índice; solo la evidencia aprobada puede usarse si el backend lo habilita.",
-    "c-docs":"<b>Documentos de vigilancia.</b> Biblioteca de evidencia para guardar papers, informes y notas junto al tablero. Sin conexión, los archivos quedan en este navegador (IndexedDB); al conectar con el backend del equipo, la lista y las cargas se centralizan en el servidor con control de acceso. Con rol administrador o analista, <b>Procesar papers</b> lanza la extracción en lote; si el backend tiene OBS_EVIDENCE_AUTO_APPROVE=1, solo los registros que cumplen todas las reglas deterministas (confianza mínima, departamento, año 2014–2025, campos completos y dirección válida) pasan como Auto-aprobado y el resto queda pendiente con motivo. La PWA no aprueba manualmente: la revisión, edición o rechazo posterior se hace en la página Evidencia del backend. No entrenan automáticamente el modelo ni cambian el índice: un paper crudo nunca es una fila del modelo."
+    "c-docs":"<b>Documentos de vigilancia.</b> Biblioteca de evidencia para guardar papers, informes y notas junto al tablero. Sin conexión, los archivos quedan en este navegador (IndexedDB); al conectar con el backend del equipo, la lista y las cargas se centralizan en el servidor con control de acceso. Con rol administrador o analista, <b>Recuperar papers OA</b> busca y descarga textos completos open access reales desde fuentes oficiales (Europe PMC REST / PMC OA; Crossref/OpenAlex solo metadatos), sin paywalls, y solo guarda en Documentos los validados; <b>Procesar papers</b> lanza la extracción en lote. Si el backend tiene OBS_EVIDENCE_AUTO_APPROVE=1, solo los registros que cumplen todas las reglas deterministas (confianza mínima, departamento, año 2014–2025, campos completos y dirección válida) pasan como Auto-aprobado y el resto queda pendiente con motivo. La PWA no aprueba manualmente: la revisión, edición o rechazo posterior se hace en la página Evidencia del backend. No entrenan automáticamente el modelo ni cambian el índice: un paper crudo nunca es una fila del modelo."
   };
   return T[id]||"";
 }
@@ -4072,14 +4073,26 @@ function initBackendLibrary(){
    y enlaza al panel Evidencia para revisar, editar o rechazar después. */
 const PAPER={
   status:null,
+  papers:null,
   loading:false,
   running:false,
+  recoverRunning:false,
   error:"",
+  papersError:"",
   poll:null,
   pollBusy:false
 };
 function paperCanWrite(){
   return Boolean(BACKEND.user && (BACKEND.user.role==="admin" || BACKEND.user.role==="analista"));
+}
+function paperAnyRunning(data){
+  return Boolean(
+    PAPER.running ||
+    (data && data.running) ||
+    (data && data.documents && data.documents.processing>0) ||
+    PAPER.recoverRunning ||
+    (PAPER.papers && PAPER.papers.running)
+  );
 }
 function paperStopPoll(){
   if(PAPER.poll){ clearInterval(PAPER.poll); PAPER.poll=null; }
@@ -4088,9 +4101,12 @@ function paperStopPoll(){
 function paperReset(){
   paperStopPoll();
   PAPER.status=null;
+  PAPER.papers=null;
   PAPER.loading=false;
   PAPER.running=false;
+  PAPER.recoverRunning=false;
   PAPER.error="";
+  PAPER.papersError="";
   renderPaperPanel();
 }
 function paperRenderStats(data){
@@ -4099,9 +4115,14 @@ function paperRenderStats(data){
   const approvals=(data && data.approvals)||{};
   const auto=(data && data.auto_approve)||{};
   const model=(data && data.model)||{};
+  const papersData=PAPER.papers||{};
+  const pstats=papersData.statistics || papersData.counts || {};
+  const prun=papersData.latest || papersData.job || null;
   const cell=(label,value,sub)=>`<div class="paper-stat"><small>${esc(label)}</small><b>${esc(value)}</b><span>${esc(sub)}</span></div>`;
   return [
     cell("Documentos", String(docs.total!=null?docs.total:0), `${docs.queued_for_extraction!=null?docs.queued_for_extraction:0} en cola · ${docs.processing!=null?docs.processing:0} en proceso`),
+    cell("Papers OA", `${pstats.complete!=null?pstats.complete:0} completos`, `${pstats.total!=null?pstats.total:0} registrados · ${pstats.abstract_only!=null?pstats.abstract_only:0} solo abstract · ${pstats.duplicates!=null?pstats.duplicates:0} duplicados`),
+    cell("Recuperación OA", prun ? (prun.status==="running"?"En curso":(prun.status==="ok"?"Completada":"Con error")) : "Sin ejecutar", prun ? `${prun.found||0} encontrados · ${prun.downloaded||0} descargados · ${prun.duplicates||0} duplicados · ${prun.errors_count||0} errores` : "sin ejecuciones registradas"),
     cell("Procesados", String(docs.processed!=null?docs.processed:0), `${docs.empty!=null?docs.empty:0} sin registros extraíbles`),
     cell("Errores", String(docs.error!=null?docs.error:0), `${docs.retryable_errors!=null?docs.retryable_errors:0} reintentable(s)`),
     cell("Evidencia pendiente", String(records.pendiente!=null?records.pendiente:0), "requiere revisión humana"),
@@ -4119,6 +4140,17 @@ function paperRunText(data){
   const state=run.status==="running"?"en curso":(run.status==="ok"?"completada":"con error");
   return `Última ejecución: ${state} · origen ${origin} · ${when} · ${run.processed||0}/${run.documents_total||0} documentos · ${run.records_created||0} registro(s) creado(s) · ${run.errors_count||0} error(es)${run.message?` · ${run.message}`:""}`;
 }
+function paperRecoverText(papersData){
+  const run=papersData && (papersData.latest || papersData.job);
+  if(!run) return "Recuperación OA: sin ejecuciones registradas todavía.";
+  const when=modelDate(run.started_at);
+  const state=run.status==="running"?"en curso":(run.status==="ok"?"completada":"con error");
+  const src=run.sources || {};
+  const ep=src.europe_pmc || {};
+  const pmc=src.pmc_oa || {};
+  const downloads=Number(pmc.fulltext_xml||0)+Number(pmc.bioc_xml||0)+Number(pmc.pdf||0);
+  return `Recuperación OA: última ${state} · ${when} · ${run.found||0} encontrados · ${run.downloaded||0} descargados · ${run.complete||0} completos · ${run.abstract_only||0} solo abstract · ${run.duplicates||0} duplicados · ${run.errors_count||0} errores · fuente Europe PMC (${ep.searches||0} búsquedas) / PMC OA (${downloads} XML/PDF)${run.message?` · ${run.message}`:""}`;
+}
 function renderPaperPanel(){
   const panel=document.getElementById("paperPanel");
   if(!panel) return;
@@ -4128,6 +4160,7 @@ function renderPaperPanel(){
   }
   panel.hidden=false;
   const statusEl=document.getElementById("paperStatus");
+  const recover=document.getElementById("paperRecover");
   const extract=document.getElementById("paperExtract");
   const refresh=document.getElementById("paperRefresh");
   const stats=document.getElementById("paperStats");
@@ -4136,17 +4169,21 @@ function renderPaperPanel(){
   const link=document.getElementById("paperBackendLink");
   if(link) link.href=BACKEND.url+"/?page=evidencia";
   const data=PAPER.status;
-  const running=Boolean(PAPER.running || (data && data.running) || (data && data.documents && data.documents.processing>0));
+  const papersData=PAPER.papers;
+  const evidenceRunning=Boolean(PAPER.running || (data && data.running) || (data && data.documents && data.documents.processing>0));
+  const recoverRunning=Boolean(PAPER.recoverRunning || (papersData && papersData.running));
+  const running=paperAnyRunning(data);
   if(statusEl){
     statusEl.className="paper-status";
-    if(PAPER.error){ statusEl.classList.add("bad"); statusEl.textContent="No disponible"; }
-    else if(running || PAPER.loading){ statusEl.classList.add("busy"); statusEl.textContent=running?"Procesando…":"Cargando…"; }
+    if(PAPER.error || (PAPER.papersError && !papersData)){ statusEl.classList.add("bad"); statusEl.textContent="No disponible"; }
+    else if(running || PAPER.loading){ statusEl.classList.add("busy"); statusEl.textContent=(recoverRunning&&!evidenceRunning)?"Recuperando OA…":(running?"Procesando…":"Cargando…"); }
     else if(data){ statusEl.classList.add("on"); statusEl.textContent="Conectado"; }
     else { statusEl.textContent="Sin datos"; }
   }
-  if(extract){ extract.disabled=running||PAPER.loading||!BACKEND.online; extract.textContent=running?"Procesando…":"Procesar papers"; }
+  if(recover){ recover.disabled=running||PAPER.loading||!BACKEND.online; recover.textContent=recoverRunning?"Recuperando…":"Recuperar papers OA"; }
+  if(extract){ extract.disabled=running||PAPER.loading||!BACKEND.online; extract.textContent=evidenceRunning?"Procesando…":"Procesar papers"; }
   if(refresh) refresh.disabled=PAPER.loading;
-  if(sub) sub.textContent="Extrae evidencia de los documentos del equipo. La auto-aprobación, si está activa, solo aplica reglas deterministas (confianza mínima, departamento peruano, año 2014–2025, campos completos y dirección válida); el resto queda pendiente con motivo y es revisable.";
+  if(sub) sub.textContent="Extrae evidencia de los documentos del equipo y recupera textos completos open access desde fuentes oficiales. La auto-aprobación, si está activa, solo aplica reglas deterministas (confianza mínima, departamento peruano, año 2014–2025, campos completos y dirección válida); el resto queda pendiente con motivo y es revisable.";
   if(!stats || !run) return;
   if(!data){
     stats.innerHTML=paperRenderStats({});
@@ -4170,17 +4207,22 @@ function renderPaperPanel(){
     ? `Modelo: ${model.meets_thresholds?"umbrales alcanzados":"umbral no alcanzado"} · ${model.reason||""}`
     : `Modelo: evidencia deshabilitada (OBS_MODEL_EVIDENCE=0). ${model.reason||""}`;
   run.innerHTML=`<div><b>${esc(paperRunText(data))}</b></div>
+    <div>${esc(paperRecoverText(papersData))}</div>
     <div>${esc(autoLine)}</div>
     <div>${esc(autorun)} · NVIDIA ${data.nvidia_configured?"configurado":"no configurado (la extracción devolverá 503)"}${docs.processing?` · ${docs.processing} documento(s) en proceso`:""}</div>
     <div>${esc(modelLine)}</div>
+    ${PAPER.papersError?`<div class="paper-error"><b>Recuperación OA:</b> ${esc(PAPER.papersError)}</div>`:""}
     ${PAPER.error?`<div class="paper-error"><b>Error:</b> ${esc(PAPER.error)}</div>`:""}`;
 }
 async function loadPaperStatus(){
   if(!BACKEND.online || !paperCanWrite()){
     PAPER.status=null;
+    PAPER.papers=null;
     PAPER.error="";
+    PAPER.papersError="";
     paperStopPoll();
     PAPER.running=false;
+    PAPER.recoverRunning=false;
     renderPaperPanel();
     return;
   }
@@ -4192,9 +4234,19 @@ async function loadPaperStatus(){
     if(seq!==BACKEND_LOAD_SEQ || !BACKEND.online) return;
     PAPER.status=data;
     PAPER.error="";
-    const running=Boolean(data.running || (data.documents && data.documents.processing>0));
-    PAPER.running=running;
-    if(running) startPaperPoll();
+    try{
+      const papersData=await backendRequest("/api/papers/status");
+      if(seq!==BACKEND_LOAD_SEQ || !BACKEND.online) return;
+      PAPER.papers=papersData;
+      PAPER.papersError="";
+      PAPER.recoverRunning=Boolean(papersData && papersData.running);
+    }catch(pe){
+      if(seq!==BACKEND_LOAD_SEQ || !BACKEND.online) return;
+      if(pe.status===404){ PAPER.papers=null; PAPER.papersError=""; PAPER.recoverRunning=false; }
+      else if(pe.status!==401){ PAPER.papersError=pe.message || "No se pudo consultar la recuperación OA."; }
+    }
+    PAPER.running=Boolean(data && (data.running || (data.documents && data.documents.processing>0)));
+    if(paperAnyRunning(data)) startPaperPoll();
     else paperStopPoll();
   }catch(e){
     if(seq!==BACKEND_LOAD_SEQ || !BACKEND.online) return;
@@ -4210,7 +4262,7 @@ function startPaperPoll(){
   paperStopPoll();
   if(!BACKEND.online || !paperCanWrite()) return;
   const tick=async()=>{
-    if(!BACKEND.online || !paperCanWrite()){ paperStopPoll(); PAPER.running=false; renderPaperPanel(); return; }
+    if(!BACKEND.online || !paperCanWrite()){ paperStopPoll(); PAPER.running=false; PAPER.recoverRunning=false; renderPaperPanel(); return; }
     if(PAPER.pollBusy) return;
     PAPER.pollBusy=true;
     try{
@@ -4218,18 +4270,31 @@ function startPaperPoll(){
       if(!BACKEND.online) return;
       PAPER.status=data;
       PAPER.error="";
-      const running=Boolean(data.running || (data.documents && data.documents.processing>0));
-      PAPER.running=running;
-      if(!running){
+      try{
+        const papersData=await backendRequest("/api/papers/status");
+        if(!BACKEND.online) return;
+        PAPER.papers=papersData;
+        PAPER.papersError="";
+        PAPER.recoverRunning=Boolean(papersData && papersData.running);
+      }catch(pe){
+        if(pe.status===404){ PAPER.papers=null; PAPER.papersError=""; PAPER.recoverRunning=false; }
+        else if(pe.status!==401){ PAPER.papersError=pe.message || "No se pudo consultar la recuperación OA."; }
+      }
+      const evidenceRunning=Boolean(data.running || (data.documents && data.documents.processing>0));
+      PAPER.running=evidenceRunning;
+      if(!paperAnyRunning(data)){
         paperStopPoll();
         renderPaperPanel();
         await loadBackendDocs();
         await loadModelPanel();
-        showToast("Procesamiento de papers terminado. Revisa la evidencia (incluida la auto-aprobada, que puede revisarse o rechazarse) en la página Evidencia del backend.","ok");
+        const ps=PAPER.papers && (PAPER.papers.latest || PAPER.papers.job);
+        const detail=ps ? ` Recuperación OA: ${ps.complete||0} completo(s), ${ps.abstract_only||0} solo abstract, ${ps.duplicates||0} duplicado(s).` : "";
+        showToast("Procesamiento de papers terminado."+detail+" Revisa la evidencia (incluida la auto-aprobada, que puede revisarse o rechazarse) en la página Evidencia del backend.","ok");
       } else {
         renderPaperPanel();
       }
     }catch(e){
+      if(e.status===401) return;
       paperStopPoll();
       PAPER.running=false;
       PAPER.error=e.message;
@@ -4244,7 +4309,7 @@ function startPaperPoll(){
 async function runPaperExtract(){
   if(!BACKEND.online){ showToast("Conecta la Biblioteca del equipo para procesar papers.","bad"); return; }
   if(!paperCanWrite()){ showToast("Tu usuario no tiene permiso para extraer evidencia.","bad"); return; }
-  if(PAPER.running) return;
+  if(paperAnyRunning(PAPER.status)) return;
   PAPER.error="";
   PAPER.running=true;
   renderPaperPanel();
@@ -4268,6 +4333,9 @@ async function runPaperExtract(){
       PAPER.error="Tu rol no tiene permiso para extraer evidencia.";
       showToast(e.message||"Sin permiso para extraer evidencia.","bad");
       renderPaperPanel();
+    } else if(e.status===401){
+      PAPER.running=false;
+      showToast(e.message||"La sesión venció. Vuelve a conectar.","bad");
     } else {
       PAPER.running=false;
       PAPER.error=e.message;
@@ -4276,7 +4344,48 @@ async function runPaperExtract(){
     }
   }
 }
+async function runPaperRecover(){
+  if(!BACKEND.online){ showToast("Conecta la Biblioteca del equipo para recuperar papers OA.","bad"); return; }
+  if(!paperCanWrite()){ showToast("Tu usuario no tiene permiso para recuperar papers OA.","bad"); return; }
+  if(paperAnyRunning(PAPER.status)) return;
+  PAPER.error="";
+  PAPER.papersError="";
+  PAPER.recoverRunning=true;
+  renderPaperPanel();
+  try{
+    const result=await backendRequest("/api/papers/recover",{method:"POST"});
+    showToast((result && result.message) || "Recuperación de papers OA iniciada en segundo plano.","ok");
+    startPaperPoll();
+    await loadPaperStatus();
+  }catch(e){
+    if(e.status===409){
+      showToast("Ya hay una recuperación de papers OA en curso; se mostrará el avance.","ok");
+      startPaperPoll();
+      await loadPaperStatus();
+    } else if(e.status===503){
+      PAPER.recoverRunning=false;
+      PAPER.papersError="La recuperación OA no está disponible o desactivada en el backend. "+(e.message||"");
+      showToast("La recuperación de papers OA no está configurada o está desactivada (503).","bad");
+      renderPaperPanel();
+    } else if(e.status===403){
+      PAPER.recoverRunning=false;
+      PAPER.papersError="Tu rol no tiene permiso para recuperar papers OA.";
+      showToast(e.message||"Sin permiso para recuperar papers OA.","bad");
+      renderPaperPanel();
+    } else if(e.status===401){
+      PAPER.recoverRunning=false;
+      showToast(e.message||"La sesión venció. Vuelve a conectar.","bad");
+    } else {
+      PAPER.recoverRunning=false;
+      PAPER.papersError=e.message;
+      showToast(e.message,"bad");
+      renderPaperPanel();
+    }
+  }
+}
 function initPaper(){
+  const recover=document.getElementById("paperRecover");
+  if(recover) recover.onclick=runPaperRecover;
   const extract=document.getElementById("paperExtract");
   if(extract) extract.onclick=runPaperExtract;
   const refresh=document.getElementById("paperRefresh");
