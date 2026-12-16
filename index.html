@@ -456,6 +456,7 @@ body.modal-open{overflow:hidden}
 .ev-approved-head{display:flex;gap:8px;justify-content:space-between;align-items:baseline;flex-wrap:wrap;margin-bottom:5px}
 .ev-approved-head b{font-size:9.5px;text-transform:uppercase;letter-spacing:.05em;color:#2f5d91;font-weight:800}
 .ev-approved-count{font-size:9.5px;font-weight:700;color:#2f5d91;background:#eaf2fb;border:1px solid #d3e2f3;border-radius:999px;padding:2px 7px;white-space:nowrap}
+.ev-auto-tag{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:999px;background:#fff5df;color:#8a5a00;border:1px solid #f0dcb6;font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;vertical-align:middle}
 .ev-approved-item{padding:5px 0;border-bottom:1px dashed #dbe5f0}
 .ev-approved-item:last-child{border-bottom:0}
 .ev-approved-title{font-size:10.5px;font-weight:750;color:#193b60;line-height:1.4;overflow-wrap:anywhere}
@@ -958,7 +959,7 @@ body.presenting #pwaInstall,body.presenting #pwaIosHint{display:none!important}
     <a data-t="c-open"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3v11"/><path d="M8 10l4 4 4-4"/><path d="M4 19h16"/></svg></span>Datos abiertos</a>
     <a data-t="c-docs"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg></span>Documentos</a>
   </nav>
-  <div class="sources">Fuentes integradas<br>MINSA · SINADEF · OEFA<br>SENAMHI · INEI<br><br>v24 · datos reales<br>sin imputación</div>
+  <div class="sources">Fuentes integradas<br>MINSA · SINADEF · OEFA<br>SENAMHI · INEI<br><br>v25 · datos reales<br>sin imputación</div>
 </aside>
 
 <main id="top">
@@ -1039,9 +1040,9 @@ body.presenting #pwaInstall,body.presenting #pwaIosHint{display:none!important}
       <tr><td>Factores ambientales</td><td>PM2.5, temperatura y precipitación del territorio y año seleccionados, con su mini serie.</td><td>La cifra grande es el último mes con dato del año elegido; debajo se indica cuántos de los 12 meses tienen fuente.</td><td>El PM2.5 satelital es un proxy: no sustituye la medición oficial OEFA ni permite atribuir casos individuales.</td></tr>
       <tr><td>Indicadores socioeconómicos</td><td>Pobreza monetaria y agua por red pública (y saneamiento solo en 2024).</td><td>La línea vertical marca el promedio nacional; la barra muestra el valor del territorio elegido.</td><td>Son datos anuales: se repiten en los 12 meses porque la fuente solo publica una vez al año.</td></tr>
       <tr><td>Evaluación predictiva</td><td>Qué tan bien predijo el modelo la mortalidad del mes siguiente en 2021–2022.</td><td>El AUC 0,915 es de la persistencia (el valor del mes previo); el ambiente alcanza AUC 0,509–0,627 y R² negativo.</td><td>No autoriza a priorizar territorios con el modelo ambiental ni a usarlo como alerta temprana.</td></tr>
-      <tr><td>Arquitectura de datos y modelo</td><td>La ruta real: panel estructurado → preparación → Random Forest / Gradient Boosting → evaluación temporal → índice descriptivo y revisión humana. También muestra la vía documental: papers → extracción → revisión humana → feature opcional.</td><td>Sirve para explicar de dónde salen los datos, qué modelos se compararon y en qué se basa la decisión. El deep learning (LLM) resume papers y extrae evidencia; un paper crudo nunca es una fila del modelo y solo la evidencia aprobada puede aportar si el backend lo habilita y se alcanzan 20 registros en 10 territorios.</td><td>No es un diagrama de deep learning predictivo ni una validación causal. Random Forest y Gradient Boosting se evaluaron, pero no superaron a la persistencia. Si no hay evidencia aprobada suficiente, la corrida declara evidence_used=false.</td></tr>
+      <tr><td>Arquitectura de datos y modelo</td><td>La ruta real: panel estructurado → preparación → Random Forest / Gradient Boosting → evaluación temporal → índice descriptivo y revisión humana. También muestra la vía documental: papers → extracción → reglas de auto-aprobación y revisión humana → feature opcional.</td><td>Sirve para explicar de dónde salen los datos, qué modelos se compararon y en qué se basa la decisión. El deep learning (LLM) resume papers y extrae evidencia; un paper crudo nunca es una fila del modelo. Con <code>OBS_EVIDENCE_AUTO_APPROVE=1</code> una regla determinista puede marcar aprobados solo los registros que cumplen confianza mínima (≥80), departamento peruano, año 2014–2025, campos completos y dirección válida; el resto queda pendiente con motivo y todo sigue siendo revisable. Solo la evidencia aprobada puede aportar si el backend lo habilita y se alcanzan 20 registros en 10 territorios.</td><td>No es un diagrama de deep learning predictivo ni una validación causal. Random Forest y Gradient Boosting se evaluaron, pero no superaron a la persistencia. Si no hay evidencia aprobada suficiente, la corrida declara evidence_used=false.</td></tr>
       <tr><td>Simulador de escenarios</td><td>Cómo cambiaría el índice si bajan el PM2.5, la pobreza y la mortalidad (variable salud) el porcentaje indicado.</td><td>Tres deslizadores recalculan el índice: PM2.5, pobreza y mortalidad. Dos barras verticales comparan el índice actual con el proyectado; una franja resume el cambio en puntos, el porcentaje y los territorios en alerta alta (índice ≥ 60).</td><td>No es una predicción ni una intervención causal validada: no promete que bajar esos indicadores produzca ese resultado.</td></tr>
-      <tr><td>Carga de datos y documentos</td><td>Permite añadir años o corregir celdas con CSV/XLSX y guardar papers, informes o notas en una biblioteca local o del equipo.</td><td>Los datos se validan y se aplican solo en este navegador; el índice se recalcula en los periodos afectados. Los documentos quedan disponibles como evidencia de lectura y, con el backend conectado, se les puede extraer evidencia estructurada para revisión humana.</td><td>Los documentos crudos no entrenan el modelo ni cambian el índice; no reemplazan una fuente oficial ni una validación estadística. Solo la evidencia aprobada puede usarse bajo los umbrales del backend.</td></tr>
+      <tr><td>Carga de datos y documentos</td><td>Permite añadir años o corregir celdas con CSV/XLSX y guardar papers, informes o notas en una biblioteca local o del equipo.</td><td>Los datos se validan y se aplican solo en este navegador; el índice se recalcula en los periodos afectados. Los documentos quedan disponibles como evidencia de lectura y, con el backend conectado, se les puede extraer evidencia estructurada. Si la auto-aprobación está activa, solo los registros que cumplen todas las reglas pasan a aprobados por regla automática; el resto queda pendiente y la revisión o rechazo posterior se hace en la página Evidencia del backend.</td><td>Los documentos crudos no entrenan el modelo ni cambian el índice; no reemplazan una fuente oficial ni una validación estadística. Solo la evidencia aprobada (manual o auto-aprobada por regla determinista) puede usarse bajo los umbrales del backend.</td></tr>
       <tr><td>Datos abiertos por territorio</td><td>La base numérica estructurada: 3 600 celdas departamento–mes (25 departamentos × 12 meses × 2014–2025) y siete indicadores. Permite ver la tabla mensual de un departamento y descargar el año o la serie completa en CSV.</td><td>“Ver” muestra los valores observados con su unidad y fuente; “sin dato” significa que no hay fuente para ese mes. Pobreza y agua son anuales y se muestran como referencia, no como variación mensual. La descarga reproduce las columnas del CSV del panel.</td><td>No es la biblioteca de documentos ni una ingesta automática. Los documentos son una capa aparte y no entrenan el modelo; la carga automática con login requiere conectores y credenciales del backend.</td></tr>
       <tr><td>Cobertura (heatmap)</td><td>Qué porcentaje de departamentos tiene dato de cada variable en cada año.</td><td>Celda oscura = más departamentos con dato; celda clara o vacía = poca o ninguna cobertura.</td><td>No mide la calidad del dato ni implica que el país entero esté representado.</td></tr>
     </tbody>
@@ -1126,11 +1127,11 @@ body.presenting #pwaInstall,body.presenting #pwaIosHint{display:none!important}
   </div>
 
   <div class="arch-evidence">
-    <div class="arch-evidence-label">Vía documental · requiere revisión humana</div>
+    <div class="arch-evidence-label">Vía documental · auto-aprobación por reglas y revisión posterior</div>
     <div class="arch-evidence-flow">
-      <span>PubMed / Google News / papers</span><i>→</i><span>LLM NVIDIA · resumen o extracción</span><i>→</i><span>Documentos y evidencia pendiente</span><i>→</i><span>Revisión humana</span><i>→</i><span>evidence_score opcional</span>
+      <span>PubMed / Google News / papers</span><i>→</i><span>LLM NVIDIA · resumen o extracción</span><i>→</i><span>Regla determinista: confianza ≥80, departamento, año 2014–2025, campos completos</span><i>→</i><span>Auto-aprobado o pendiente con motivo</span><i>→</i><span>Revisión humana posterior</span><i>→</i><span>evidence_score opcional</span>
     </div>
-    <p>El modelo de lenguaje resume papers y extrae evidencia estructurada, pero <b>un paper crudo nunca es una fila del modelo</b>. Solo los registros aprobados por una persona pueden aportar el feature si el backend tiene <code>OBS_MODEL_EVIDENCE=1</code> y se alcanzan al menos 20 registros en 10 territorios; si no, la corrida declara <code>evidence_used=false</code>. No cambia el índice ni toma decisiones clínicas.</p>
+    <p>El modelo de lenguaje resume papers y extrae evidencia estructurada, pero <b>un paper crudo nunca es una fila del modelo</b>. Si el backend activa <code>OBS_EVIDENCE_AUTO_APPROVE=1</code>, solo los registros que cumplen <b>todas</b> las reglas pasan a <code>aprobado</code> con insignia Auto-aprobado; el resto queda pendiente con el motivo y todos pueden revisarse o rechazarse después en el panel Evidencia. La evidencia aprobada (manual o automática) solo aporta el feature si el backend tiene <code>OBS_MODEL_EVIDENCE=1</code> y se alcanzan al menos 20 registros en 10 territorios; si no, la corrida declara <code>evidence_used=false</code>. No cambia el índice ni toma decisiones clínicas.</p>
   </div>
 
   <div class="arch-decision">
@@ -1142,7 +1143,7 @@ body.presenting #pwaInstall,body.presenting #pwaIosHint{display:none!important}
     </div>
   </div>
 
-  <div class="arch-note"><b>Ruta real:</b> datos estructurados → Random Forest / Gradient Boosting (evaluados) → comparación temporal → índice descriptivo y revisión humana. <b>No hay un modelo deep learning predictivo:</b> el LLM solo resume o extrae evidencia documental, que requiere aprobación humana y umbrales de cobertura para el feature opcional.</div>
+  <div class="arch-note"><b>Ruta real:</b> datos estructurados → Random Forest / Gradient Boosting (evaluados) → comparación temporal → índice descriptivo y revisión humana. <b>No hay un modelo deep learning predictivo:</b> el LLM solo resume o extrae evidencia documental; la auto-aprobación por reglas deterministas (si está activa) solo marca registros que cumplen todos los criterios y sigue sujeta a revisión posterior y a los umbrales de cobertura para el feature opcional.</div>
 </section>
 
 <section class="grid">
@@ -1318,13 +1319,13 @@ body.presenting #pwaInstall,body.presenting #pwaIosHint{display:none!important}
       <button class="btn ghost" id="backendDisconnect" type="button">Desconectar</button>
     </div>
     <div class="tl-error" id="backendError" hidden></div>
-    <div class="tl-note">Con la conexión activa, la lista y las cargas van al servidor del equipo con control de acceso. Sin conexión, la biblioteca queda en este navegador. Puedes conectar aquí o en el <b>Radar del bot</b>; es la misma sesión. Los documentos son apoyo documental: no entrenan automáticamente el modelo ni cambian el índice; solo la evidencia aprobada por revisión humana puede usarse si el backend lo habilita y cumple los umbrales.</div>
+    <div class="tl-note">Con la conexión activa, la lista y las cargas van al servidor del equipo con control de acceso. Sin conexión, la biblioteca queda en este navegador. Puedes conectar aquí o en el <b>Radar del bot</b>; es la misma sesión. Los documentos son apoyo documental: no entrenan automáticamente el modelo ni cambian el índice; solo la evidencia aprobada (manual o auto-aprobada por regla determinista, revisable) puede usarse si el backend lo habilita y cumple los umbrales.</div>
     <details class="tl-guide">
       <summary>¿Qué URL, correo y contraseña uso?</summary>
       <div class="tl-guide-body">
         <p><b>Demo local</b> (solo en la computadora donde corre el backend): URL <code>http://127.0.0.1:8010</code>, correo <code>admin@observatorio.local</code>; la contraseña es la que se definió al arrancar el backend (<code>OBS_ADMIN_PASSWORD</code>). No compartas la cuenta de administrador ni uses la contraseña de demo en producción.</p>
         <p><b>Para otra persona o computadora:</b> el backend debe estar publicado (por ejemplo, en Render). El administrador te entrega la URL HTTPS y te crea un correo y una contraseña personal. No compartas la cuenta de administrador.</p>
-        <p><b>¿Los documentos alimentan la IA?</b> No directamente: un paper crudo nunca es una fila del modelo. El backend puede extraer evidencia estructurada de los papers (PDF con texto, DOCX, TXT, MD o CSV) y dejarla pendiente de revisión humana. Solo la evidencia aprobada por una persona puede aportar el feature <code>evidence_score</code>, y solo si el backend tiene <code>OBS_MODEL_EVIDENCE=1</code> y se alcanzan al menos 20 registros aprobados en 10 territorios; si no, la corrida declara <code>evidence_used=false</code>. La aprobación se hace en la página <b>Evidencia</b> del panel administrativo, no desde esta PWA.</p>
+        <p><b>¿Los documentos alimentan la IA?</b> No directamente: un paper crudo nunca es una fila del modelo. El backend puede extraer evidencia estructurada de los papers (PDF con texto, DOCX, TXT, MD o CSV) y, si <code>OBS_EVIDENCE_AUTO_APPROVE=1</code>, auto-aprobar solo los registros que cumplen <b>todas</b> las reglas deterministas (confianza ≥ mínimo configurable, departamento peruano, año 2014–2025, campos completos y dirección válida); el resto queda pendiente con el motivo. Solo la evidencia aprobada (manual o auto-aprobada) puede aportar el feature <code>evidence_score</code>, y solo si el backend tiene <code>OBS_MODEL_EVIDENCE=1</code> y se alcanzan al menos 20 registros aprobados en 10 territorios; si no, la corrida declara <code>evidence_used=false</code>. La revisión, el rechazo o la edición posterior se hacen en la página <b>Evidencia</b> del panel administrativo; esta PWA no aprueba manualmente.</p>
       </div>
     </details>
   </div>
@@ -1333,7 +1334,7 @@ body.presenting #pwaInstall,body.presenting #pwaIosHint{display:none!important}
       <div>
         <div class="paper-kicker">Evidencia documental</div>
         <h3>Papers → evidencia → modelo</h3>
-        <div class="paper-sub" id="paperSub">Extrae evidencia de los documentos del equipo. Solo crea registros pendientes; la revisión y la aprobación son humanas.</div>
+        <div class="paper-sub" id="paperSub">Extrae evidencia de los documentos del equipo. Si la auto-aprobación está activa, solo los registros que cumplen todas las reglas pasan como Auto-aprobado; el resto queda pendiente con motivo y la revisión humana sigue disponible.</div>
       </div>
       <div class="paper-actions">
         <span class="paper-status" id="paperStatus">Sin conectar</span>
@@ -1343,7 +1344,7 @@ body.presenting #pwaInstall,body.presenting #pwaIosHint{display:none!important}
     </div>
     <div class="paper-stats" id="paperStats"></div>
     <div class="paper-run" id="paperRun"></div>
-    <div class="paper-note">El botón llama a la extracción en lote del backend y <b>no aprueba nada</b>. <a id="paperBackendLink" href="#" target="_blank" rel="noopener noreferrer">Revisar y aprobar en la página Evidencia del backend</a>. Los papers crudos no son filas del modelo: solo la evidencia aprobada (≥20 registros y ≥10 territorios, con <code>OBS_MODEL_EVIDENCE=1</code>) puede aportar al feature; si no se alcanza, la corrida declara <code>evidence_used=false</code>. En Render free el servicio duerme y el disco es efímero: los documentos y registros pueden perderse al reiniciar.</div>
+    <div class="paper-note">El botón llama a la extracción en lote del backend. Si el backend tiene <code>OBS_EVIDENCE_AUTO_APPROVE=1</code>, una regla determinista y auditable puede marcar como <b>Auto-aprobado</b> solo los registros con confianza ≥ mínimo (80 por defecto), departamento peruano, año 2014–2025, exposición/desenlace/tipo/hallazgo/cita no vacíos y dirección aumenta/disminuye/sin_efecto; el resto queda pendiente con el motivo. No es una aprobación a ciegas: todo puede revisarse, editarse o rechazarse después en <a id="paperBackendLink" href="#" target="_blank" rel="noopener noreferrer">la página Evidencia del backend</a>. Los papers crudos no son filas del modelo: solo la evidencia aprobada (manual o auto-aprobada; ≥20 registros y ≥10 territorios, con <code>OBS_MODEL_EVIDENCE=1</code>) puede aportar al feature; si no se alcanza, la corrida declara <code>evidence_used=false</code>. En Render free el servicio duerme y el disco es efímero: los documentos y registros pueden perderse al reiniciar.</div>
   </div>
   <div class="evidence-map" id="evidenceMap" aria-live="polite"></div>
   <div class="bot-panel" id="botPanel">
@@ -1824,14 +1825,14 @@ function howtoHTML(id){
     "c-trend":`<b>Evolución mensual / anual.</b> Muestra los valores observados mes a mes (o año a año) de ${L} en el territorio elegido. Los huecos son periodos sin dato: no se interpoló nada. Si el territorio es Nacional, el promedio es simple y puede cambiar de composición si varía el número de departamentos con dato.`,
     "c-env":"<b>Factores ambientales.</b> El número grande es el último mes con dato del año elegido; la mini serie muestra los 12 meses y debajo se indica cuántos tienen fuente. El PM2.5 satelital es un proxy: no sustituye la medición oficial OEFA.",
     "c-socio":"<b>Indicadores socioeconómicos.</b> Barras anuales de pobreza y agua por red pública; la línea vertical marca el promedio nacional cuando se elige un departamento. Son datos anuales: se repiten en los 12 meses porque la fuente publica una sola vez al año.",
-    "c-arch":"<b>Arquitectura de datos y modelo.</b> Muestra la ruta real: datos estructurados por departamento y mes → preparación de lags y estacionalidad → Random Forest, Gradient Boosting y otros modelos comparados → evaluación temporal 2021–2022 → índice descriptivo y revisión humana. La vía documental usa el LLM de NVIDIA para resumir papers o extraer evidencia estructurada; un paper crudo nunca es una fila del modelo y solo la evidencia aprobada por una persona puede aportar el feature opcional si el backend lo habilita y cumple 20 registros en 10 territorios. No cambia el índice ni es una predicción ambiental.",
+    "c-arch":"<b>Arquitectura de datos y modelo.</b> Muestra la ruta real: datos estructurados por departamento y mes → preparación de lags y estacionalidad → Random Forest, Gradient Boosting y otros modelos comparados → evaluación temporal 2021–2022 → índice descriptivo y revisión humana. La vía documental usa el LLM de NVIDIA para resumir papers o extraer evidencia estructurada; un paper crudo nunca es una fila del modelo. Si el backend activa OBS_EVIDENCE_AUTO_APPROVE=1, una regla determinista (confianza mínima, departamento peruano, año 2014–2025, campos completos y dirección válida) puede marcar registros como Auto-aprobado; el resto queda pendiente con motivo y todo es revisable. Solo la evidencia aprobada (manual o automática) puede aportar el feature opcional si el backend lo habilita y cumple 20 registros en 10 territorios. No cambia el índice ni es una predicción ambiental.",
     "c-model":"<b>Modelo (predicción a 1 mes).</b> Resumen de la evaluación temporal 2021–2022: la persistencia (usar el valor del mes previo) ganó; los modelos con variables ambientales quedaron con R² negativo. Se muestra como control metodológico, no como herramienta de alerta.",
     "c-extended":"<b>Datos ampliados.</b> Inventario de las fuentes incorporadas (PISCO, PM2.5 satelital, PM10 y PM2.5 de OEFA, ASMR) con sus observaciones, departamentos y periodo. Sirve para dimensionar la cobertura real antes de comparar territorios.",
     "c-coverage":"<b>Cobertura de la base.</b> Cada celda es el porcentaje de departamentos con al menos un dato de esa variable en ese año. Léalo antes de comparar: donde la celda está clara, la comparación se basa en pocos departamentos.",
     "c-scenario":"<b>Simulador de escenarios.</b> Tres deslizadores recalculan el índice integrador: reducción de PM2.5, de pobreza y de mortalidad (variable salud); el agua por red pública se mantiene fija porque no hay una intervención propuesta. Dos barras verticales comparan el índice actual con el del escenario; una franja resume cuánto cambia el índice y cuántos territorios quedan en alerta alta (índice ≥ 60). Es un cálculo mecánico, no una predicción ni un efecto causal.",
     "c-table":"<b>Tabla de datos.</b> Los 25 departamentos con el valor del indicador elegido, su unidad, su fuente y su estado. “Sin dato” indica ausencia de fuente para ese periodo; nunca se rellena con un valor estimado. “Cargado” indica que la celda viene de un archivo que añadiste en este navegador; puedes quitar esos datos con el enlace superior.",
     "c-open":"<b>Datos abiertos por territorio.</b> Es la base numérica estructurada: 3 600 celdas departamento–mes (25 departamentos × 12 meses × 2014–2025) y siete indicadores. El resumen y el grid permiten abrir un departamento, revisar la tabla mensual del año con su unidad y fuente, y descargar el CSV del año o de toda la serie con las mismas columnas del panel. Pobreza y agua son anuales: se indican como tales y no se inventa variación mensual. La evidencia documental es otra capa: no entrena automáticamente el modelo ni cambia el índice; solo la evidencia aprobada puede usarse si el backend lo habilita.",
-    "c-docs":"<b>Documentos de vigilancia.</b> Biblioteca de evidencia para guardar papers, informes y notas junto al tablero. Sin conexión, los archivos quedan en este navegador (IndexedDB); al conectar con el backend del equipo, la lista y las cargas se centralizan en el servidor con control de acceso. Con rol administrador o analista, <b>Procesar papers</b> lanza la extracción en lote y crea registros pendientes; la revisión y aprobación se hacen en la página Evidencia del backend, no en esta PWA. No entrenan automáticamente el modelo ni cambian el índice: un paper crudo nunca es una fila del modelo."
+    "c-docs":"<b>Documentos de vigilancia.</b> Biblioteca de evidencia para guardar papers, informes y notas junto al tablero. Sin conexión, los archivos quedan en este navegador (IndexedDB); al conectar con el backend del equipo, la lista y las cargas se centralizan en el servidor con control de acceso. Con rol administrador o analista, <b>Procesar papers</b> lanza la extracción en lote; si el backend tiene OBS_EVIDENCE_AUTO_APPROVE=1, solo los registros que cumplen todas las reglas deterministas (confianza mínima, departamento, año 2014–2025, campos completos y dirección válida) pasan como Auto-aprobado y el resto queda pendiente con motivo. La PWA no aprueba manualmente: la revisión, edición o rechazo posterior se hace en la página Evidencia del backend. No entrenan automáticamente el modelo ni cambian el índice: un paper crudo nunca es una fila del modelo."
   };
   return T[id]||"";
 }
@@ -2516,6 +2517,8 @@ const IMPORT_PATCHES = new Map();
 let DOCS_CACHE = [];
 let DOCS_REMOTE = [];
 let BACKEND_EVIDENCE = [];
+let BACKEND_EVIDENCE_APPROVALS = null;
+let BACKEND_AUTO_APPROVE = null;
 let DOCS_MODE = "local";
 let DOCS_LOADED = false;
 let DOC_SEARCH = "";
@@ -3266,19 +3269,34 @@ function renderApprovedEvidence(target){
   const records=approvedEvidenceFor(target);
   if(!records.length) return "";
   const shown=records.slice(0,4);
+  const approvals=BACKEND_EVIDENCE_APPROVALS || null;
+  const autoCfg=BACKEND_AUTO_APPROVE || null;
+  const autoShown=records.filter(r=>r && r.auto_approved).length;
+  const autoCfgText=autoCfg
+    ? (autoCfg.enabled
+      ? ` Auto-aprobación activa (regla ${esc(autoCfg.rule||"auto-v1")}, confianza ≥ ${esc(autoCfg.min_confidence!=null?autoCfg.min_confidence:80)}, departamento peruano, año ${esc(autoCfg.year_min||2014)}–${esc(autoCfg.year_max||2025)}, campos completos y dirección válida).`
+      : " Auto-aprobación desactivada: todos los registros requieren aprobación humana.")
+    : "";
+  const countsText=approvals
+    ? ` · ${approvals.auto_approved!=null?approvals.auto_approved:0} auto / ${approvals.manual_approved!=null?approvals.manual_approved:0} manual`
+    : "";
+  const autoNote=autoShown
+    ? ` Incluye ${autoShown} registro(s) aprobado(s) por regla automática (Auto-aprobado); son aprobados y pueden revisarse o rechazarse en el panel Evidencia del backend.`
+    : "";
   return `<div class="ev-approved">
-    <div class="ev-approved-head"><b>Evidencia aprobada</b><span class="ev-approved-count">${records.length} registro${records.length===1?"":"s"}</span></div>
+    <div class="ev-approved-head"><b>Evidencia aprobada</b><span class="ev-approved-count">${records.length} registro${records.length===1?"":"s"}${countsText}</span></div>
     ${shown.map(r=>{
       const relation=[r.exposure,r.outcome].filter(Boolean).join(" → ");
       const meta=[r.year||"s/f", relation, approvedDirectionLabel(r.effect_direction)].filter(Boolean).join(" · ");
+      const autoTag=r.auto_approved?`<span class="ev-auto-tag" title="${esc(r.auto_rule||"Aprobado por regla automática")}">Auto-aprobado</span>`:"";
       return `<div class="ev-approved-item">
-        <div class="ev-approved-title">${esc(r.document_title||"Documento")}</div>
+        <div class="ev-approved-title">${esc(r.document_title||"Documento")}${autoTag}</div>
         <div class="ev-approved-meta">${esc(meta)}</div>
         ${r.quote?`<div class="ev-approved-quote">“${esc(r.quote)}”</div>`:""}
       </div>`;
     }).join("")}
     ${records.length>shown.length?`<div class="ev-approved-meta">y ${records.length-shown.length} más en el backend.</div>`:""}
-    <div class="ev-approved-note">Registros revisados y aprobados por personas del equipo. Son evidencia documental: no cambian el índice ni el cálculo del simulador.</div>
+    <div class="ev-approved-note">Registros aprobados (por personas o por regla automática determinista) del equipo.${autoNote}${autoCfgText} Son evidencia documental: no cambian el índice ni el cálculo del simulador.</div>
   </div>`;
 }
 function evidenceStats(source){
@@ -3787,7 +3805,7 @@ function backendSessionExpired(){
   BACKEND.user=null;
   BACKEND.admin=false;
   BACKEND.meta=null;
-  BACKEND_EVIDENCE=[];
+  BACKEND_EVIDENCE=[]; BACKEND_EVIDENCE_APPROVALS=null; BACKEND_AUTO_APPROVE=null;
   backendStoreToken("");
   DOCS_MODE="local";
   DOC_SEARCH="";
@@ -3842,7 +3860,7 @@ async function loadBackendDocs(){
     if(seq!==BACKEND_LOAD_SEQ || !BACKEND.online){ renderDocs(); return; }
     DOCS_MODE="remote";
     DOCS_LOADED=true;
-    BACKEND_EVIDENCE=[];
+    BACKEND_EVIDENCE=[]; BACKEND_EVIDENCE_APPROVALS=null; BACKEND_AUTO_APPROVE=null;
     renderDocs();
     renderScenarioEvidence();
     renderEvidenceMap();
@@ -3851,12 +3869,19 @@ async function loadBackendDocs(){
   }
 }
 async function loadBackendEvidence(){
-  if(!BACKEND.online){ BACKEND_EVIDENCE=[]; return; }
+  if(!BACKEND.online){ BACKEND_EVIDENCE=[]; BACKEND_EVIDENCE_APPROVALS=null; BACKEND_AUTO_APPROVE=null; return; }
   try{
     const data=await backendRequest("/api/evidence?status=aprobado&limit=200");
     BACKEND_EVIDENCE=Array.isArray(data.items)?data.items:[];
+    BACKEND_EVIDENCE_APPROVALS=data.approvals || null;
+    try{
+      const status=await backendRequest("/api/evidence/status");
+      BACKEND_AUTO_APPROVE=(status && status.auto_approve) || null;
+    }catch(statusError){
+      BACKEND_AUTO_APPROVE=null;
+    }
   }catch(e){
-    BACKEND_EVIDENCE=[];
+    BACKEND_EVIDENCE=[]; BACKEND_EVIDENCE_APPROVALS=null; BACKEND_AUTO_APPROVE=null;
   }
   renderEvidenceMap();
 }
@@ -3885,7 +3910,7 @@ async function backendRestoreSession(){
     BACKEND.user=null;
     BACKEND.admin=false;
     BACKEND.meta=null;
-    BACKEND_EVIDENCE=[];
+    BACKEND_EVIDENCE=[]; BACKEND_EVIDENCE_APPROVALS=null; BACKEND_AUTO_APPROVE=null;
     backendStoreToken("");
     DOCS_MODE="local";
     DOC_SEARCH="";
@@ -3961,7 +3986,7 @@ async function backendConnect(event){
     BACKEND.user=null;
     BACKEND.admin=false;
     BACKEND.meta=null;
-    BACKEND_EVIDENCE=[];
+    BACKEND_EVIDENCE=[]; BACKEND_EVIDENCE_APPROVALS=null; BACKEND_AUTO_APPROVE=null;
     backendStoreToken("");
     DOCS_MODE="local";
     DOC_SEARCH="";
@@ -3992,7 +4017,7 @@ async function backendDisconnect(){
   BACKEND.user=null;
   BACKEND.admin=false;
   BACKEND.meta=null;
-  BACKEND_EVIDENCE=[];
+  BACKEND_EVIDENCE=[]; BACKEND_EVIDENCE_APPROVALS=null; BACKEND_AUTO_APPROVE=null;
   BACKEND.busy=false;
   backendStoreToken("");
   DOCS_MODE="local";
@@ -4042,8 +4067,9 @@ function initBackendLibrary(){
 }
 
 /* ---------------------------- EVIDENCIA DOCUMENTAL (PAPERS) ------- */
-/* La PWA solo consulta el estado y lanza la extracción en lote. Nunca
-   aprueba evidencia: la revisión humana se hace en el panel del backend. */
+/* La PWA consulta el estado y lanza la extracción en lote. No aprueba
+   manualmente: muestra la auto-aprobación determinista del backend (revisable)
+   y enlaza al panel Evidencia para revisar, editar o rechazar después. */
 const PAPER={
   status:null,
   loading:false,
@@ -4070,6 +4096,8 @@ function paperReset(){
 function paperRenderStats(data){
   const docs=(data && data.documents)||{};
   const records=(data && data.records)||{};
+  const approvals=(data && data.approvals)||{};
+  const auto=(data && data.auto_approve)||{};
   const model=(data && data.model)||{};
   const cell=(label,value,sub)=>`<div class="paper-stat"><small>${esc(label)}</small><b>${esc(value)}</b><span>${esc(sub)}</span></div>`;
   return [
@@ -4077,8 +4105,9 @@ function paperRenderStats(data){
     cell("Procesados", String(docs.processed!=null?docs.processed:0), `${docs.empty!=null?docs.empty:0} sin registros extraíbles`),
     cell("Errores", String(docs.error!=null?docs.error:0), `${docs.retryable_errors!=null?docs.retryable_errors:0} reintentable(s)`),
     cell("Evidencia pendiente", String(records.pendiente!=null?records.pendiente:0), "requiere revisión humana"),
-    cell("Evidencia aprobada", String(records.aprobado!=null?records.aprobado:0), `${records.rechazado!=null?records.rechazado:0} rechazada(s)`),
-    cell("Umbral modelo", `${model.approved_records!=null?model.approved_records:0}/${model.required_records!=null?model.required_records:20}`, `registros aprobados · faltan ${model.records_remaining!=null?model.records_remaining:20}`),
+    cell("Evidencia aprobada", String(records.aprobado!=null?records.aprobado:0), `${approvals.auto_approved!=null?approvals.auto_approved:0} auto · ${approvals.manual_approved!=null?approvals.manual_approved:0} manual · ${records.rechazado!=null?records.rechazado:0} rechazada(s)`),
+    cell("Auto-aprobación", auto.enabled?"Activa":"Desactivada", auto.enabled?`confianza ≥ ${auto.min_confidence!=null?auto.min_confidence:80} · reglas deterministas`:"OBS_EVIDENCE_AUTO_APPROVE=0"),
+    cell("Umbral modelo", `${model.approved_records!=null?model.approved_records:0}/${model.required_records!=null?model.required_records:20}`, `aprobados (${model.auto_approved_records!=null?model.auto_approved_records:0} auto / ${model.manual_approved_records!=null?model.manual_approved_records:0} manual) · faltan ${model.records_remaining!=null?model.records_remaining:20}`),
     cell("Territorios", `${model.territories!=null?model.territories:0}/${model.required_territories!=null?model.required_territories:10}`, `con evidencia utilizable · faltan ${model.territories_remaining!=null?model.territories_remaining:10}`)
   ].join("");
 }
@@ -4088,7 +4117,7 @@ function paperRunText(data){
   const origin={manual:"manual",auto:"automático",upload:"subida",bot:"bot"}[run.trigger]||run.trigger||"manual";
   const when=modelDate(run.started_at);
   const state=run.status==="running"?"en curso":(run.status==="ok"?"completada":"con error");
-  return `Última ejecución: ${state} · origen ${origin} · ${when} · ${run.processed||0}/${run.documents_total||0} documentos · ${run.records_created||0} registro(s) pendiente(s) · ${run.errors_count||0} error(es)${run.message?` · ${run.message}`:""}`;
+  return `Última ejecución: ${state} · origen ${origin} · ${when} · ${run.processed||0}/${run.documents_total||0} documentos · ${run.records_created||0} registro(s) creado(s) · ${run.errors_count||0} error(es)${run.message?` · ${run.message}`:""}`;
 }
 function renderPaperPanel(){
   const panel=document.getElementById("paperPanel");
@@ -4117,7 +4146,7 @@ function renderPaperPanel(){
   }
   if(extract){ extract.disabled=running||PAPER.loading||!BACKEND.online; extract.textContent=running?"Procesando…":"Procesar papers"; }
   if(refresh) refresh.disabled=PAPER.loading;
-  if(sub) sub.textContent="Extrae evidencia de los documentos del equipo. Solo crea registros pendientes; la revisión y la aprobación son humanas.";
+  if(sub) sub.textContent="Extrae evidencia de los documentos del equipo. La auto-aprobación, si está activa, solo aplica reglas deterministas (confianza mínima, departamento peruano, año 2014–2025, campos completos y dirección válida); el resto queda pendiente con motivo y es revisable.";
   if(!stats || !run) return;
   if(!data){
     stats.innerHTML=paperRenderStats({});
@@ -4128,14 +4157,20 @@ function renderPaperPanel(){
   }
   stats.innerHTML=paperRenderStats(data);
   const docs=data.documents||{};
+  const approvals=data.approvals||{};
+  const auto=data.auto_approve||{};
   const model=data.model||{};
   const autorun=data.autorun
     ? `Auto-run activo (cada ${esc(data.interval_minutes||60)} min)`
     : "Auto-run desactivado";
+  const autoLine=auto.enabled
+    ? `Auto-aprobación activa (regla ${auto.rule||"auto-v1"}, confianza ≥ ${auto.min_confidence!=null?auto.min_confidence:80}): ${approvals.auto_approved!=null?approvals.auto_approved:0} aprobados automáticos / ${approvals.manual_approved!=null?approvals.manual_approved:0} manuales. Solo pasa a aprobado lo que cumple todas las reglas; el resto queda pendiente con motivo y puede revisarse o rechazarse después en Evidencia.`
+    : `Auto-aprobación desactivada (OBS_EVIDENCE_AUTO_APPROVE=0): todos los registros quedan pendientes de revisión humana; aprobados manuales: ${approvals.manual_approved!=null?approvals.manual_approved:0}.`;
   const modelLine=model.enabled
     ? `Modelo: ${model.meets_thresholds?"umbrales alcanzados":"umbral no alcanzado"} · ${model.reason||""}`
     : `Modelo: evidencia deshabilitada (OBS_MODEL_EVIDENCE=0). ${model.reason||""}`;
   run.innerHTML=`<div><b>${esc(paperRunText(data))}</b></div>
+    <div>${esc(autoLine)}</div>
     <div>${esc(autorun)} · NVIDIA ${data.nvidia_configured?"configurado":"no configurado (la extracción devolverá 503)"}${docs.processing?` · ${docs.processing} documento(s) en proceso`:""}</div>
     <div>${esc(modelLine)}</div>
     ${PAPER.error?`<div class="paper-error"><b>Error:</b> ${esc(PAPER.error)}</div>`:""}`;
@@ -4190,7 +4225,7 @@ function startPaperPoll(){
         renderPaperPanel();
         await loadBackendDocs();
         await loadModelPanel();
-        showToast("Procesamiento de papers terminado. Revisa y aprueba en la página Evidencia del backend.","ok");
+        showToast("Procesamiento de papers terminado. Revisa la evidencia (incluida la auto-aprobada, que puede revisarse o rechazarse) en la página Evidencia del backend.","ok");
       } else {
         renderPaperPanel();
       }
@@ -4670,6 +4705,7 @@ function modelDate(value){
 }
 function modelTriggerLabel(trigger){
   if(trigger==="auto") return "automática";
+  if(trigger==="evidence") return "automática (umbral 20/10)";
   if(trigger==="manual") return "manual";
   return trigger || "—";
 }
@@ -4796,7 +4832,7 @@ function renderModelPanel(){
       <div class="ml-cell"><small>Próxima corrida</small><b>${esc(nextRun)}</b></div>
       <div class="ml-cell"><small>Última corrida</small><b>${esc(lastRun)}</b></div>
       <div class="ml-cell span2"><small>Estado del candidato</small><b>${esc(candidate)}</b>${latest && latest.message?`<span class="ml-sub">${esc(latest.message)}</span>`:""}</div>
-      ${ev?`<div class="ml-cell"><small>Evidencia aprobada</small><b>${esc(ev.approved_records)}/${esc(ev.required_records)}${ev.records_remaining>0?` · faltan ${esc(ev.records_remaining)}`:" · mínimo"}</b></div>
+      ${ev?`<div class="ml-cell"><small>Evidencia aprobada</small><b>${esc(ev.approved_records)}/${esc(ev.required_records)}${ev.records_remaining>0?` · faltan ${esc(ev.records_remaining)}`:" · mínimo"}</b><span class="ml-sub">${esc(ev.auto_approved_records!=null?ev.auto_approved_records:0)} auto / ${esc(ev.manual_approved_records!=null?ev.manual_approved_records:0)} manual · auto-aprobación ${ev.auto_approve_enabled?"activa (≥"+(ev.auto_approve_min_confidence!=null?ev.auto_approve_min_confidence:80)+")":"desactivada"}</span></div>
       <div class="ml-cell"><small>Territorios con evidencia</small><b>${esc(ev.territories)}/${esc(ev.required_territories)}${ev.territories_remaining>0?` · faltan ${esc(ev.territories_remaining)}`:" · mínimo"}</b></div>`:""}
       ${ev && evUsed===false?`<div class="ml-cell span2"><small>Evidencia en la última corrida</small><b>evidence_used=false</b><span class="ml-sub">${esc(evReason||ev.reason||"Umbral no alcanzado o evidencia deshabilitada.")}</span></div>`:""}
     </div>
