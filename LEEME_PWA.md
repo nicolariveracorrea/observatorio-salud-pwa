@@ -13,6 +13,18 @@ instalar en Windows, Linux, Android, iPhone/iPad y Mac.
 
 ---
 
+## Novedades v27 — Fuentes SENAMHI
+
+- **Sección Fuentes:** en la barra lateral aparece **Fuentes**. Con la Biblioteca del equipo conectada (Documentos → Conectar) muestra el estado real del conector SENAMHI en el backend: activo/última sincronización/próxima, estaciones, observaciones, cobertura departamental, variables **temperatura, precipitación, PM2.5, PM10, SO2** (y NO2/O3/CO), errores/reintentos, fuentes consultadas y vista previa real de últimas observaciones y agregados mensuales (estación/departamento/fecha/variable/valor/unidad/cobertura) con enlace a **Datos abiertos**.
+- **Botón Sincronizar SENAMHI:** solo visible para **admin o analista conectado**. Llama a `POST /api/senamhi/sync` en el servidor y maneja 202/409/503/401/403; un lector ve el estado real en modo lectura. El auto-run del servidor (`OBS_SENAMHI_AUTORUN=1`, cada 60 min y al arrancar/despertar Render) funciona sin abrir la PWA.
+- **Sin conexión / sin datos:** estado vacío honesto que invita a conectar la biblioteca del equipo; no se simulan lecturas.
+- **Open data público sin login ni bypass:** solo URLs oficiales de `www.senamhi.gob.pe`, User-Agent identificable, límite de tasa, timeouts y reintentos; sin paywalls, captchas ni descarga de imágenes de mapas. Los datos de calidad del aire del mapa público son “no validados” según SENAMHI; los faltantes/sentinelas (p. ej. -999) se descartan y nunca se rellenan con 0.
+- **Cobertura real y límites:** calidad del aire solo Lima (10 estaciones), precipitación actual nacional no disponible (`lluv_esta=null`; solo 5 estaciones SEA Lima en ventana de 10 días), 24/25 departamentos (falta Callao) y agregados del mes en curso marcados incompletos. La sección no modifica umbrales 20/10, datos base, índice, evidencia ni modelo.
+- **Render free:** el servicio se duerme y el disco es efímero; los registros SENAMHI pueden perderse al reiniciar (el auto-run re-sincroniza al despertar). Reporte real: `../17_SENAMHI/REPORTE_SENAMHI_v27.md`.
+- **Service worker:** caché `observatorio-salud-v27` con `pwa_fuentes.css` y `pwa_fuentes.js` añadidos a los assets. Si actualizas, cierra y vuelve a abrir la app (o recarga) para tomar la versión nueva.
+
+---
+
 ## Opción A — Instalarla en esta computadora (rápido)
 
 1. Ejecuta el servidor local:

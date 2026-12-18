@@ -3,13 +3,15 @@
    - Las navegaciones usan red primero (para recibir actualizaciones);
      si no hay internet, responde con la copia guardada. */
 
-const CACHE = "observatorio-salud-v26";
+const CACHE = "observatorio-salud-v27";
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./pwa.css",
   "./pwa.js",
+  "./pwa_fuentes.css",
+  "./pwa_fuentes.js",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
