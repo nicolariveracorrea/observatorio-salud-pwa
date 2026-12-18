@@ -13,7 +13,7 @@ internet), íconos, pantalla de contraseña, simulador de escenarios, carga loca
 - **Datos reales, sin simular:** `app/senamhi.py` consulta solo endpoints públicos oficiales de `www.senamhi.gob.pe` (open data sin login, sin paywalls ni captchas; sin descargar imágenes de mapas): temperatura actual nacional (235 estaciones), mapa público de calidad del aire de Lima (10 estaciones; datos “no validados” según SENAMHI), medias diarias de PM2.5/PM10/SO2 y red meteorológica SEA Lima (temperatura y precipitación horaria). Normaliza unidades, descarta faltantes/centinelas (nunca los convierte en 0), deduplica y conserva crudo comprimido con SHA-256.
 - **Cobertura real y límites:** primera corrida real aislada con 5 292 observaciones, 250 estaciones, 24/25 departamentos (falta Callao), 304 agregados por estación y 31 por departamento; 2.ª corrida con 0 nuevas y 5 292 duplicadas. La calidad del aire es solo Lima; la precipitación actual nacional no está disponible (`lluv_esta=null`; solo 5 estaciones SEA Lima en ventana de 10 días); los agregados de diciembre 2026 están marcados **incompletos** (mes en curso) y los faltantes no se rellenan. Reporte en `../17_SENAMHI/REPORTE_SENAMHI_v27.md`.
 - **No cambia el modelo ni el dashboard:** es una capa separada; no toca umbrales 20/10, datasets base, índice, evidencia ni modelo. En Render free el servicio se duerme y el disco es efímero: los registros SENAMHI pueden perderse al reiniciar y el auto-run re-sincroniza al despertar.
-- **Service worker:** caché actualizada a `observatorio-salud-v27`; se añadieron `pwa_fuentes.css` y `pwa_fuentes.js` a los assets. Los datos base, el índice y los umbrales 20/10 no cambiaron. Tras actualizar, cierra y vuelve a abrir la app (o recarga) para recibir la versión nueva.
+- **Service worker:** caché actualizada a `observatorio-salud-v28`; se añadieron `pwa_fuentes.css` y `pwa_fuentes.js` a los assets. Los datos base, el índice y los umbrales 20/10 no cambiaron. Tras actualizar, cierra y vuelve a abrir la app (o recarga) para recibir la versión nueva.
 
 ### Novedades v26 (histórico)
 
@@ -41,7 +41,7 @@ internet), íconos, pantalla de contraseña, simulador de escenarios, carga loca
 - **GitHub Pages:** <https://nicolariveracorrea.github.io/observatorio-salud-pwa/>
 - **Render:** <https://observatorio-salud.onrender.com>
 
-Contraseña: `observatorio2026`
+Contraseña: `ObservatorioSalud2026!`
 
 ## Desplegar en Render
 
