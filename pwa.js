@@ -3,7 +3,7 @@
 
   var SESSION_KEY = "os_pwa_auth";
   // SHA-256 de la contraseña inicial "observatorio2026".
-  var PASSWORD_HASH = "fff4cbea2198f9d25dbcc78c9d1ddb747431a2a69e3c66ae29dc8f7caab5a762";
+  var PASSWORD_HASH = "d53625b89662c08c11dc4789a6ca643edd22f6d1cb3a28a14727355bbed3c63b";
 
   function isStandalone() {
     return (
