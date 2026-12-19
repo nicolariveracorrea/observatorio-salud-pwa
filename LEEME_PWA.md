@@ -13,6 +13,17 @@ instalar en Windows, Linux, Android, iPhone/iPad y Mac.
 
 ---
 
+## Novedades v29 — Recomendaciones para autoridades
+
+- **Debajo del simulador (`#c-scenario` → `#authorRecs`):** nuevo panel **Recomendaciones para autoridades** con territorio, línea base (misma lógica del simulador), índice actual, nivel y componente que más contribuye.
+- **Escenarios mecánicos con datos reales:** tarjetas de reducción de PM2.5 20 %, pobreza 20 %, mortalidad 20 % y combinado 20/10/10; cada una muestra Actual → Escenario, cambio en puntos y porcentaje, alertas (conteo de territorios ≥ 60 en Nacional; 1/0 en departamento) y botón **Probar en simulador** que fija los deslizadores y ejecuta el simulador. Si falta un componente se muestra “sin dato” y no se aplica reducción ni se asume 0; sin índice se muestra “Sin índice para este territorio/periodo”.
+- **Meta de reducción:** para −3,4 puntos (o salir de alerta alta si el índice actual es ≥ 60) calcula por búsqueda numérica la reducción aproximada con PM2.5, pobreza, mortalidad por separado y combinación, usando el mismo cálculo del simulador (paso 1 %, rango 0–50 %).
+- **Honestidad:** es un cálculo mecánico del índice descriptivo, no una predicción validada ni una recomendación causal de política; no incluye costos, factibilidad ni efectividad causal. La evidencia documental es contexto de lectura y no se usa como peso ni coeficiente; las reducciones porcentuales actúan sobre el componente percentil del índice asociado al indicador (el agua por red pública se mantiene fija).
+- **Sin cambios de datos ni backend:** no se modifican datos base, `DATA`, índice, modelo, umbrales 20/10, guardrails ni backend. El simulador y el panel comparten `computeScenarioFor()` para coincidir exactamente.
+- **Versión y service worker:** versión visible `v29 · datos reales` y caché `observatorio-salud-v29`. La contraseña vigente no cambió. ZIP `ObservatorioSalud_PWA_v29.zip`.
+
+---
+
 ## Novedades v27 — Fuentes SENAMHI
 
 - **Sección Fuentes:** en la barra lateral aparece **Fuentes**. Con la Biblioteca del equipo conectada (Documentos → Conectar) muestra el estado real del conector SENAMHI en el backend: activo/última sincronización/próxima, estaciones, observaciones, cobertura departamental, variables **temperatura, precipitación, PM2.5, PM10, SO2** (y NO2/O3/CO), errores/reintentos, fuentes consultadas y vista previa real de últimas observaciones y agregados mensuales (estación/departamento/fecha/variable/valor/unidad/cobertura) con enlace a **Datos abiertos**.

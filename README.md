@@ -4,7 +4,15 @@
 
 Panel de riesgo sanitario territorial con datos reales 2014–2025, instalable
 como aplicación web (PWA). Incluye manifest, service worker (funciona sin
-internet), íconos, pantalla de contraseña, simulador de escenarios, carga local de datos (CSV/XLSX), biblioteca de documentos de vigilancia y el diagrama **Arquitectura de datos y modelo** para presentaciones.
+internet), íconos, pantalla de contraseña, simulador de escenarios, recomendaciones mecánicas para autoridades, carga local de datos (CSV/XLSX), biblioteca de documentos de vigilancia y el diagrama **Arquitectura de datos y modelo** para presentaciones.
+
+## Novedades v29 — Recomendaciones para autoridades
+
+- **Nuevo panel `#authorRecs` debajo del simulador:** muestra título “Recomendaciones para autoridades”, territorio, línea base (con la misma lógica del simulador: periodo seleccionado si tiene PM2.5; si no, último mes con PM2.5 e índice), índice actual, nivel y componente que más contribuye, además de una nota honesta: es un **cálculo mecánico del índice descriptivo**, no una predicción validada ni una recomendación causal de política; no incluye costos, factibilidad ni efectividad causal, y la evidencia documental es contexto (no es un peso ni coeficiente del cálculo).
+- **Escenarios sugeridos con datos reales:** tarjetas para reducir PM2.5 20 %, pobreza 20 %, mortalidad 20 % y escenario combinado 20/10/10, con Actual → Escenario, cambio en puntos/porcentaje, alertas (conteo de territorios ≥60 para Nacional; 1/0 para departamento) y botón **Probar en simulador** que fija los deslizadores, ejecuta `renderScenario()` y desplaza la vista. Si un componente no tiene dato en la línea base, la tarjeta muestra “sin dato” explícito y no aplica reducción ni asume 0; si no hay índice, muestra el estado vacío “Sin índice para este territorio/periodo”.
+- **Meta de reducción por búsqueda numérica:** para una meta de −3,4 puntos (o “salir de alerta alta”, índice &lt; 60, si el actual es ≥60) estima la reducción aproximada necesaria con PM2.5, pobreza, mortalidad por separado y una combinación con el mismo porcentaje en los componentes disponibles. Es una aproximación mecánica con el mismo cálculo del simulador (paso 1 %, rango 0–50 %), no una promesa; las reducciones porcentuales se aplican al componente percentil del índice asociado al indicador, y el agua por red pública se mantiene fija.
+- **Refactor compartido:** `computeScenarioFor(u, reductions, year, base)` devuelve índice actual, nuevo índice, cambio, cambio relativo, alertas y datos usados; tanto el simulador como el panel nuevo lo usan para no divergir. El panel se actualiza con territorio/periodo en `renderAll()` y con el horizonte; no cambia el comportamiento del simulador ni los datos, el índice, el modelo, los umbrales 20/10, los guardrails ni el backend.
+- **Versión y service worker:** versión visible `v29 · datos reales`; caché del service worker `observatorio-salud-v29`. La contraseña vigente se mantiene (`pwa.js` conserva el hash SHA-256 actual). ZIP `ObservatorioSalud_PWA_v29.zip`.
 
 ## Novedades v27
 
