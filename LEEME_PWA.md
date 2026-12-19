@@ -32,7 +32,7 @@ instalar en Windows, Linux, Android, iPhone/iPad y Mac.
 - **Open data público sin login ni bypass:** solo URLs oficiales de `www.senamhi.gob.pe`, User-Agent identificable, límite de tasa, timeouts y reintentos; sin paywalls, captchas ni descarga de imágenes de mapas. Los datos de calidad del aire del mapa público son “no validados” según SENAMHI; los faltantes/sentinelas (p. ej. -999) se descartan y nunca se rellenan con 0.
 - **Cobertura real y límites:** calidad del aire solo Lima (10 estaciones), precipitación actual nacional no disponible (`lluv_esta=null`; solo 5 estaciones SEA Lima en ventana de 10 días), 24/25 departamentos (falta Callao) y agregados del mes en curso marcados incompletos. La sección no modifica umbrales 20/10, datos base, índice, evidencia ni modelo.
 - **Render free:** el servicio se duerme y el disco es efímero; los registros SENAMHI pueden perderse al reiniciar (el auto-run re-sincroniza al despertar). Reporte real: `../17_SENAMHI/REPORTE_SENAMHI_v27.md`.
-- **Service worker:** caché `observatorio-salud-v28` con `pwa_fuentes.css` y `pwa_fuentes.js` añadidos a los assets. Si actualizas, cierra y vuelve a abrir la app (o recarga) para tomar la versión nueva.
+- **Service worker:** en v27 la caché pasó a `observatorio-salud-v27` y se añadieron `pwa_fuentes.css` y `pwa_fuentes.js` a los assets (la caché vigente es `observatorio-salud-v29`, ver arriba). Si actualizas, cierra y vuelve a abrir la app (o recarga) para tomar la versión nueva.
 
 ---
 
